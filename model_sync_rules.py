@@ -4388,9 +4388,12 @@ class ModelSyncRules:
     # Closed set: the brand a model belongs to, independent of who hosts it.
     # Consumers group reports by it; an unknown value is a consumer-side
     # "other". New values only by PR, together with the snapshot test in
-    # tests/. "articulm" means ArticuLM's own models only (today Decision 3.0);
-    # a model ArticuLM merely hosts keeps its own brand (a self-hosted DeepSeek
-    # is "deepseek").
+    # tests/. "articulm" means models offered under the ArticuLM name, i.e.
+    # ArticuLM's own builds (today Decision 3.0, whose served weights may be
+    # derivatives of the open-weight release). A third-party brand that
+    # ArticuLM merely hosts keeps its own family (a self-hosted DeepSeek is
+    # "deepseek"). "seed" covers the Seedance / Seedream media models only;
+    # ByteDance's Seed LLMs would need their own pattern.
     MODEL_FAMILIES = frozenset({
         "openai", "anthropic", "google", "glm", "deepseek", "kimi", "qwen",
         "seed", "typesafe", "articulm", "minimax",

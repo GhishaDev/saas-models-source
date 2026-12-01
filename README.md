@@ -625,12 +625,12 @@ Every entry carries `model_family`, the brand the model belongs to, independent 
 | `deepseek` | `deepseek` provider |
 | `kimi` | `moonshot` provider |
 | `qwen` | `dashscope/qwen*` |
-| `seed` | ByteDance Seedance / Seedream on `volcengine`, `byteplus`, `new-api`, `ecloud_aicc` |
+| `seed` | ByteDance Seedance / Seedream media models on `volcengine`, `byteplus`, `new-api`, `ecloud_aicc` (not the Seed LLMs, which have no pattern yet) |
 | `typesafe` | `typesafe/jev-*` |
-| `articulm` | ArticuLM's own models (today `typesafe/articulm-d3-*`) |
+| `articulm` | Models offered under the ArticuLM name, i.e. ArticuLM's own builds (today `typesafe/articulm-d3-*`, built on the open-weight Decision 3.0 release) |
 | `minimax` | MiniMax models (none exported yet) |
 
-Single-brand providers get a default; hosts that can carry several brands (`volcengine`, `byteplus`, `dashscope`, `typesafe`, the mirror gateways) are matched by key pattern, and a key that matches no pattern fails the tests instead of being filed under the host's brand. A model that a host merely serves keeps its own brand.
+Single-brand providers get a default; hosts that can carry several brands (`volcengine`, `byteplus`, `dashscope`, `typesafe`, the mirror gateways) are matched by key pattern, and a key that matches no pattern fails the tests instead of being filed under the host's brand. A third-party brand that a host merely serves keeps its own family.
 
 ## Project Structure
 

@@ -344,6 +344,13 @@ def test_model_family_set_is_frozen():
     assert set(ModelSyncRules.MODEL_FAMILIES) == MODEL_FAMILIES_V1
 
 
+def test_every_family_mapping_targets_a_known_family():
+    # Catches a typo in a mapping that no exported entry uses yet.
+    targets = set(ModelSyncRules._SINGLE_FAMILY_PROVIDERS.values())
+    targets |= {family for _, family in ModelSyncRules._MODEL_FAMILY_PATTERNS}
+    assert targets <= ModelSyncRules.MODEL_FAMILIES, sorted(targets - ModelSyncRules.MODEL_FAMILIES)
+
+
 def test_every_exported_entry_has_a_known_model_family(exported_models):
     for key, entry in exported_models.items():
         family = entry.get("model_family")
