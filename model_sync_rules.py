@@ -135,8 +135,6 @@ _SEEDREAM_5_5: dict[str, Any] = {
 }
 
 _SEEDREAM_FLAT_012 = _seedream_flat(0.12)   # 5-0-flash
-_SEEDREAM_FLAT_022 = _seedream_flat(0.22)   # 5-0 and 5-0-lite
-_SEEDREAM_FLAT_025 = _seedream_flat(0.25)   # 4-5
 _SEEDREAM_FLAT_020 = _seedream_flat(0.20)   # 4-0
 
 # BytePlus (overseas) Seedream. Independent USD-native SKUs, NOT the domestic
@@ -1437,14 +1435,17 @@ class ModelSyncRules:
         "volcengine/doubao-seedream-5-5-261028",
         "volcengine/doubao-seedream-5-0-pro",
         "volcengine/doubao-seedream-5-0-pro-260628",
-        "volcengine/doubao-seedream-5-0-lite",
-        "volcengine/doubao-seedream-5-0-lite-260128",
         "volcengine/doubao-seedream-5-0-flash",
         "volcengine/doubao-seedream-5-0-flash-260915",
-        "volcengine/doubao-seedream-5-0",
-        "volcengine/doubao-seedream-5-0-260128",
-        "volcengine/doubao-seedream-4-5",
-        "volcengine/doubao-seedream-4-5-251128",
+        # RETIRED 2026-12-01: doubao-seedream-5-0-lite(-260128),
+        # doubao-seedream-5-0(-260128) and doubao-seedream-4-5(-251128).
+        # Volcengine's model deprecation notice: EOS 2026-11-24 14:00 (UTC+8),
+        # system replacement "关停" (image models are not auto-migrated),
+        # suggested replacement doubao-seedream-5-0-pro-260628. They are also
+        # gone from the pricing page and the Model list. Do not re-add.
+        # doubao-seedream-4-0-250828 stays: on EOS the platform swaps it to
+        # doubao-seedream-4-0-20260415 at the same price. The byteplus/
+        # siblings are separate SKUs and still sold.
         "volcengine/doubao-seedream-4-0",
         "volcengine/doubao-seedream-4-0-250828",
         # Seedream 4.0 (2026-11-27): the official Model list gives
@@ -1606,7 +1607,7 @@ class ModelSyncRules:
         #
         # ⚠️ output_cost_per_image IS THE FALLBACK, NOT THE HEADLINE PRICE.
         # The cost calculator reads it only when no banded key matches. For
-        # the single-price SKUs (4-0, 4-5, 5-0, 5-0-lite) that makes it the
+        # the single-price SKUs (4-0, 5-0-flash) that makes it the
         # one and only price; for 5-0-pro the ≤1.5K band goes there. An
         # earlier version of this file put the >1.5K band in it under a
         # locally-invented name — the calculator saw one unrecognised flat
@@ -1623,12 +1624,9 @@ class ModelSyncRules:
         # input_cost_per_image key — a 0.0 would be forwarded downstream as
         # an override of a field the calculator does not define.
         #
-        # ⚠️ doubao-seedream-5-0 is priced identically to 5-0-lite: the
-        # Volcengine model list shows "doubao-seedream-5-0-260128（同时支持：
-        # doubao-seedream-5-0-lite-260128）", one model under two IDs.
-        #
         # CNY source values: 5-0-pro 0.60 / 0.30 / 0.30 / 0.15 output and
-        # 0.02 input; 5-0 + 5-0-lite 0.22; 4-5 0.25; 4-0 0.20.
+        # 0.02 input; 5-0-flash 0.12; 4-0 0.20. (5-0, 5-0-lite and 4-5 were
+        # retired 2026-12-01 after their EOS; see the allowlist.)
         # Seedream 5.5: template and source note at the top of the module.
         "volcengine/doubao-seedream-5-5": _SEEDREAM_5_5,
         "volcengine/doubao-seedream-5-5-261028": _SEEDREAM_5_5,
@@ -1639,12 +1637,6 @@ class ModelSyncRules:
         # every single-price Seedream SKU, so no new contract.
         "volcengine/doubao-seedream-5-0-flash-260915": _SEEDREAM_FLAT_012,
         "volcengine/doubao-seedream-5-0-flash": _SEEDREAM_FLAT_012,
-        "volcengine/doubao-seedream-5-0-lite-260128": _SEEDREAM_FLAT_022,
-        "volcengine/doubao-seedream-5-0-lite": _SEEDREAM_FLAT_022,
-        "volcengine/doubao-seedream-5-0-260128": _SEEDREAM_FLAT_022,
-        "volcengine/doubao-seedream-5-0": _SEEDREAM_FLAT_022,
-        "volcengine/doubao-seedream-4-5-251128": _SEEDREAM_FLAT_025,
-        "volcengine/doubao-seedream-4-5": _SEEDREAM_FLAT_025,
         "volcengine/doubao-seedream-4-0-250828": _SEEDREAM_FLAT_020,
         "volcengine/doubao-seedream-4-0-260415": _SEEDREAM_FLAT_020,
         "volcengine/doubao-seedream-4-0-20260415": _SEEDREAM_FLAT_020,
@@ -3865,7 +3857,7 @@ class ModelSyncRules:
     PRICE_FIELDS_BY_MODE = {
         # Image generation. OUTPUT fields are listed too, and they matter:
         # a model billed purely on generated images with free input — e.g.
-        # volcengine/doubao-seedream-5-0-lite, whose input is 免费 — has no
+        # volcengine/doubao-seedream-5-0-flash, whose input is 免费 — has no
         # non-zero input field at all and was invisible to this check before
         # 2026-09-17. Third instance of the same defect class, after
         # tiered_pricing (v1.16.19) and realtime input_cost_per_second
@@ -4172,7 +4164,7 @@ class ModelSyncRules:
         #   volcengine/doubao-seedance-2-0-mini-260615  → Doubao-Seedance 2.0 Mini
         #   volcengine/doubao-seedance-2-0              → Doubao-Seedance 2.0
         #   volcengine/doubao-seedream-5-0-pro-260628   → Doubao-Seedream 5.0 Pro
-        #   volcengine/doubao-seedream-5-0-lite         → Doubao-Seedream 5.0 Lite
+        #   volcengine/doubao-seedream-5-0-flash        → Doubao-Seedream 5.0 Flash
         #   new-api/doubao-seedance-2-0-fast            → Doubao-Seedance 2.0 Fast
         #   ecloud_aicc/doubao-seedance-2-0-mini        → Doubao-Seedance 2.0 Mini
         # Dated suffixes (-260128, -260615) are the official Volcengine
