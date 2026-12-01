@@ -767,7 +767,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### v1.16.83 (2026-12-01)
 **New provider ArticuLM (self-hosted models), first entry MiniMax H3; new top-level fields `self_hosted` and `protocol`.** Exported total **239 → 240**. The pin stays at `fcef9cd`.
 
-- ➕ **`articulm/articulm-minimax-h3`**: MiniMax H3 video, $1.00 per M output tokens (equal to MiniMax's public 768P rate of $0.08 per second at 720p; 480p at $0.05 per second derived at the same per-token rate). `provider: articulm` via the new `PROVIDER_BY_KEY_PREFIX`, `raw_data.litellm_provider: volcengine`, `protocol: volcengine`, `self_hosted: true`, `model_family: minimax`. Allowlisted by `ARTICULM_ALLOWED_KEYS` ahead of the provider rules.
+- ➕ **`articulm/articulm-minimax-h3`**: MiniMax H3 video, $1.00 per M output tokens (a policy price anchored to MiniMax's public 768P rate of $0.08 per second; 480p billed at the same per-token rate). `provider: articulm` via the new `PROVIDER_BY_KEY_PREFIX`, `raw_data.litellm_provider: volcengine`, `protocol: volcengine`, `self_hosted: true`, `model_family: minimax`. Allowlisted by `ARTICULM_ALLOWED_KEYS` ahead of the provider rules.
 - 🏷️ **`typesafe/articulm-d3-mini`, `typesafe/articulm-d3-flash`**: `self_hosted: true` and `protocol: typesafe` added (`SELF_HOSTED_KEYS`). Key, provider, `raw_data` and price unchanged.
 - ✅ New tests: provider follows the route except for listed prefixes; ArticuLM keys are exported with a positive price; `self_hosted` / `protocol` invariants; new fields never in `raw_data`; leaf names unique across providers except the `{zai, bigmodel}` and `{volcengine, new-api, ecloud_aicc}` mirror groups, which must match on price, type and family; every `source` is a public HTTPS vendor page.
 
