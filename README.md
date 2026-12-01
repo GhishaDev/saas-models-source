@@ -730,6 +730,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.16.79 (2026-12-01)
+**`gemini-4-argon` doubled price now actually exported; Opus 4.6 fast mode removed.** Exported total unchanged (245). The pin stays at `fcef9cd`.
+
+- 💲 **`gemini/gemini-4-argon`**: v1.16.78 doubled the `PRESTAGED` record, but the pinned snapshot already carries this key, and `PRESTAGED` only injects absent keys, so the export kept the old $2 / $10 rate. The doubled prices (Standard $4 / $20 / $0.20 cached; Batch and Flex $2 / $10 / $0.10; Priority $7.20 / $36 / $0.36) now sit in a `GOOGLE_SYNTH_DATA` overlay, which wins over upstream, and the inert `PRESTAGED` record is deleted. `gemini-4-carbon` is not in the snapshot, so its v1.16.78 change was already exported.
+- 🔧 **`claude-opus-4-6`, `claude-opus-4-6-20260205`**: `supports_speed` → false. The fast-mode docs list only Fable 5.2, Mythos 5.2, Opus 5.5 and Opus 5. Set on the alias, mirrored to the dated key; allowlisted in `CAPABILITY_OVERRIDES`; retire with the Opus 4.8 overlay at the next pin bump.
+
 ### v1.16.78 (2026-12-01)
 **Dated Gemini price changes applied; Opus 4.8 fast mode removed.** Exported total unchanged (245). The pin stays at `fcef9cd`.
 
