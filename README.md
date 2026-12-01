@@ -63,14 +63,11 @@ Two rules learned the hard way:
 
 | Date | What | Direction | Action |
 |---|---|---|---|
-| **2026-12-01** | `gemini-2.5-pro` → routed to `gemini-3.8-flash`, *"billed at Gemini 3.8 Flash rates"*; `gemini-2.5-flash` → routed to `gemini-3.5-flash-lite`, *"billed at Gemini 3.5 Flash-Lite rates"* (deprecations page) | Price will **fall** → we would **over**-bill | On or after the day, verify, then add both to `GOOGLE_ROUTED_PRICE_SOURCES`. Not before: a routed price written today is wrong until then. |
 | **2026-12-31** | `gpt-6-astra-law` promotional pricing, *"available at least through December 31, 2026"* ($10 / $1 cached / $50; >272K $20 / $2 / $75) | Price will probably **rise** → we would **under**-bill | Re-check. Same shape as `gpt-5.6-sol`: no post-promo price is published. |
 | **2026-12-31** | `gpt-6.2-astra-law` promotional pricing (the "Legal model configurations" row), *"at least through December 31, 2026"* ($8 / $0.40 cached / $40; >272K $16 / $0.80 / $60) | Price will probably **rise** → we would **under**-bill | Re-check together with `gpt-6-astra-law`. No post-promo price is published. |
 | **2026-12-31** | Healthcare configurations promotional pricing, *"available at least through December 31, 2026"* (`gpt-6.2-astra-healthcare` $8 / $0.40 / $40, `gpt-6.2-sol-healthcare` $2 / $0.10 / $10, `gpt-6-astra-healthcare` $10 / $1 / $50, `gpt-6.1-sol-healthcare` $2 / $0.10 / $10; >272K tiers too) | Price will probably **rise** → we would **under**-bill | Re-check together with the Astra for Law and Rosalind rows. No post-promo price is published. |
 | **2026-12-31** | `gpt-6-rosalind` promotional pricing, *"at least through December 31, 2026"* ($10 / $1 cached / $50; long context $20 / $2 / $75) | Price will probably **rise** → we would **under**-bill | Re-check together with the two Astra for Law rows. No post-promo price is published. |
 | **2026-11-30** | `gpt-5.6-sol` promotional pricing, *"available until November 30, 2026"* (was *"at least through November 21"*; re-read 2026-11-06) | Price will **rise** → we would **under**-bill | Re-check. No post-promo price is published — nothing can be pre-staged. |
-| **2026-12-01** | `gemini-4-carbon` (GA 2026-11-10): the same tariff and the same doubling as Argon on the next row — $2 / $10 / $0.10 → $4 / $20 / $0.20, every tier | Price will **rise**, and we would **under**-bill | Pre-staged in `PRESTAGED` at today's rate. Same action as Argon. |
-| **2026-12-01** | `gemini-4-argon`: *"$2.00 through November 30, 2026. $4.00 starting December 1, 2026"*. Every tier doubles: output $10 → $20, cache $0.10 → $0.20, Batch / Flex $1 → $2, Priority $3.60 → $7.20 | Price will **rise**, and we would **under**-bill | Argon comes from `PRESTAGED`, which upstream always overrides. Bump the pin once upstream carries the new rate, then delete the pre-staged record. Until then, nothing here changes on its own. |
 | **2027-01-01** | `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`: *"$0.75 through December 31, 2026. $1.50 starting January 1, 2027"* (output $3.75 → $7.50, cache $0.075 → $0.15) | Price will **rise** | Re-check **upstream**, which tracks the effective rate. Do **not** pre-load the future price — that is what made `gemini-3.6-flash` over-bill 2× (v1.16.30). |
 | **2027-03-01** | `gpt-6.2-astra`, `gpt-6.2-sol` Ultrafast: 3× Standard *"through February 28, 2027"*, 6× from March 1, 2027 (6.2 Astra $24 → $48 in, $120 → $240 out; 6.2 Sol $6 → $12, $30 → $60) | Price will **rise** → we would **under**-bill | Both come from `PRESTAGED`. If the pin has not brought them in by then, update the `*_ultrafast` fields to 6×; otherwise re-check upstream. |
 
@@ -95,7 +92,6 @@ OpenAI is explicit: its tables say **"Shutdown date"** and the page defines it a
 | Date | Models we still carry | Replacement |
 |---|---|---|
 | **2026-11-30** | `claude-sonnet-4-5` + dated snapshot — Anthropic: Deprecated 2026-09-30 | `claude-sonnet-5-5` |
-| **2026-12-01** | `gpt-image-1.5`, `gpt-image-1-mini` | `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare` (per OpenAI) |
 | **2026-12-11** | `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `o3` | `gpt-6.1-sol` / `gpt-6.1-terra` / `gpt-6-luna` / `gpt-6.1-sol` (per OpenAI) |
 | **End of Dec 2026** (no exact date) | Kimi K2 series: `moonshot/kimi-k2.7-code`, `kimi-k2.7-code-highspeed`, `kimi-k2.6`. Kimi: *"starting October 31, 2026, K2 series models will no longer be available to newly registered users … We plan to retire all K2 series models by the end of December 2026"*. New Kimi accounts we register after 10-31 cannot call them | `kimi-k3.1-pro` (Kimi's migration link) |
 | **2027-01-06** | `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` | `gpt-realtime-2.1-mini` (per OpenAI) |
@@ -733,6 +729,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.78 (2026-12-01)
+**Dated Gemini price changes applied; Opus 4.8 fast mode removed.** Exported total unchanged (245). The pin stays at `fcef9cd`.
+
+- 💲 **`gemini/gemini-4-argon`, `gemini/gemini-4-carbon`**: the introductory rate ended on November 30. The pricing page now lists, per M: Standard $4 / $20 / $0.20 cached; Batch and Flex $2 / $10 / $0.10; Priority $7.20 / $36 / $0.36. Every price field in both `PRESTAGED` records is doubled to match.
+- 💲 **`gemini/gemini-2.5-pro`, `gemini/gemini-2.5-flash`**: from 2026-12-01 the deprecations page routes them to `gemini-3.8-flash` and `gemini-3.5-flash-lite`, *"billed at"* the target's rates. Both are added to `GOOGLE_ROUTED_PRICE_SOURCES`. The 2.5 Pro Flex >200K overlay is dropped, because routed prices replace every price field. `gemini-2.5-flash-lite` is not deprecated and keeps its own price.
+- 🔧 **`claude-opus-4-8`**: the fast-mode docs list only Fable 5.2, Mythos 5.2, Opus 5.5 and Opus 5, and the fast-mode price table has no Opus 4.8 row. `supports_fast_mode` and `supports_speed` are set to false and the `fast` multiplier is dropped. Both overrides are allowlisted in `CAPABILITY_OVERRIDES`. Upstream main already carries this, so retire the overlay at the next pin bump.
+- The two calendar rows dated 2026-12-01 are removed.
 
 ### v1.16.77 (2026-11-27)
 

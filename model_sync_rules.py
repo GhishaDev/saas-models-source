@@ -1986,6 +1986,17 @@ class ModelSyncRules:
         # including Claude Sonnet 4.5, have a 200k-token context window."
         "claude-sonnet-4-5": {"max_input_tokens": 200000},
         "claude-sonnet-4-5-20250929": {"max_input_tokens": 200000},
+        # Fast mode is no longer offered on Opus 4.8. platform.claude.com/docs/
+        # en/build-with-claude/fast-mode (2026-12-01) lists only Fable 5.2,
+        # Mythos 5.2, Opus 5.5 and Opus 5, and the fast-mode price table has
+        # no Opus 4.8 row. Upstream main already sets both flags false and
+        # drops the "fast" multiplier; the pinned snapshot does not. Retire
+        # this overlay at the next pin bump.
+        "claude-opus-4-8": {
+            "supports_fast_mode": False,
+            "supports_speed": False,
+            "provider_specific_entry": {"us": 1.1},
+        },
     }
 
     # Google / Gemini overlays. Two kinds, same as the other providers:
@@ -2086,11 +2097,6 @@ class ModelSyncRules:
         },
         # Flex prompts over 200K (pricing page, 2026-11-12). Upstream main
         # carries these; the pinned snapshot has Batch and Priority only.
-        "gemini/gemini-2.5-pro": {
-            "input_cost_per_token_above_200k_tokens_flex": 1.25e-06,
-            "output_cost_per_token_above_200k_tokens_flex": 7.5e-06,
-            "cache_read_input_token_cost_above_200k_tokens_flex": 2.5e-07,
-        },
         "gemini/gemini-3.1-pro-preview": {
             "input_cost_per_token_above_200k_tokens_flex": 2e-06,
             "output_cost_per_token_above_200k_tokens_flex": 9e-06,
@@ -2112,9 +2118,17 @@ class ModelSyncRules:
     # billing rule for these two, but for every other routed model it bills
     # the target ("billed at Gemini 3.8 Flash rates"), so each source carries
     # its target's price fields. apply_google_routed_prices copies them.
+    #
+    # From 2026-12-01 (deprecations page): "all API requests to
+    # gemini-2.5-pro will automatically route to gemini-3.8-flash and be
+    # billed at Gemini 3.8 Flash rates"; gemini-2.5-flash routes to
+    # gemini-3.5-flash-lite, "billed at Gemini 3.5 Flash-Lite rates".
+    # gemini-2.5-flash-lite is not deprecated and keeps its own price.
     GOOGLE_ROUTED_PRICE_SOURCES: dict[str, str] = {
         "gemini/gemini-3.5-flash": "gemini/gemini-3.6-flash",
         "gemini/gemini-3.7-flash": "gemini/gemini-3.8-flash",
+        "gemini/gemini-2.5-pro": "gemini/gemini-3.8-flash",
+        "gemini/gemini-2.5-flash": "gemini/gemini-3.5-flash-lite",
     }
 
     # ── Pre-staged models (any provider) ──────────────────────────────────
@@ -2131,8 +2145,10 @@ class ModelSyncRules:
     #   • ai.google.dev/gemini-api/docs/pricing, all four tiers, per M:
     #     Standard $2 / $10 / $0.10 cache, Batch and Flex $1 / $5 / $0.05,
     #     Priority $3.60 / $18 / $0.18; Search and Maps grounding $14 / 1K.
-    #     Every one is "through November 30, 2026"; from December 1 they all
-    #     double. Today's rate is stored (see the dated-price rule above).
+    #     Every one was "through November 30, 2026"; from December 1 they all
+    #     double. Re-checked on 2026-12-01, when the doubled rate took effect:
+    #     Standard $4 / $20 / $0.20, Batch and Flex $2 / $10 / $0.10,
+    #     Priority $7.20 / $36 / $0.36. Those are the prices stored now.
     #   • ai.google.dev/gemini-api/docs/models/gemini-4-argon: inputs text,
     #     image, video, audio and PDF; output text; function calling,
     #     structured outputs, implicit caching only, thinking (low / medium /
@@ -2741,26 +2757,28 @@ class ModelSyncRules:
         # 2026", every tier doubling on 2026-12-01 (Batch / Flex $1 / $5,
         # Priority $3.60 / $18). Same tariff and date as gemini-4-argon, and
         # the same rule: store today's rate, never pre-load the future one.
-        # Implicit caching only; no Free tier.
+        # Re-checked on 2026-12-01, when the doubled rate took effect:
+        # $4 / $20 / $0.20; Batch / Flex $2 / $10 / $0.10; Priority $7.20 /
+        # $36 / $0.36. Implicit caching only; no Free tier.
         "gemini/gemini-4-carbon": {
-            "cache_read_input_token_cost": 1e-07,
-            "cache_read_input_token_cost_batches": 5e-08,
-            "cache_read_input_token_cost_flex": 5e-08,
-            "cache_read_input_token_cost_priority": 1.8e-07,
+            "cache_read_input_token_cost": 2e-07,
+            "cache_read_input_token_cost_batches": 1e-07,
+            "cache_read_input_token_cost_flex": 1e-07,
+            "cache_read_input_token_cost_priority": 3.6e-07,
             "google_maps_grounding_cost_per_query": 0.014,
-            "input_cost_per_token": 2e-06,
-            "input_cost_per_token_batches": 1e-06,
-            "input_cost_per_token_flex": 1e-06,
-            "input_cost_per_token_priority": 3.6e-06,
+            "input_cost_per_token": 4e-06,
+            "input_cost_per_token_batches": 2e-06,
+            "input_cost_per_token_flex": 2e-06,
+            "input_cost_per_token_priority": 7.2e-06,
             "litellm_provider": 'gemini',
             "max_input_tokens": 1048576,
             "max_output_tokens": 1048576,
             "mode": 'chat',
-            "output_cost_per_reasoning_token": 1e-05,
-            "output_cost_per_token": 1e-05,
-            "output_cost_per_token_batches": 5e-06,
-            "output_cost_per_token_flex": 5e-06,
-            "output_cost_per_token_priority": 1.8e-05,
+            "output_cost_per_reasoning_token": 2e-05,
+            "output_cost_per_token": 2e-05,
+            "output_cost_per_token_batches": 1e-05,
+            "output_cost_per_token_flex": 1e-05,
+            "output_cost_per_token_priority": 3.6e-05,
             "prompt_cache_min_tokens": 4096.0,
             "rpm": 2000.0,
             "search_context_cost_per_query": {"search_context_size_low": 0.014, "search_context_size_medium": 0.014, "search_context_size_high": 0.014},
@@ -2845,25 +2863,25 @@ class ModelSyncRules:
             "web_search_billing_unit": 'per_query',
         },
         "gemini/gemini-4-argon": {
-            "cache_read_input_token_cost": 1e-07,
-            "cache_read_input_token_cost_batches": 5e-08,
-            "cache_read_input_token_cost_flex": 5e-08,
-            "cache_read_input_token_cost_priority": 1.8e-07,
+            "cache_read_input_token_cost": 2e-07,
+            "cache_read_input_token_cost_batches": 1e-07,
+            "cache_read_input_token_cost_flex": 1e-07,
+            "cache_read_input_token_cost_priority": 3.6e-07,
             "google_maps_grounding_cost_per_query": 0.014,
-            "input_cost_per_token": 2e-06,
-            "input_cost_per_token_batches": 1e-06,
-            "input_cost_per_token_flex": 1e-06,
-            "input_cost_per_token_priority": 3.6e-06,
+            "input_cost_per_token": 4e-06,
+            "input_cost_per_token_batches": 2e-06,
+            "input_cost_per_token_flex": 2e-06,
+            "input_cost_per_token_priority": 7.2e-06,
             "litellm_provider": "gemini",
             "max_input_tokens": 1048576,
             "max_output_tokens": 1048576,
             "max_tokens": 1048576,
             "mode": "chat",
-            "output_cost_per_reasoning_token": 1e-05,
-            "output_cost_per_token": 1e-05,
-            "output_cost_per_token_batches": 5e-06,
-            "output_cost_per_token_flex": 5e-06,
-            "output_cost_per_token_priority": 1.8e-05,
+            "output_cost_per_reasoning_token": 2e-05,
+            "output_cost_per_token": 2e-05,
+            "output_cost_per_token_batches": 1e-05,
+            "output_cost_per_token_flex": 1e-05,
+            "output_cost_per_token_priority": 3.6e-05,
             "prompt_cache_min_tokens": 4096.0,
             "rpm": 2000.0,
             "search_context_cost_per_query": {"search_context_size_low": 0.014, "search_context_size_medium": 0.014, "search_context_size_high": 0.014},
@@ -4894,7 +4912,16 @@ class ModelSyncRules:
         "jev-preview are aliases of jev-1.14.0. Upstream leaves supports_vision undefined."
     )
 
+    _SRC_OPUS_48_NO_FAST = (
+        "https://platform.claude.com/docs/en/build-with-claude/fast-mode (2026-12-01): 'Fast "
+        "mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast "
+        "mode is in research preview on Claude Opus 5.' No Opus 4.8 row in the fast-mode price "
+        "table. The pinned upstream still sets both flags true."
+    )
+
     CAPABILITY_OVERRIDES: dict[tuple[str, str], str] = {
+        ("claude-opus-4-8", "supports_fast_mode"): _SRC_OPUS_48_NO_FAST,
+        ("claude-opus-4-8", "supports_speed"): _SRC_OPUS_48_NO_FAST,
         **dict.fromkeys(
             [
                 (k, "supports_vision")
