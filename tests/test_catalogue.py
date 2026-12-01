@@ -327,3 +327,69 @@ def test_gpt_6_rosalind_matches_the_pricing_page(exported_models):
     assert entry["input_cost_per_token"] == pytest.approx(1e-05)
     assert entry["output_cost_per_token"] == pytest.approx(5e-05)
     assert entry["cache_read_input_token_cost"] == pytest.approx(1e-06)
+
+
+# ── model_family ──────────────────────────────────────────────────────────
+
+MODEL_FAMILIES_V1 = {
+    "openai", "anthropic", "google", "glm", "deepseek", "kimi", "qwen",
+    "seed", "typesafe", "articulm", "minimax",
+}
+
+
+def test_model_family_set_is_frozen():
+    # Consumers key reports on these values. Adding or renaming one is a
+    # deliberate change: update this snapshot, the README table and tell
+    # downstream in the changelog.
+    assert set(ModelSyncRules.MODEL_FAMILIES) == MODEL_FAMILIES_V1
+
+
+def test_every_family_mapping_targets_a_known_family():
+    # Catches a typo in a mapping that no exported entry uses yet.
+    targets = set(ModelSyncRules._SINGLE_FAMILY_PROVIDERS.values())
+    targets |= {family for _, family in ModelSyncRules._MODEL_FAMILY_PATTERNS}
+    assert targets <= ModelSyncRules.MODEL_FAMILIES, sorted(targets - ModelSyncRules.MODEL_FAMILIES)
+
+
+def test_every_exported_entry_has_a_known_model_family(exported_models):
+    for key, entry in exported_models.items():
+        family = entry.get("model_family")
+        assert family in ModelSyncRules.MODEL_FAMILIES, f"{key}: model_family {family!r}"
+
+
+def test_exported_model_family_matches_the_resolver(exported_models):
+    for key, entry in exported_models.items():
+        assert entry["model_family"] == ModelSyncRules.resolve_model_family(key, entry["provider"]), key
+
+
+def test_model_family_is_top_level_only(exported_models):
+    for key, entry in exported_models.items():
+        assert "model_family" not in entry["raw_data"], key
+
+
+@pytest.mark.parametrize("key, provider, family", [
+    ("typesafe/jev-1.14.0", "typesafe", "typesafe"),
+    ("typesafe/articulm-d3-mini", "typesafe", "articulm"),
+    ("volcengine/doubao-seedance-2-0", "volcengine", "seed"),
+    ("byteplus/seedream-4-5", "byteplus", "seed"),
+    ("byteplus/dola-seedream-5-5", "byteplus", "seed"),
+    ("new-api/doubao-seedance-2-0", "new-api", "seed"),
+    ("dashscope/qwen3.8-max", "dashscope", "qwen"),
+    ("zai/glm-5", "zai", "glm"),
+    ("bigmodel/glm-5", "bigmodel", "glm"),
+    ("gpt-5", "openai", "openai"),
+])
+def test_model_family_examples(key, provider, family):
+    assert ModelSyncRules.resolve_model_family(key, provider) == family
+
+
+@pytest.mark.parametrize("key, provider", [
+    # Third-party models on multi-brand hosts must get an explicit pattern;
+    # there is no fallback to the host's brand.
+    ("volcengine/deepseek-v4-1-flash-261017", "volcengine"),
+    ("dashscope/glm-5", "dashscope"),
+    ("typesafe/some-new-model", "typesafe"),
+    ("byteplus/seed-2-0-lite-260428", "byteplus"),
+])
+def test_unmatched_key_on_a_multi_family_host_does_not_resolve(key, provider):
+    assert ModelSyncRules.resolve_model_family(key, provider) is None
