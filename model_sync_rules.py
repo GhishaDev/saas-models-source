@@ -1997,6 +1997,11 @@ class ModelSyncRules:
             "supports_speed": False,
             "provider_specific_entry": {"us": 1.1},
         },
+        # Same page, same list: Opus 4.6 is not offered fast mode either. The
+        # pinned upstream sets supports_speed true (no fast_mode flag, no
+        # "fast" multiplier). claude-opus-4-6-20260205 inherits the flag via
+        # CAPABILITY_MIRRORS. Retire with the Opus 4.8 overlay.
+        "claude-opus-4-6": {"supports_speed": False},
     }
 
     # Google / Gemini overlays. Two kinds, same as the other providers:
@@ -2033,6 +2038,31 @@ class ModelSyncRules:
     #     Upstream has since corrected it to False, so the override became
     #     redundant and was removed.
     GOOGLE_SYNTH_DATA: dict[str, dict[str, Any]] = {
+        # Gemini 4 Argon — the introductory rate ended on 2026-11-30. The
+        # pricing page ("$2.00 through November 30, 2026. $4.00 starting
+        # December 1, 2026"), re-checked 2026-12-01, per M: Standard $4 / $20
+        # / $0.20 cached; Batch and Flex $2 / $10 / $0.10; Priority $7.20 /
+        # $36 / $0.36. Search and Maps grounding unchanged at $14 / 1K.
+        # The pinned upstream snapshot already carries this key at the old
+        # rate, so a PRESTAGED record (injected only when the key is absent)
+        # cannot change it; this overlay does. Delete it once a pin bump
+        # brings in upstream's doubled rate (capability_check then reports
+        # these fields as redundant).
+        "gemini/gemini-4-argon": {
+            "input_cost_per_token": 4e-06,
+            "input_cost_per_token_batches": 2e-06,
+            "input_cost_per_token_flex": 2e-06,
+            "input_cost_per_token_priority": 7.2e-06,
+            "output_cost_per_token": 2e-05,
+            "output_cost_per_reasoning_token": 2e-05,
+            "output_cost_per_token_batches": 1e-05,
+            "output_cost_per_token_flex": 1e-05,
+            "output_cost_per_token_priority": 3.6e-05,
+            "cache_read_input_token_cost": 2e-07,
+            "cache_read_input_token_cost_batches": 1e-07,
+            "cache_read_input_token_cost_flex": 1e-07,
+            "cache_read_input_token_cost_priority": 3.6e-07,
+        },
         # Gemini Decision 1 — Google's decision model for the Decisions API:
         # typed questions (yes/no, choice, score) over text, images, video,
         # audio and PDFs, answered with calibrated probabilities and ZERO
@@ -2139,21 +2169,6 @@ class ModelSyncRules:
     # upstream's record wins and this entry is inert — delete it then. Unlike
     # the *_SYNTH_DATA overlays this can never pin a stale price over a newer
     # upstream one. Overlays still apply on top (they run after this step).
-    #
-    # gemini/gemini-4-argon — copied from upstream main (159b5b2, 2026-10-21)
-    # without bumping the pin, and checked field by field on 2026-10-23:
-    #   • ai.google.dev/gemini-api/docs/pricing, all four tiers, per M:
-    #     Standard $2 / $10 / $0.10 cache, Batch and Flex $1 / $5 / $0.05,
-    #     Priority $3.60 / $18 / $0.18; Search and Maps grounding $14 / 1K.
-    #     Every one was "through November 30, 2026"; from December 1 they all
-    #     double. Re-checked on 2026-12-01, when the doubled rate took effect:
-    #     Standard $4 / $20 / $0.20, Batch and Flex $2 / $10 / $0.10,
-    #     Priority $7.20 / $36 / $0.36. Those are the prices stored now.
-    #   • ai.google.dev/gemini-api/docs/models/gemini-4-argon: inputs text,
-    #     image, video, audio and PDF; output text; function calling,
-    #     structured outputs, implicit caching only, thinking (low / medium /
-    #     high, so no minimal), URL context, search grounding. Max output is
-    #     65,536 by default and 1,048,576 with long decode; the ceiling is kept.
     #
     # gpt-6.1-terra — copied from upstream main (c905cd0, 2026-10-27) without
     # bumping the pin, and checked on 2026-10-27 against
@@ -2861,52 +2876,6 @@ class ModelSyncRules:
             "supports_web_search": True,
             "tpm": 800000.0,
             "web_search_billing_unit": 'per_query',
-        },
-        "gemini/gemini-4-argon": {
-            "cache_read_input_token_cost": 2e-07,
-            "cache_read_input_token_cost_batches": 1e-07,
-            "cache_read_input_token_cost_flex": 1e-07,
-            "cache_read_input_token_cost_priority": 3.6e-07,
-            "google_maps_grounding_cost_per_query": 0.014,
-            "input_cost_per_token": 4e-06,
-            "input_cost_per_token_batches": 2e-06,
-            "input_cost_per_token_flex": 2e-06,
-            "input_cost_per_token_priority": 7.2e-06,
-            "litellm_provider": "gemini",
-            "max_input_tokens": 1048576,
-            "max_output_tokens": 1048576,
-            "max_tokens": 1048576,
-            "mode": "chat",
-            "output_cost_per_reasoning_token": 2e-05,
-            "output_cost_per_token": 2e-05,
-            "output_cost_per_token_batches": 1e-05,
-            "output_cost_per_token_flex": 1e-05,
-            "output_cost_per_token_priority": 3.6e-05,
-            "prompt_cache_min_tokens": 4096.0,
-            "rpm": 2000.0,
-            "search_context_cost_per_query": {"search_context_size_low": 0.014, "search_context_size_medium": 0.014, "search_context_size_high": 0.014},
-            "source": "https://ai.google.dev/gemini-api/docs/pricing",
-            "supported_endpoints": ["/v1/chat/completions", "/v1/completions"],
-            "supported_modalities": ["text", "image", "audio", "video"],
-            "supported_output_modalities": ["text"],
-            "supports_audio_input": True,
-            "supports_audio_output": False,
-            "supports_function_calling": True,
-            "supports_minimal_reasoning_effort": False,
-            "supports_native_streaming": True,
-            "supports_parallel_function_calling": True,
-            "supports_pdf_input": True,
-            "supports_prompt_caching": True,
-            "supports_reasoning": True,
-            "supports_response_schema": True,
-            "supports_system_messages": True,
-            "supports_tool_choice": True,
-            "supports_url_context": True,
-            "supports_video_input": True,
-            "supports_vision": True,
-            "supports_web_search": True,
-            "tpm": 800000.0,
-            "web_search_billing_unit": "per_query",
         },
         "gpt-6.1-terra": {
             "cache_creation_input_token_cost": 1.25e-06,
@@ -4922,6 +4891,7 @@ class ModelSyncRules:
     CAPABILITY_OVERRIDES: dict[tuple[str, str], str] = {
         ("claude-opus-4-8", "supports_fast_mode"): _SRC_OPUS_48_NO_FAST,
         ("claude-opus-4-8", "supports_speed"): _SRC_OPUS_48_NO_FAST,
+        ("claude-opus-4-6", "supports_speed"): _SRC_OPUS_48_NO_FAST,
         **dict.fromkeys(
             [
                 (k, "supports_vision")
