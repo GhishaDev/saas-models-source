@@ -730,6 +730,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.16.80 (2026-12-01)
+**Seedream 5.5 top output band added.** Exported total unchanged (245). The pin stays at `fcef9cd`.
+
+- 💲 **`volcengine/doubao-seedream-5-5` (+ `-261028`), `byteplus/dola-seedream-5-5` (+ `-261028`)**: both pricing pages now list a third output band for images above 4.63M px (up to 8.30M px, 2880²): Volcengine ¥0.52 per image (stored ÷ 7.0), BytePlus $0.079. Stored under the new keys `output_cost_per_image_above_2k` and `output_cost_per_image_layer_decomposition_above_2k` (the page gives one price for single-image and layer decomposition). `..._above_1_5k` now covers only 2.61M-4.63M px.
+- ⚠️ **New key for downstream readers.** A cost calculator that does not know `..._above_2k` keeps billing >4.63M px images at the `..._above_1_5k` rate (¥0.23 / $0.035), i.e. under-bills that band until it reads the new key.
+
 ### v1.16.79 (2026-12-01)
 **`gemini-4-argon` doubled price now actually exported; Opus 4.6 fast mode removed.** Exported total unchanged (245). The pin stays at `fcef9cd`.
 

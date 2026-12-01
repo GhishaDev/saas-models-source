@@ -9307,8 +9307,10 @@
         "output_cost_per_image": 0.018571428571428572,
         "output_cost_per_image_1_5k_and_below": 0.018571428571428572,
         "output_cost_per_image_above_1_5k": 0.032857142857142856,
+        "output_cost_per_image_above_2k": 0.07428571428571429,
         "output_cost_per_image_layer_decomposition_1_5k_and_below": 0.018571428571428572,
         "output_cost_per_image_layer_decomposition_above_1_5k": 0.032857142857142856,
+        "output_cost_per_image_layer_decomposition_above_2k": 0.07428571428571429,
         "supports_vision": true
       }
     },
@@ -9338,8 +9340,10 @@
         "output_cost_per_image": 0.018571428571428572,
         "output_cost_per_image_1_5k_and_below": 0.018571428571428572,
         "output_cost_per_image_above_1_5k": 0.032857142857142856,
+        "output_cost_per_image_above_2k": 0.07428571428571429,
         "output_cost_per_image_layer_decomposition_1_5k_and_below": 0.018571428571428572,
         "output_cost_per_image_layer_decomposition_above_1_5k": 0.032857142857142856,
+        "output_cost_per_image_layer_decomposition_above_2k": 0.07428571428571429,
         "supports_vision": true
       }
     },
@@ -10157,8 +10161,10 @@
         "output_cost_per_image": 0.02,
         "output_cost_per_image_1_5k_and_below": 0.02,
         "output_cost_per_image_above_1_5k": 0.035,
+        "output_cost_per_image_above_2k": 0.079,
         "output_cost_per_image_layer_decomposition_1_5k_and_below": 0.02,
         "output_cost_per_image_layer_decomposition_above_1_5k": 0.035,
+        "output_cost_per_image_layer_decomposition_above_2k": 0.079,
         "supports_vision": true
       }
     },
@@ -10188,8 +10194,10 @@
         "output_cost_per_image": 0.02,
         "output_cost_per_image_1_5k_and_below": 0.02,
         "output_cost_per_image_above_1_5k": 0.035,
+        "output_cost_per_image_above_2k": 0.079,
         "output_cost_per_image_layer_decomposition_1_5k_and_below": 0.02,
         "output_cost_per_image_layer_decomposition_above_1_5k": 0.035,
+        "output_cost_per_image_layer_decomposition_above_2k": 0.079,
         "supports_vision": true
       }
     },

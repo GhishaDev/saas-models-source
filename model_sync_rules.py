@@ -107,10 +107,17 @@ def _seedream_flat(cny_per_image: float) -> dict[str, Any]:
 
 # Seedream 5.5 (pricing page updated 2026-11-12): EVERY reference image is
 # billed (¥0.05, no free first image, so input_cost_per_image is exact here,
-# not a marginal rate) and the output has two pixel bands, ≤2.61M px (1.5K)
-# ¥0.13 and 2.61M-4.63M px ¥0.23. The page gives one price per band for both
+# not a marginal rate) and the output has three pixel bands, ≤2.61M px (1.5K)
+# ¥0.13, 2.61M-4.63M px (2K) ¥0.23 and, added by 2026-12-01, 4.63M-8.30M px
+# (up to 2880², "3K") ¥0.52. The page gives one price per band for both
 # single-image and layer-decomposition requests, so the layer keys repeat the
 # single-image bands instead of being left to the calculator's fallback.
+#
+# ⚠️ NEW KEY CONTRACT (2026-12-01): `..._above_2k` is the >4.63M px band, and
+# `..._above_1_5k` now means the 2.61M-4.63M px band only. A downstream
+# calculator that does not know `..._above_2k` yet bills >4.63M px images at
+# the `..._above_1_5k` rate (under-bills, as before this key existed) until
+# it learns the new key.
 _SEEDREAM_5_5: dict[str, Any] = {
     "litellm_provider": "volcengine",
     "mode": "image_generation",
@@ -120,8 +127,10 @@ _SEEDREAM_5_5: dict[str, Any] = {
     "output_cost_per_image": _cny_per_image_to_usd_per_image(0.13),  # fallback = <=1.5K band
     "output_cost_per_image_1_5k_and_below": _cny_per_image_to_usd_per_image(0.13),
     "output_cost_per_image_above_1_5k": _cny_per_image_to_usd_per_image(0.23),
+    "output_cost_per_image_above_2k": _cny_per_image_to_usd_per_image(0.52),
     "output_cost_per_image_layer_decomposition_1_5k_and_below": _cny_per_image_to_usd_per_image(0.13),
     "output_cost_per_image_layer_decomposition_above_1_5k": _cny_per_image_to_usd_per_image(0.23),
+    "output_cost_per_image_layer_decomposition_above_2k": _cny_per_image_to_usd_per_image(0.52),
     "supports_vision": True,
 }
 
@@ -156,7 +165,9 @@ _BYTEPLUS_SEEDREAM_PRO: dict[str, Any] = {
 # dola-seedream-5-5-261028 (pricing page, read 2026-11-13): input image
 # $0.008 each (every image), output 921,600 <= P <= 2,601,123.84 px $0.020 and
 # up to 4,624,220.16 px $0.035 — the same two bands as Volcengine's ¥0.13 /
-# ¥0.23, one price for single-image and layer decomposition alike.
+# ¥0.23, one price for single-image and layer decomposition alike. A third
+# band, up to 2880² (8,294,400 px) $0.079, was listed by 2026-12-01; it uses
+# the `..._above_2k` key (contract in the Volcengine Seedream 5.5 note).
 _BYTEPLUS_SEEDREAM_5_5: dict[str, Any] = {
     "litellm_provider": "byteplus",
     "mode": "image_generation",
@@ -166,8 +177,10 @@ _BYTEPLUS_SEEDREAM_5_5: dict[str, Any] = {
     "output_cost_per_image": 0.02,  # fallback = the <=1.5K band
     "output_cost_per_image_1_5k_and_below": 0.02,
     "output_cost_per_image_above_1_5k": 0.035,
+    "output_cost_per_image_above_2k": 0.079,
     "output_cost_per_image_layer_decomposition_1_5k_and_below": 0.02,
     "output_cost_per_image_layer_decomposition_above_1_5k": 0.035,
+    "output_cost_per_image_layer_decomposition_above_2k": 0.079,
     "supports_vision": True,
 }
 
