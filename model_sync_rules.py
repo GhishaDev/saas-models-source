@@ -4384,6 +4384,49 @@ class ModelSyncRules:
             return True
         return False
 
+    # ── Model family (reporting dimension) ────────────────────────────────
+    # Closed set: the brand a model belongs to, independent of who hosts it.
+    # Consumers group reports by it; an unknown value is a consumer-side
+    # "other". New values only by PR, together with the snapshot test in
+    # tests/. "articulm" means ArticuLM's own models only (today Decision 3.0);
+    # a model ArticuLM merely hosts keeps its own brand (a self-hosted DeepSeek
+    # is "deepseek").
+    MODEL_FAMILIES = frozenset({
+        "openai", "anthropic", "google", "glm", "deepseek", "kimi", "qwen",
+        "seed", "typesafe", "articulm", "minimax",
+    })
+
+    # Providers that only ever carry one family get a default.
+    _SINGLE_FAMILY_PROVIDERS: dict[str, str] = {
+        "openai": "openai",
+        "anthropic": "anthropic",
+        "google": "google",
+        "zai": "glm",
+        "bigmodel": "glm",
+        "deepseek": "deepseek",
+        "moonshot": "kimi",
+    }
+
+    # Multi-family hosts (and any key that must override its provider's
+    # default) match on the full key. A key on a multi-family host that
+    # matches nothing resolves to None, and the export test fails: there is
+    # deliberately no fallback, so a newly whitelisted third-party model on
+    # Volcengine or DashScope cannot be silently filed under the host's brand.
+    _MODEL_FAMILY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+        (re.compile(r"^typesafe/jev-"), "typesafe"),
+        (re.compile(r"^typesafe/articulm-d3-"), "articulm"),
+        (re.compile(r"^dashscope/qwen"), "qwen"),
+        (re.compile(r"^(?:volcengine|byteplus|new-api|ecloud_aicc)/(?:doubao-|dola-|dreamina-)?seed(?:ance|ream)-"), "seed"),
+    )
+
+    @classmethod
+    def resolve_model_family(cls, model_key: str, provider: str) -> str | None:
+        """Return the model family for an exported key, or None if unresolved."""
+        for pattern, family in cls._MODEL_FAMILY_PATTERNS:
+            if pattern.search(model_key):
+                return family
+        return cls._SINGLE_FAMILY_PROVIDERS.get(provider)
+
     @classmethod
     def filter_model(cls, model_key: str, model_data: dict[str, Any]) -> dict[str, Any] | None:
         """
@@ -4421,6 +4464,7 @@ class ModelSyncRules:
             "model_key": model_key,
             "provider": mapped_provider,
             "type": model_type,
+            "model_family": cls.resolve_model_family(model_key, mapped_provider),
             "friendly_name": friendly_name,
             "is_default_available": default_available,
             "input_cost_per_token": model_data.get("input_cost_per_token"),

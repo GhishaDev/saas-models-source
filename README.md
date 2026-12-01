@@ -513,6 +513,7 @@ These models require special access or configuration and are not available to al
       "model_key": "claude-sonnet-4-6",
       "provider": "anthropic",
       "type": "language",
+      "model_family": "anthropic",
       "friendly_name": "Claude 4.6 Sonnet",
       "is_default_available": true,
       "input_cost_per_token": 3e-06,
@@ -528,6 +529,7 @@ These models require special access or configuration and are not available to al
       "model_key": "o3",
       "provider": "openai",
       "type": "language",
+      "model_family": "openai",
       "friendly_name": "o3",
       "is_default_available": false,
       "input_cost_per_token": 2e-06,
@@ -542,6 +544,7 @@ These models require special access or configuration and are not available to al
       "model_key": "gpt-image-1.5",
       "provider": "openai",
       "type": "image",
+      "model_family": "openai",
       "friendly_name": "GPT Image 1.5",
       "is_default_available": false,
       "input_cost_per_token": 5e-06,
@@ -556,6 +559,7 @@ These models require special access or configuration and are not available to al
       "model_key": "claude-sonnet-4-5-20250929",
       "provider": "anthropic",
       "type": "language",
+      "model_family": "anthropic",
       "friendly_name": "Claude Sonnet 4.5",
       "is_default_available": true,
       "input_cost_per_token": 3e-06,
@@ -607,6 +611,26 @@ These models require special access or configuration and are not available to al
   }
 }
 ```
+
+### `model_family`
+
+Every entry carries `model_family`, the brand the model belongs to, independent of who hosts it. Consumers use it to group reports. The set is closed (one PR changes it, together with the snapshot test):
+
+| `model_family` | Entries |
+|---|---|
+| `openai` | `openai` provider |
+| `anthropic` | `anthropic` provider |
+| `google` | `google` provider (Gemini and Google image models) |
+| `glm` | `zai` and `bigmodel` providers |
+| `deepseek` | `deepseek` provider |
+| `kimi` | `moonshot` provider |
+| `qwen` | `dashscope/qwen*` |
+| `seed` | ByteDance Seedance / Seedream on `volcengine`, `byteplus`, `new-api`, `ecloud_aicc` |
+| `typesafe` | `typesafe/jev-*` |
+| `articulm` | ArticuLM's own models (today `typesafe/articulm-d3-*`) |
+| `minimax` | MiniMax models (none exported yet) |
+
+Single-brand providers get a default; hosts that can carry several brands (`volcengine`, `byteplus`, `dashscope`, `typesafe`, the mirror gateways) are matched by key pattern, and a key that matches no pattern fails the tests instead of being filed under the host's brand. A model that a host merely serves keeps its own brand.
 
 ## Project Structure
 
@@ -729,6 +753,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.82 (2026-12-01)
+**New top-level field `model_family` on every entry.** Exported total unchanged (239). The pin stays at `fcef9cd`.
+
+- ➕ **`model_family`** names the brand a model belongs to, independent of who hosts it, for grouping reports. Closed set: `openai`, `anthropic`, `google`, `glm`, `deepseek`, `kimi`, `qwen`, `seed`, `typesafe`, `articulm`, `minimax` (see *Output Format → `model_family`*). `typesafe/articulm-d3-*` are `articulm`, not `typesafe`.
+- No other field changes: `provider`, `raw_data` and every price are byte-identical to v1.16.81; the only difference in each record is the added key.
 
 ### v1.16.81 (2026-12-01)
 **Retired the three Volcengine Seedream models that reached end of service.** Exported total **245 → 239**. The pin stays at `fcef9cd`.
