@@ -156,7 +156,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--provider",
-        choices=sorted(set(ModelSyncRules.PROVIDER_MAPPING.values())),
+        choices=sorted(set(ModelSyncRules.PROVIDER_MAPPING.values()) | set(ModelSyncRules.PROVIDER_BY_KEY_PREFIX.values())),
         help="Filter to specific provider only",
     )
 

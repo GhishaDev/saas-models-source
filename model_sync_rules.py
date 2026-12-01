@@ -324,6 +324,52 @@ class ModelSyncRules:
     }
     TYPESAFE_SYNTH_DATA.update(ARTICULM_D3_SYNTH_DATA)
 
+    # ── ArticuLM (self-hosted models) ─────────────────────────────────────
+    # ArticuLM is the provider for models this catalogue's operators deploy
+    # themselves. It is classified by HOST, not by brand, so it has no route
+    # of its own: raw_data.litellm_provider carries the real route (the
+    # gateway adapter that speaks the model's protocol), and the top-level
+    # provider comes from the key prefix (PROVIDER_BY_KEY_PREFIX).
+    #
+    # Prices are the customer sale price, set by policy. Sources must be
+    # public URLs; no hosting details belong in this public repo.
+    PROVIDER_BY_KEY_PREFIX: dict[str, str] = {"articulm/": "articulm"}
+
+    # Applied before PROVIDER_EXCLUSION_RULES: the route provider's reverse
+    # whitelist (volcengine, typesafe) would otherwise drop these keys.
+    ARTICULM_ALLOWED_KEYS = frozenset({
+        "articulm/articulm-minimax-h3",
+    })
+
+    # MiniMax H3 video. Billed on usage.completion_tokens at $1 per M tokens.
+    # The official MiniMax pricing page lists MiniMax-H3 at $0.08 per second
+    # for 768P; at 720p the model emits 80,000 tokens per second, so $1/M
+    # equals that rate. 480p (50,000 tokens per second, $0.05 per second) is
+    # not a tier MiniMax lists for the standard model: it is derived at the
+    # same per-token rate. Input video and images are not billed separately.
+    # 2K is not offered. Capability flags wait for end-to-end verification.
+    ARTICULM_SYNTH_DATA: dict[str, dict[str, Any]] = {
+        "articulm/articulm-minimax-h3": {
+            "litellm_provider": "volcengine",
+            "mode": "video_generation",
+            "source": "https://platform.minimax.io/docs/guides/pricing",
+            "output_cost_per_token": 1e-06,
+        },
+    }
+
+    # Entries outside articulm/ that are also self-hosted with a policy price
+    # (no vendor price page). Decision 3.0 stays under typesafe/ for now.
+    SELF_HOSTED_KEYS = frozenset({
+        "typesafe/articulm-d3-mini",
+        "typesafe/articulm-d3-flash",
+    })
+
+    # Top-level `protocol`: the gateway route-prefix name, verbatim. New
+    # values only by PR, checked against the gateway's provider list. Emitted
+    # on host-classified (self-hosted) entries, where it equals
+    # raw_data.litellm_provider; mirror gateways never emit it.
+    PROTOCOLS = frozenset({"typesafe", "volcengine", "openai"})
+
     # zai/glm whitelist — only these keys are allowed through provider filter.
     # Includes models present on the LiteLLM source today, plus pre-staged SKUs
     # that exist on z.ai's official pricing page but are not yet synced upstream.
@@ -3819,6 +3865,11 @@ class ModelSyncRules:
                 'provider_exclusion', 'exact_match', 'date_pattern', 'global_exclusion'
             (False, None) if not excluded
         """
+        # ArticuLM keys are allowlisted ahead of every other rule: their
+        # route provider's reverse whitelist would otherwise drop them.
+        if model_key in cls.ARTICULM_ALLOWED_KEYS:
+            return False, None
+
         # Provider-specific exclusion rules have highest priority
         if provider and cls.should_exclude_by_provider(model_key, provider):
             return True, "provider_exclusion"
@@ -4052,6 +4103,10 @@ class ModelSyncRules:
             gemini-2.5-flash → Gemini 2.5 Flash
         """
         key = model_key.lower()
+
+        # ArticuLM: articulm/articulm-minimax-h3 → ArticuLM MiniMax H3
+        if key == "articulm/articulm-minimax-h3":
+            return "ArticuLM MiniMax H3"
 
         # Anthropic: claude-opus-4-1 → Claude Opus 4.1
         # Official naming (Claude 4.x / 5 generation) is variant-first:
@@ -4418,6 +4473,7 @@ class ModelSyncRules:
     _MODEL_FAMILY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
         (re.compile(r"^typesafe/jev-"), "typesafe"),
         (re.compile(r"^typesafe/articulm-d3-"), "articulm"),
+        (re.compile(r"^articulm/articulm-minimax-"), "minimax"),
         (re.compile(r"^dashscope/qwen"), "qwen"),
         (re.compile(r"^(?:volcengine|byteplus|new-api|ecloud_aicc)/(?:doubao-|dola-|dreamina-)?seed(?:ance|ream)-"), "seed"),
     )
@@ -4429,6 +4485,18 @@ class ModelSyncRules:
             if pattern.search(model_key):
                 return family
         return cls._SINGLE_FAMILY_PROVIDERS.get(provider)
+
+    @classmethod
+    def resolve_provider(cls, model_key: str, litellm_provider: str | None) -> str:
+        """Top-level provider: an explicit key prefix wins, else the route provider."""
+        for prefix, provider in cls.PROVIDER_BY_KEY_PREFIX.items():
+            if model_key.startswith(prefix):
+                return provider
+        return cls.map_provider_name(litellm_provider)
+
+    @classmethod
+    def is_self_hosted(cls, model_key: str, provider: str) -> bool:
+        return provider == "articulm" or model_key in cls.SELF_HOSTED_KEYS
 
     @classmethod
     def filter_model(cls, model_key: str, model_data: dict[str, Any]) -> dict[str, Any] | None:
@@ -4458,12 +4526,12 @@ class ModelSyncRules:
             return None
 
         # Transform and return model data
-        mapped_provider = cls.map_provider_name(provider)
+        mapped_provider = cls.resolve_provider(model_key, provider)
         model_type = cls.map_mode_to_type(mode)
         friendly_name = cls.format_model_name(model_key, mapped_provider)
         default_available = cls.is_default_available(model_key, mapped_provider, model_type)
 
-        return {
+        record: dict[str, Any] = {
             "model_key": model_key,
             "provider": mapped_provider,
             "type": model_type,
@@ -4480,8 +4548,13 @@ class ModelSyncRules:
             ),
             "supports_function_calling": model_data.get("supports_function_calling", False),
             "supports_json_output": model_data.get("supports_json_mode", False),
-            "raw_data": model_data,
         }
+        # Emitted only where they apply, so every other record is unchanged.
+        if cls.is_self_hosted(model_key, mapped_provider):
+            record["self_hosted"] = True
+            record["protocol"] = provider
+        record["raw_data"] = model_data
+        return record
 
     @classmethod
     def apply_zai_synth(cls, models: dict[str, Any]) -> dict[str, Any]:
@@ -4657,6 +4730,20 @@ class ModelSyncRules:
         """
         merged: dict[str, Any] = dict(models)
         for key, synth in cls.MOONSHOT_SYNTH_DATA.items():
+            existing = merged.get(key)
+            merged[key] = dict(synth) if existing is None else {**existing, **synth}
+        return merged
+
+    @classmethod
+    def apply_articulm_synth(cls, models: dict[str, Any]) -> dict[str, Any]:
+        """
+        Inject ARTICULM_SYNTH_DATA. These keys never exist upstream; an
+        upstream record of the same key would be overlaid, not replaced.
+
+        Does not mutate the input.
+        """
+        merged: dict[str, Any] = dict(models)
+        for key, synth in cls.ARTICULM_SYNTH_DATA.items():
             existing = merged.get(key)
             merged[key] = dict(synth) if existing is None else {**existing, **synth}
         return merged
@@ -5163,6 +5250,7 @@ ModelSyncRules.SYNTH_PIPELINE = (
     ModelSyncRules.__dict__["apply_byteplus_synth"],
     ModelSyncRules.__dict__["apply_anthropic_synth"],
     ModelSyncRules.__dict__["apply_typesafe_synth"],
+    ModelSyncRules.__dict__["apply_articulm_synth"],
     ModelSyncRules.__dict__["apply_gateway_endpoints"],  # after all vendor synths
     ModelSyncRules.__dict__["apply_capability_mirrors"],  # after all vendor synths
     ModelSyncRules.__dict__["apply_newapi_synth"],
