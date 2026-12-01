@@ -341,13 +341,19 @@ class ModelSyncRules:
         "articulm/articulm-minimax-h3",
     })
 
-    # MiniMax H3 video. Billed on usage.completion_tokens at $1 per M tokens.
-    # The official MiniMax pricing page lists MiniMax-H3 at $0.08 per second
-    # for 768P; at 720p the model emits 80,000 tokens per second, so $1/M
-    # equals that rate. 480p (50,000 tokens per second, $0.05 per second) is
-    # not a tier MiniMax lists for the standard model: it is derived at the
-    # same per-token rate. Input video and images are not billed separately.
-    # 2K is not offered. Capability flags wait for end-to-end verification.
+    # Display names, one per ArticuLM key (the brand casing cannot be
+    # derived from the key). A test requires an entry for every allowed key.
+    ARTICULM_DISPLAY_NAMES: dict[str, str] = {
+        "articulm/articulm-minimax-h3": "ArticuLM MiniMax H3",
+    }
+
+    # MiniMax H3 video. Billed on usage.completion_tokens at $1 per M tokens,
+    # a policy sale price anchored to MiniMax's public rate for MiniMax-H3
+    # (768P $0.08 per second, official pricing page): a 720p second costs the
+    # same here. 480p is billed at the same per-token rate; MiniMax lists no
+    # 480P tier for the standard model. Input video and images are not billed
+    # separately. 2K is not offered. Capability flags wait for end-to-end
+    # verification.
     ARTICULM_SYNTH_DATA: dict[str, dict[str, Any]] = {
         "articulm/articulm-minimax-h3": {
             "litellm_provider": "volcengine",
@@ -3866,7 +3872,9 @@ class ModelSyncRules:
             (False, None) if not excluded
         """
         # ArticuLM keys are allowlisted ahead of every other rule: their
-        # route provider's reverse whitelist would otherwise drop them.
+        # route provider's reverse whitelist would otherwise drop them. This
+        # also bypasses EXCLUDE_MODEL_KEYS, so retiring an ArticuLM key means
+        # deleting it from ARTICULM_ALLOWED_KEYS and ARTICULM_SYNTH_DATA.
         if model_key in cls.ARTICULM_ALLOWED_KEYS:
             return False, None
 
@@ -4104,9 +4112,9 @@ class ModelSyncRules:
         """
         key = model_key.lower()
 
-        # ArticuLM: articulm/articulm-minimax-h3 → ArticuLM MiniMax H3
-        if key == "articulm/articulm-minimax-h3":
-            return "ArticuLM MiniMax H3"
+        # ArticuLM: explicit names (ARTICULM_DISPLAY_NAMES).
+        if key in cls.ARTICULM_DISPLAY_NAMES:
+            return cls.ARTICULM_DISPLAY_NAMES[key]
 
         # Anthropic: claude-opus-4-1 → Claude Opus 4.1
         # Official naming (Claude 4.x / 5 generation) is variant-first:
@@ -4489,8 +4497,9 @@ class ModelSyncRules:
     @classmethod
     def resolve_provider(cls, model_key: str, litellm_provider: str | None) -> str:
         """Top-level provider: an explicit key prefix wins, else the route provider."""
+        key = model_key.lower()
         for prefix, provider in cls.PROVIDER_BY_KEY_PREFIX.items():
-            if model_key.startswith(prefix):
+            if key.startswith(prefix):
                 return provider
         return cls.map_provider_name(litellm_provider)
 

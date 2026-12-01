@@ -443,6 +443,18 @@ def test_protocol_is_whitelisted_and_matches_the_route_on_self_hosted_entries(ex
             assert entry.get("protocol") == entry["raw_data"].get("litellm_provider"), key
 
 
+def test_protocol_only_on_self_hosted_entries(exported_models):
+    for key, entry in exported_models.items():
+        if "protocol" in entry:
+            assert entry.get("self_hosted") is True, f"{key}: protocol without self_hosted"
+
+
+def test_every_articulm_key_has_a_display_name(exported_models):
+    assert set(ModelSyncRules.ARTICULM_DISPLAY_NAMES) == set(ModelSyncRules.ARTICULM_ALLOWED_KEYS)
+    for key, name in ModelSyncRules.ARTICULM_DISPLAY_NAMES.items():
+        assert exported_models[key]["friendly_name"] == name
+
+
 def test_mirror_gateways_never_emit_protocol(exported_models):
     for key, entry in exported_models.items():
         if entry["provider"] in ("new-api", "ecloud_aicc"):
