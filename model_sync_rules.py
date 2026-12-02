@@ -3122,15 +3122,101 @@ class ModelSyncRules:
             "output_cost_per_token": 5e-05,
             "output_cost_per_token_above_272k_tokens": 7.5e-05,
         },
-        # gpt-5.6 carries gpt-5.6-sol's tariff field for field, but upstream
-        # lacks the two Batch 12-hour cache-write fields sol has (2.5x the
-        # Batch input, $5 / $10 above 272K).
+        # gpt-5.6 carries gpt-5.6-sol's tariff field for field. The pricing
+        # page (checked 2026-12-02) lists GPT-5.6 Sol at $5 input / $0.50
+        # cached / $6.25 30-minute write / $12.50 12-hour write / $30 output
+        # per M, and $10 / $1 / $12.50 / $25 / $45 above 272K; Batch and Flex
+        # are half of Standard, Fast (formerly Priority) is double. The pinned
+        # upstream still has the older $4 / $20 tariff; upstream main already
+        # carries these values, so drop the price fields here at the next pin
+        # bump. Upstream also lacks the two Batch 12-hour cache-write fields
+        # for gpt-5.6 that sol has (2.5x the Batch input); keep those.
         "gpt-5.6": {
             "max_input_tokens": 1050000,
-            "cache_creation_input_token_cost_above_12hr_batches": 5e-06,
-            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1e-05,
+            "cache_creation_input_token_cost": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 2.5e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 5e-05,
+            "cache_creation_input_token_cost_above_12hr_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_priority": 2.5e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_priority": 2.5e-05,
+            "cache_creation_input_token_cost_batches": 3.125e-06,
+            "cache_creation_input_token_cost_flex": 3.125e-06,
+            "cache_creation_input_token_cost_priority": 1.25e-05,
+            "cache_read_input_token_cost": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+            "cache_read_input_token_cost_above_272k_tokens_batches": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_flex": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 2e-06,
+            "cache_read_input_token_cost_batches": 2.5e-07,
+            "cache_read_input_token_cost_flex": 2.5e-07,
+            "cache_read_input_token_cost_priority": 1e-06,
+            "input_cost_per_token": 5e-06,
+            "input_cost_per_token_above_272k_tokens": 1e-05,
+            "input_cost_per_token_above_272k_tokens_batches": 5e-06,
+            "input_cost_per_token_above_272k_tokens_flex": 5e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 2e-05,
+            "input_cost_per_token_batches": 2.5e-06,
+            "input_cost_per_token_flex": 2.5e-06,
+            "input_cost_per_token_priority": 1e-05,
+            "output_cost_per_token": 3e-05,
+            "output_cost_per_token_above_272k_tokens": 4.5e-05,
+            "output_cost_per_token_above_272k_tokens_batches": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_flex": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 9e-05,
+            "output_cost_per_token_batches": 1.5e-05,
+            "output_cost_per_token_flex": 1.5e-05,
+            "output_cost_per_token_priority": 6e-05,
         },
-        "gpt-5.6-sol": {"max_input_tokens": 1050000},
+        "gpt-5.6-sol": {
+            "max_input_tokens": 1050000,
+            "cache_creation_input_token_cost": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 2.5e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 5e-05,
+            "cache_creation_input_token_cost_above_12hr_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_priority": 2.5e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_priority": 2.5e-05,
+            "cache_creation_input_token_cost_batches": 3.125e-06,
+            "cache_creation_input_token_cost_flex": 3.125e-06,
+            "cache_creation_input_token_cost_priority": 1.25e-05,
+            "cache_read_input_token_cost": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+            "cache_read_input_token_cost_above_272k_tokens_batches": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_flex": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 2e-06,
+            "cache_read_input_token_cost_batches": 2.5e-07,
+            "cache_read_input_token_cost_flex": 2.5e-07,
+            "cache_read_input_token_cost_priority": 1e-06,
+            "input_cost_per_token": 5e-06,
+            "input_cost_per_token_above_272k_tokens": 1e-05,
+            "input_cost_per_token_above_272k_tokens_batches": 5e-06,
+            "input_cost_per_token_above_272k_tokens_flex": 5e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 2e-05,
+            "input_cost_per_token_batches": 2.5e-06,
+            "input_cost_per_token_flex": 2.5e-06,
+            "input_cost_per_token_priority": 1e-05,
+            "output_cost_per_token": 3e-05,
+            "output_cost_per_token_above_272k_tokens": 4.5e-05,
+            "output_cost_per_token_above_272k_tokens_batches": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_flex": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 9e-05,
+            "output_cost_per_token_batches": 1.5e-05,
+            "output_cost_per_token_flex": 1.5e-05,
+            "output_cost_per_token_priority": 6e-05,
+        },
         "gpt-5.6-terra": {"max_input_tokens": 1050000},
         "gpt-5.6-luna": {"max_input_tokens": 1050000},
         # Standalone TTS — billed per CHARACTER, a field upstream lacks.
@@ -3167,11 +3253,9 @@ class ModelSyncRules:
             "supports_pdf_input": False,  # CAPABILITY_OVERRIDES: "text, image" only
             "output_cost_per_image_token_batches": 1.5e-05,
         },
-        # Upstream marks these two PDF-capable; their model pages say "Input
+        # Upstream marks gpt-image-2 PDF-capable; its model page says "Input
         # modalities: text, image". See _SRC_GPT_IMAGE_NO_PDF.
         "gpt-image-2": {"supports_pdf_input": False, "output_cost_per_image_token_batches": 1.5e-05},
-        "gpt-image-1.5": {"supports_pdf_input": False, "output_cost_per_image_token_batches": 1.6e-05},
-        "gpt-image-1-mini": {"output_cost_per_image_token_batches": 4e-06},
         # GPT Image 2.6 (pre-staged in PRESTAGED): "Input modalities: text,
         # image". Upstream sets supports_pdf_input=true, as it did for 2.5.
         # Absent at the pin, so no allowlist entry yet; add both pairs to
@@ -3464,6 +3548,14 @@ class ModelSyncRules:
         "gpt-image-1",
         "o3-mini",
         "o4-mini",
+        # Third batch, retired from the export 2026-12-02. Same page, "Past
+        # deprecations": shutdown date Dec 1, 2026, notice date Jun 2, 2026.
+        #
+        #   key               shutdown      replacement
+        #   gpt-image-1-mini  2026-12-01    gpt-image-2.6-sunburst / -flare
+        #   gpt-image-1.5     2026-12-01    gpt-image-2.6-sunburst / -flare
+        "gpt-image-1-mini",
+        "gpt-image-1.5",
         # OpenAI responses-mode variants outside the approved whitelist.
         # (gpt-5.3-codex is the sanctioned responses SKU; the wider codex /
         # pro / deep-research families are intentionally kept out — same
@@ -4957,7 +5049,7 @@ class ModelSyncRules:
         **dict.fromkeys(
             [
                 (k, "supports_pdf_input")
-                for k in ("gpt-image-2", "gpt-image-1.5", "gpt-image-2.5-sunburst", "gpt-image-2.5-flare")
+                for k in ("gpt-image-2", "gpt-image-2.5-sunburst", "gpt-image-2.5-flare")
             ],
             _SRC_GPT_IMAGE_NO_PDF,
         ),
