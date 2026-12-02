@@ -1985,12 +1985,6 @@ class ModelSyncRules:
     # 5.1 and Fable 5.1 cache-read at 0.025x base input ($0.25), Opus 5.5 at
     # 0.05x ($0.20), everything else 0.1x — per the pricing-page footnote.
     ANTHROPIC_SYNTH_DATA: dict[str, dict[str, Any]] = {
-        # Upstream regressed Sonnet 4.5 to a 1M context (2026-09, likely from
-        # the retired context-1m beta). platform.claude.com/docs/en/
-        # build-with-claude/context-windows (2026-09-30): "Other Claude models,
-        # including Claude Sonnet 4.5, have a 200k-token context window."
-        "claude-sonnet-4-5": {"max_input_tokens": 200000},
-        "claude-sonnet-4-5-20250929": {"max_input_tokens": 200000},
         # Fast mode is no longer offered on Opus 4.8. platform.claude.com/docs/
         # en/build-with-claude/fast-mode (2026-12-01) lists only Fable 5.2,
         # Mythos 5.2, Opus 5.5 and Opus 5, and the fast-mode price table has
@@ -3593,6 +3587,15 @@ class ModelSyncRules:
         # Specialized models table at $5 / $0.50 / $25.)
         "gpt-5.5-cyber",
         # Note: gpt-audio-* and gpt-realtime-* are excluded via EXCLUDE_PATTERNS
+        # Anthropic: RETIRED on Anthropic-operated platforms 2026-11-30,
+        # retired from the export 2026-12-02. platform.claude.com/docs/en/
+        # about-claude/model-deprecations lists claude-sonnet-4-5-20250929 as
+        # "Retired" (deprecated 2026-09-30, retired 2026-11-30; replacement
+        # claude-sonnet-5-5), and the retirement "includes claude-sonnet-4-5,
+        # the same model's ID without a date". "Requests to retired models
+        # fail." Only Bedrock still serves it, which this catalogue excludes.
+        "claude-sonnet-4-5",
+        "claude-sonnet-4-5-20250929",
         # Gemini non-standard models
         "gemini/gemini-gemma-2-27b-it",
         "gemini/gemini-gemma-2-9b-it",
@@ -4602,8 +4605,8 @@ class ModelSyncRules:
 
         Two behaviours, keyed on whether upstream already carries the SKU:
           • Present upstream → overlay (``{**existing, **synth}``), for fields
-            upstream gets wrong (currently the claude-sonnet-4-5 context
-            window) or time-boxed price patches. Remove each once upstream
+            upstream gets wrong (such as the Opus 4.8 fast-mode flags) or
+            time-boxed price patches. Remove each once upstream
             catches up.
           • Absent upstream → inject the synth entry wholesale, for complete
             pre-staged models. A partial overlay entry whose SKU is missing
@@ -5117,7 +5120,6 @@ class ModelSyncRules:
         # id of each pair, so the other side read as unsupported. Source is
         # whichever side upstream flagged.
         "claude-haiku-4-5": "claude-haiku-4-5-20251001",
-        "claude-sonnet-4-5": "claude-sonnet-4-5-20250929",
         "claude-opus-4-5": "claude-opus-4-5-20251101",
         "claude-opus-4-6-20260205": "claude-opus-4-6",
         "claude-opus-4-7-20260416": "claude-opus-4-7",
