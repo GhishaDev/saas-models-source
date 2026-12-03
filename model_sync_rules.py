@@ -3570,6 +3570,13 @@ class ModelSyncRules:
         "gemini/gemini-3.8-flash-lite-tts",
         "gemini-3.8-live",
         "gemini-3.8-live-extended-thinking",
+        # Same scope rule, 2026-12 arrivals on live upstream: the Gemini 4 Live
+        # API pair, both mode "realtime" with audio in and out. The pricing
+        # page lists them as Live API models (audio priced per token and per
+        # minute). Excluded before the next pin bump brings them in: they
+        # carry no "-preview" suffix, so nothing else keeps them out.
+        "gemini/gemini-4-live",
+        "gemini/gemini-4-live-translate",
         # DEFERRED, not rejected: ai.google.dev calls gemini-omni-1.1-flash
         # "our next-generation video generation and editing model", but
         # upstream classifies it as mode "chat" and carries only the $1.50 in
