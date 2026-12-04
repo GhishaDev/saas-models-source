@@ -6,7 +6,7 @@ A comprehensive tool for filtering and syncing AI model data from LiteLLM, desig
 
 ## Features
 
-- **Multi-Provider Support**: Filters models from OpenAI, Anthropic, Google, Z.AI (GLM international), Bigmodel (智谱开放平台, GLM domestic), DeepSeek, Moonshot (Kimi), DashScope (阿里云百炼 / Alibaba Cloud Model Studio — Qwen), Volcengine (ByteDance Ark domestic — Doubao Seedance video), BytePlus (ByteDance Ark overseas — Dreamina Seedance video), TypeSafe (Jev decision models), and two aggregator mirrors: new-api and ecloud_aicc
+- **Multi-Provider Support**: Filters models from OpenAI, Anthropic, Google, Z.AI (GLM international), Bigmodel (智谱开放平台, GLM domestic), DeepSeek, Moonshot (Kimi), DashScope (阿里云百炼 / Alibaba Cloud Model Studio — Qwen), Volcengine (ByteDance Ark domestic — Doubao Seedance video), BytePlus (ByteDance Ark overseas — Dreamina Seedance video), TypeSafe (Jev decision models), ArticuLM (self-hosted models), and two aggregator mirrors: new-api and ecloud_aicc
 - **Multi-Modal Support**: Chat (language), embedding, image generation, video generation, and audio (speech / transcription) models
 - **Smart Filtering Rules**: Comprehensive exclusion rules for deprecated, preview, and versioned models
 - **Mode-Aware Price Validation**: Validates pricing using mode-specific fields (per-token, per-image-token, per-image)
@@ -29,6 +29,7 @@ A comprehensive tool for filtering and syncing AI model data from LiteLLM, desig
 - **ecloud_aicc (aggregator gateway)**: Second mirror provider — same mechanic as new-api, distinct namespace so deployments routing through the ecloud_aicc gateway can address SKUs by their aggregator-side name. Currently mirrors the same 9 Seedance SKUs from `volcengine/doubao-seedance-*`
 - **TypeSafe (decision models)**: `typesafe/jev-1.14.0` (newest), `typesafe/jev-1.13.0` and the documented aliases `jev-latest` / `jev-preview` (both → 1.14.0), reverse-whitelisted by `TYPESAFE_ALLOWED_KEYS`. Jev returns typed answers (a probability, a choice or a score), not text; $0.042 per M input tokens, output free ([docs.typesafe.ai/models](https://docs.typesafe.ai/models)). Text and image input (`supports_vision`, since v1.16.66). Exported as type **`decision`**.
 - **Decision 3.0 under `typesafe/` (decision models, not TypeSafe's)**: `typesafe/articulm-d3-mini` and `typesafe/articulm-d3-flash`, the open-weight [d3-mini](https://huggingface.co/vllm-sr/d3-mini) (4.54B) and [d3-flash](https://huggingface.co/vllm-sr/d3-flash) (8.39B) decision models of the vLLM Semantic Router project (Apache-2.0), self-hosted behind a System One endpoint. Listed under `typesafe/` only because that is the provider a proxy routes `/v1/systemone` upstreams through; the `articulm-` prefix keeps them apart from Jev. No vendor price page exists, so prices are set by policy against Jev's tariff: d3-flash $0.042 and d3-mini $0.021 per M input tokens, output free. Text, images and video in; input limit 32,768 tokens (the longest input the model cards document). Exported as type **`decision`** (`ARTICULM_D3_SYNTH_DATA`).
+- **ArticuLM (self-hosted models)**: models the catalogue's operators deploy themselves, classified by **host**, not by brand. The key prefix `articulm/` sets the top-level `provider: articulm` (`PROVIDER_BY_KEY_PREFIX`); `raw_data.litellm_provider` keeps the real gateway route, which is also emitted as top-level `protocol`. Prices are policy sale prices. Today: **`articulm/articulm-minimax-h3`** (MiniMax H3 video, `protocol: volcengine`, `model_family: minimax`), **$1.00 per M output tokens**. This is a policy sale price anchored to the [MiniMax pricing page](https://platform.minimax.io/docs/guides/pricing), which lists MiniMax-H3 768P at $0.08 per second: a 720p second costs the same here. 480p is billed at the same per-token rate; MiniMax lists no 480P tier for the standard model. Input video and images are not billed separately; 2K is not offered.
 
 ## Supported Model Types
 
@@ -574,6 +575,7 @@ These models require special access or configuration and are not available to al
       "model_key": "volcengine/doubao-seedance-2-0-260128",
       "provider": "volcengine",
       "type": "video",
+      "model_family": "seed",
       "friendly_name": "Doubao-Seedance 2.0",
       "is_default_available": false,
       "input_cost_per_token": null,
@@ -597,6 +599,7 @@ These models require special access or configuration and are not available to al
       "model_key": "zai/glm-4.5v",
       "provider": "zai",
       "type": "language",
+      "model_family": "glm",
       "friendly_name": "GLM-4.5V",
       "is_default_available": true,
       "input_cost_per_token": 6e-07,
@@ -628,9 +631,18 @@ Every entry carries `model_family`, the brand the model belongs to, independent 
 | `seed` | ByteDance Seedance / Seedream media models on `volcengine`, `byteplus`, `new-api`, `ecloud_aicc` (not the Seed LLMs, which have no pattern yet) |
 | `typesafe` | `typesafe/jev-*` |
 | `articulm` | Models offered under the ArticuLM name, i.e. ArticuLM's own builds (today `typesafe/articulm-d3-*`, built on the open-weight Decision 3.0 release) |
-| `minimax` | MiniMax models (none exported yet) |
+| `minimax` | MiniMax models (today `articulm/articulm-minimax-h3`) |
 
 Single-brand providers get a default; hosts that can carry several brands (`volcengine`, `byteplus`, `dashscope`, `typesafe`, the mirror gateways) are matched by key pattern, and a key that matches no pattern fails the tests instead of being filed under the host's brand. A third-party brand that a host merely serves keeps its own family.
+
+### `self_hosted` and `protocol`
+
+Two top-level fields appear only on the entries they apply to, so every other record is unchanged:
+
+- `self_hosted: true` — no vendor price page; the price is set by policy. Set on every `articulm/*` entry and on the keys in `SELF_HOSTED_KEYS` (today `typesafe/articulm-d3-mini` and `-flash`). Price audits against vendor pages should skip these entries.
+- `protocol` — the gateway route-prefix name, verbatim, from a closed list (`typesafe`, `volcengine`, `openai`); new values only by PR. Emitted on self-hosted entries, where it equals `raw_data.litellm_provider`. Mirror gateways never emit it.
+
+None of the three new fields (`model_family`, `self_hosted`, `protocol`) is ever written into `raw_data`.
 
 ## Project Structure
 
@@ -753,6 +765,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.83 (2026-12-01)
+**New provider ArticuLM (self-hosted models), first entry MiniMax H3; new top-level fields `self_hosted` and `protocol`.** Exported total **239 → 240**. The pin stays at `fcef9cd`.
+
+- ➕ **`articulm/articulm-minimax-h3`**: MiniMax H3 video, $1.00 per M output tokens (a policy price anchored to MiniMax's public 768P rate of $0.08 per second; 480p billed at the same per-token rate). `provider: articulm` via the new `PROVIDER_BY_KEY_PREFIX`, `raw_data.litellm_provider: volcengine`, `protocol: volcengine`, `self_hosted: true`, `model_family: minimax`. Allowlisted by `ARTICULM_ALLOWED_KEYS` ahead of the provider rules.
+- 🏷️ **`typesafe/articulm-d3-mini`, `typesafe/articulm-d3-flash`**: `self_hosted: true` and `protocol: typesafe` added (`SELF_HOSTED_KEYS`). Key, provider, `raw_data` and price unchanged.
+- ✅ New tests: provider follows the route except for listed prefixes; ArticuLM keys are exported with a positive price; `self_hosted` / `protocol` invariants; new fields never in `raw_data`; leaf names unique across providers except the `{zai, bigmodel}` and `{volcengine, new-api, ecloud_aicc}` mirror groups, which must match on price, type and family; every `source` is a public HTTPS vendor page.
 
 ### v1.16.82 (2026-12-01)
 **New top-level field `model_family` on every entry.** Exported total unchanged (239). The pin stays at `fcef9cd`.

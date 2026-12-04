@@ -393,3 +393,161 @@ def test_model_family_examples(key, provider, family):
 ])
 def test_unmatched_key_on_a_multi_family_host_does_not_resolve(key, provider):
     assert ModelSyncRules.resolve_model_family(key, provider) is None
+
+
+# ── ArticuLM provider, self_hosted, protocol ──────────────────────────────
+
+def test_top_level_provider_follows_the_route_except_for_explicit_prefixes(exported_models):
+    for key, entry in exported_models.items():
+        prefixed = [p for prefix, p in ModelSyncRules.PROVIDER_BY_KEY_PREFIX.items() if key.startswith(prefix)]
+        expected = prefixed[0] if prefixed else ModelSyncRules.map_provider_name(entry["raw_data"].get("litellm_provider"))
+        assert entry["provider"] == expected, key
+
+
+def test_provider_by_key_prefix_is_articulm_only():
+    # Phase 1: only articulm/ is host-classified by key prefix. Host-classified
+    # keys whose prefix already equals their route need no entry here.
+    assert ModelSyncRules.PROVIDER_BY_KEY_PREFIX == {"articulm/": "articulm"}
+
+
+def test_every_articulm_key_is_exported_with_a_price(exported_models):
+    for key in ModelSyncRules.ARTICULM_ALLOWED_KEYS:
+        assert key in exported_models, f"{key} was filtered out of the export"
+        raw = exported_models[key]["raw_data"]
+        priced = [f for f in raw if "cost" in f and isinstance(raw[f], (int, float)) and raw[f] > 0]
+        assert priced, f"{key} has no positive price; a placeholder must never be merged"
+
+
+def test_articulm_keys_carry_the_articulm_prefix():
+    for key in ModelSyncRules.ARTICULM_ALLOWED_KEYS | set(ModelSyncRules.ARTICULM_SYNTH_DATA):
+        assert key.startswith("articulm/articulm-"), key
+    assert set(ModelSyncRules.ARTICULM_SYNTH_DATA) == set(ModelSyncRules.ARTICULM_ALLOWED_KEYS)
+
+
+def test_self_hosted_only_on_articulm_or_listed_keys(exported_models):
+    for key, entry in exported_models.items():
+        expected = entry["provider"] == "articulm" or key in ModelSyncRules.SELF_HOSTED_KEYS
+        assert entry.get("self_hosted", False) is expected, key
+        if "self_hosted" in entry:
+            assert entry["self_hosted"] is True, f"{key}: emit self_hosted only as true"
+    for key in ModelSyncRules.SELF_HOSTED_KEYS:
+        assert key in exported_models, f"SELF_HOSTED_KEYS lists {key}, which is not exported"
+
+
+def test_protocol_is_whitelisted_and_matches_the_route_on_self_hosted_entries(exported_models):
+    assert ModelSyncRules.PROTOCOLS == {"typesafe", "volcengine", "openai"}
+    for key, entry in exported_models.items():
+        if "protocol" in entry:
+            assert entry["protocol"] in ModelSyncRules.PROTOCOLS, f"{key}: protocol {entry['protocol']!r}"
+        if entry.get("self_hosted"):
+            assert entry.get("protocol") == entry["raw_data"].get("litellm_provider"), key
+
+
+def test_protocol_only_on_self_hosted_entries(exported_models):
+    for key, entry in exported_models.items():
+        if "protocol" in entry:
+            assert entry.get("self_hosted") is True, f"{key}: protocol without self_hosted"
+
+
+def test_every_articulm_key_has_a_display_name(exported_models):
+    assert set(ModelSyncRules.ARTICULM_DISPLAY_NAMES) == set(ModelSyncRules.ARTICULM_ALLOWED_KEYS)
+    for key, name in ModelSyncRules.ARTICULM_DISPLAY_NAMES.items():
+        assert exported_models[key]["friendly_name"] == name
+
+
+def test_mirror_gateways_never_emit_protocol(exported_models):
+    for key, entry in exported_models.items():
+        if entry["provider"] in ("new-api", "ecloud_aicc"):
+            assert "protocol" not in entry, key
+
+
+def test_new_fields_are_top_level_only(exported_models):
+    for key, entry in exported_models.items():
+        for field in ("model_family", "self_hosted", "protocol"):
+            assert field not in entry["raw_data"], f"{key}: {field} leaked into raw_data"
+
+
+def test_d3_entries_keep_their_key_route_and_price(exported_models):
+    for key, price in (("typesafe/articulm-d3-mini", 2.1e-08), ("typesafe/articulm-d3-flash", 4.2e-08)):
+        entry = exported_models[key]
+        assert entry["provider"] == "typesafe"
+        assert entry["model_family"] == "articulm"
+        assert entry["raw_data"]["litellm_provider"] == "typesafe"
+        assert entry["raw_data"]["input_cost_per_token"] == price
+        assert entry["self_hosted"] is True and entry["protocol"] == "typesafe"
+
+
+def test_h3_entry(exported_models):
+    entry = exported_models["articulm/articulm-minimax-h3"]
+    assert entry["provider"] == "articulm"
+    assert entry["type"] == "video"
+    assert entry["model_family"] == "minimax"
+    assert entry["friendly_name"] == "ArticuLM MiniMax H3"
+    assert entry["protocol"] == "volcengine" and entry["self_hosted"] is True
+    assert entry["raw_data"]["output_cost_per_token"] == 1e-06
+    assert entry["raw_data"]["source"] == "https://platform.minimax.io/docs/guides/pricing"
+
+
+# ── Leaf names across providers ───────────────────────────────────────────
+
+# Groups whose records are copies of each other by design. A downstream reader
+# that keys on the leaf name alone is only safe while these stay identical.
+LEAF_MIRROR_GROUPS = ({"zai", "bigmodel"}, {"volcengine", "new-api", "ecloud_aicc"})
+
+
+def _billing(entry):
+    raw = entry["raw_data"]
+    fields = {f: raw[f] for f in raw if ("cost" in f or f == "tiered_pricing") and raw[f] not in (0, 0.0, None)}
+    return entry["type"], entry["model_family"], sorted(fields.items(), key=lambda kv: kv[0])
+
+
+def test_leaf_names_are_unique_across_providers_except_mirror_groups(exported_models):
+    by_leaf: dict[str, list[str]] = {}
+    for key in exported_models:
+        by_leaf.setdefault(key.rsplit("/", 1)[-1], []).append(key)
+    for leaf, keys in by_leaf.items():
+        providers = {exported_models[k]["provider"] for k in keys}
+        if len(providers) < 2:
+            continue
+        assert any(providers <= group for group in LEAF_MIRROR_GROUPS), (
+            f"leaf {leaf!r} appears under {sorted(providers)}: rename the key or extend a mirror group"
+        )
+        # 0 counts as absent; protocol is deliberately not compared.
+        billings = {repr(_billing(exported_models[k])) for k in keys}
+        assert len(billings) == 1, f"mirror leaf {leaf!r} differs in price, type or family across {sorted(keys)}"
+
+
+# ── Public-repo guard ─────────────────────────────────────────────────────
+
+PUBLIC_SOURCE_DOMAINS = {
+    "developers.openai.com", "platform.claude.com", "docs.anthropic.com", "ai.google.dev",
+    "aistudio.google.com", "docs.z.ai", "docs.bigmodel.cn", "platform.kimi.ai",
+    "api-docs.deepseek.com", "www.qwencloud.com", "www.alibabacloud.com",
+    "docs.modelstudio.console.alibabacloud.com", "www.volcengine.com", "docs.volcengine.com",
+    "docs.byteplus.com", "docs.typesafe.ai", "huggingface.co", "vercel.com", "platform.minimax.io",
+}
+
+
+def test_every_source_is_a_public_https_url(exported_models):
+    from urllib.parse import urlparse
+
+    for key, entry in exported_models.items():
+        source = entry["raw_data"].get("source")
+        if source is None:
+            continue
+        url = urlparse(source)
+        assert url.scheme == "https", f"{key}: source {source!r}"
+        assert url.hostname in PUBLIC_SOURCE_DOMAINS, (
+            f"{key}: source host {url.hostname!r} is not a known public vendor page; "
+            "add it here only if it is public"
+        )
+
+
+def test_no_internal_decision_record_numbers_in_public_files():
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    pattern = re.compile("AD" + r"R-\d+")
+    for name in ("README.md", "model_sync_rules.py", "filter_models.py"):
+        hits = pattern.findall((root / name).read_text(encoding="utf-8"))
+        assert not hits, f"{name} references {sorted(set(hits))}"

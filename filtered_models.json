@@ -10547,6 +10547,8 @@
       "supports_vision": true,
       "supports_function_calling": false,
       "supports_json_output": false,
+      "self_hosted": true,
+      "protocol": "typesafe",
       "raw_data": {
         "litellm_provider": "typesafe",
         "mode": "evaluation",
@@ -10577,6 +10579,8 @@
       "supports_vision": true,
       "supports_function_calling": false,
       "supports_json_output": false,
+      "self_hosted": true,
+      "protocol": "typesafe",
       "raw_data": {
         "litellm_provider": "typesafe",
         "mode": "evaluation",
@@ -10590,6 +10594,30 @@
           "/v1/decisions",
           "/v1/systemone"
         ]
+      }
+    },
+    "articulm/articulm-minimax-h3": {
+      "model_key": "articulm/articulm-minimax-h3",
+      "provider": "articulm",
+      "type": "video",
+      "model_family": "minimax",
+      "friendly_name": "ArticuLM MiniMax H3",
+      "is_default_available": false,
+      "input_cost_per_token": null,
+      "output_cost_per_token": 1e-06,
+      "cache_read_input_token_cost": null,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "supports_vision": false,
+      "supports_function_calling": false,
+      "supports_json_output": false,
+      "self_hosted": true,
+      "protocol": "volcengine",
+      "raw_data": {
+        "litellm_provider": "volcengine",
+        "mode": "video_generation",
+        "source": "https://platform.minimax.io/docs/guides/pricing",
+        "output_cost_per_token": 1e-06
       }
     },
     "new-api/doubao-seedance-2-0": {
