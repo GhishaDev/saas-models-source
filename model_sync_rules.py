@@ -4567,6 +4567,11 @@ class ModelSyncRules:
         }
         # Emitted only where they apply, so every other record is unchanged.
         if cls.is_self_hosted(model_key, mapped_provider):
+            if provider not in cls.PROTOCOLS:
+                raise ValueError(
+                    f"{model_key}: route {provider!r} is not in PROTOCOLS; "
+                    "add it there (checked against the gateway) before exporting"
+                )
             record["self_hosted"] = True
             record["protocol"] = provider
         record["raw_data"] = model_data
