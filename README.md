@@ -639,8 +639,8 @@ Single-brand providers get a default; hosts that can carry several brands (`volc
 
 Two top-level fields appear only on the entries they apply to, so every other record is unchanged:
 
-- `self_hosted: true` — no vendor price page; the price is set by policy. Set on every `articulm/*` entry and on the keys in `SELF_HOSTED_KEYS` (today `typesafe/articulm-d3-mini` and `-flash`). Price audits against vendor pages should skip these entries.
-- `protocol` — the gateway route-prefix name, verbatim, from a closed list (`typesafe`, `volcengine`, `openai`); new values only by PR. Emitted on self-hosted entries, where it equals `raw_data.litellm_provider`. Mirror gateways never emit it.
+- `self_hosted: true` — the offering has no price page of its own; the price is set by policy (a vendor page may still be cited as the anchor in `source`). Set on every `articulm/*` entry and on the keys in `SELF_HOSTED_KEYS` (today `typesafe/articulm-d3-mini` and `-flash`). Price audits against vendor pages should skip these entries.
+- `protocol` — the gateway route-prefix name, verbatim, from a closed list (`typesafe`, `volcengine`, `openai`); new values only by PR. Emitted on self-hosted entries, where it equals `raw_data.litellm_provider`. Mirror gateways never emit it. A self-hosted entry whose route is not in the list stops the export with an error.
 
 None of the three new fields (`model_family`, `self_hosted`, `protocol`) is ever written into `raw_data`.
 
@@ -765,6 +765,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.84 (2026-12-04)
+**Review follow-ups for the ArticuLM release.** Export unchanged (240). The pin stays at `fcef9cd`.
+
+- 🛡️ A self-hosted entry whose route is not in `PROTOCOLS` now stops the export with an error, instead of relying on the tests alone.
+- ✅ New test pins the export field order (`self_hosted` / `protocol` sit between `supports_json_output` and `raw_data`).
+- 📝 `self_hosted` wording: the offering has no price page of its own; a vendor page may still be the cited anchor.
 
 ### v1.16.83 (2026-12-01)
 **New provider ArticuLM (self-hosted models), first entry MiniMax H3; new top-level fields `self_hosted` and `protocol`.** Exported total **239 → 240**. The pin stays at `fcef9cd`.

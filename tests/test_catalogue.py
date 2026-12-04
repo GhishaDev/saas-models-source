@@ -551,3 +551,26 @@ def test_no_internal_decision_record_numbers_in_public_files():
     for name in ("README.md", "model_sync_rules.py", "filter_models.py"):
         hits = pattern.findall((root / name).read_text(encoding="utf-8"))
         assert not hits, f"{name} references {sorted(set(hits))}"
+
+
+# Consumers that diff the export as text rely on a stable field order.
+EXPORT_FIELD_ORDER = (
+    "model_key", "provider", "type", "model_family", "friendly_name", "is_default_available",
+    "input_cost_per_token", "output_cost_per_token", "cache_read_input_token_cost",
+    "max_input_tokens", "max_output_tokens", "supports_vision", "supports_function_calling",
+    "supports_json_output",
+)
+
+
+def test_export_field_order_is_fixed(exported_models):
+    for key, entry in exported_models.items():
+        fields = list(entry)
+        optional = [f for f in ("self_hosted", "protocol") if f in entry]
+        assert fields == [*EXPORT_FIELD_ORDER, *optional, "raw_data"], f"{key}: {fields}"
+
+
+def test_self_hosted_route_outside_protocols_stops_the_export(monkeypatch):
+    monkeypatch.setattr(ModelSyncRules, "PROTOCOLS", frozenset({"openai"}))
+    data = dict(ModelSyncRules.ARTICULM_SYNTH_DATA["articulm/articulm-minimax-h3"])
+    with pytest.raises(ValueError, match="not in PROTOCOLS"):
+        ModelSyncRules.filter_model("articulm/articulm-minimax-h3", data)
