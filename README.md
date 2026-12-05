@@ -15,7 +15,7 @@ A comprehensive tool for filtering and syncing AI model data from LiteLLM, desig
 
 ## Supported Providers
 
-- **OpenAI**: GPT-6 series (6.2 Astra, 6.2 Astra for Law, 6.2 Sol, Astra, Astra for Law, 6.1 Sol, 6.1 Terra, Sol, Luna, Cyber — `gpt-6-cyber` needs Daybreak Red access), the healthcare configurations (`gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`, `gpt-6-astra-healthcare`, `gpt-6.1-sol-healthcare`, Responses API only), GPT-Rosalind (`gpt-6-rosalind`, `gpt-rosalind-discovery`, `gpt-rosalind-research` — life sciences, trusted-access only), GPT-5 series (the `gpt-5*-chat-latest` variants are **all shut down** and excluded), `chat-latest` (the current ChatGPT model), `o3` (`o3-mini` / `o4-mini` shut down 2026-10-23 and excluded), text-embedding models, `gpt-image-*` series (`gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1-mini`; `gpt-image-1` shut down 2026-10-23 and excluded), plus a curated audio / realtime allow-list covering the current generation (`gpt-live-1.1`, `gpt-live-1`, `gpt-realtime-2.1`, `gpt-realtime-2.1-mini`, `gpt-realtime-translate`, `gpt-live-transcribe`, `gpt-realtime-whisper`, `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`) and the still-live older SKUs (`gpt-4o`, `gpt-4o-mini`, `gpt-realtime`, `gpt-4o-realtime-preview-2024-12-17`, `gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`, `whisper-1`)
+- **OpenAI**: GPT-6 series (6.2 Astra, 6.2 Astra for Law, 6.2 Sol, Astra, Astra for Law, 6.1 Sol, 6.1 Terra, Sol, Luna, Cyber — `gpt-6-cyber` needs Daybreak Red access), the healthcare configurations (`gpt-6.2-astra-healthcare`, `gpt-6.2-sol-healthcare`, `gpt-6-astra-healthcare`, `gpt-6.1-sol-healthcare`, Responses API only), GPT-Rosalind (`gpt-6-rosalind`, `gpt-rosalind-discovery`, `gpt-rosalind-research` — life sciences, trusted-access only), GPT-5 series (the `gpt-5*-chat-latest` variants are **all shut down** and excluded), `chat-latest` (the current ChatGPT model), `o3` (`o3-mini` / `o4-mini` shut down 2026-10-23 and excluded), text-embedding models, `gpt-image-*` series (`gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`; `gpt-image-1` shut down 2026-10-23, `gpt-image-1.5` and `gpt-image-1-mini` 2026-12-01, all excluded), plus a curated audio / realtime allow-list covering the current generation (`gpt-live-1.1`, `gpt-live-1`, `gpt-realtime-2.1`, `gpt-realtime-2.1-mini`, `gpt-realtime-translate`, `gpt-live-transcribe`, `gpt-realtime-whisper`, `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`) and the still-live older SKUs (`gpt-4o`, `gpt-4o-mini`, `gpt-realtime`, `gpt-4o-realtime-preview-2024-12-17`, `gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`, `whisper-1`)
 - **Anthropic**: Claude 4.5+ series (Haiku, Sonnet, Opus), the Claude 5 flagships (Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5) and the Fable / Mythos 5.1 pair, including dated snapshots
 - **Google**: Gemini 2.5+ series (Flash, Flash-Lite, Pro) through **Gemini 3.8 Flash**, **Gemini 4 Argon**, **Gemini 4 Carbon**, **Gemini 4 Hydrogen** and **Gemini 4 Neon**, Gemini Embedding 2, and the `gemini-*-image*` series. Models Google has **shut down** are excluded by exact key — the pipeline reads no lifecycle signal, so [the deprecations page](https://ai.google.dev/gemini-api/docs/deprecations) must be checked by hand on every sweep — including the Nano Banana line: **Nano Banana 2** = `gemini-3.1-flash-image`, **Nano Banana 2 Lite** = `gemini-3.1-flash-lite-image`, **Nano Banana Pro** = `gemini-3-pro-image`, **Nano Banana 2.1** = `gemini-nano-banana-2.1`
 - **Z.AI (GLM, international)**: Whitelist-curated `zai/glm-*` SKUs with z.ai-authoritative data overlay (GLM-4.5/4.6/4.7/5/5.1/5.2/5.3 family, plus GLM-5.4 pre-staged ahead of release at GLM-5.3's price, including the natively-multimodal GLM-5.3-Flash, GLM-5.3-FlashX and its legal-domain variant GLM-5.3-FlashX-Legal, + vision/OCR variants), priced in USD. Also **GLM-ASR-2512** (`zai/glm-asr-2512`, speech recognition, $3.00 / M input tokens, output free) and the text embeddings **Embedding-3** / **Embedding-2** (`zai/embedding-*`, $7.14e-08 / M-token rate from bigmodel.cn's ¥0.5; z.ai itself publishes no embedding API or price)
@@ -37,7 +37,7 @@ A comprehensive tool for filtering and syncing AI model data from LiteLLM, desig
 |------|------|----------|
 | `language` | `chat` | `claude-opus-4-7`, `gpt-5.5`, `gemini/gemini-3-pro-preview`, `zai/glm-5`, `bigmodel/glm-5`, `deepseek/deepseek-v4-flash`, `dashscope/qwen3.8-flash` |
 | `embedding` | `embedding` | `text-embedding-3-large`, `gemini/gemini-embedding-2`, `zai/embedding-3`, `bigmodel/embedding-3` |
-| `image` | `image_generation` | `gpt-image-1.5`, `gemini/gemini-2.5-flash-image` |
+| `image` | `image_generation` | `gpt-image-2`, `gemini/gemini-2.5-flash-image` |
 | `video` | `video_generation` | `volcengine/doubao-seedance-2-0`, `byteplus/dreamina-seedance-2-5`, `new-api/doubao-seedance-2-0-fast`, `ecloud_aicc/doubao-seedance-2-0-mini` |
 | `audio` | `audio_speech`, `audio_transcription` | `gpt-4o-mini-tts` / `tts-1` / `tts-1-hd` (TTS), `gpt-4o-mini-transcribe` / `whisper-1` / `zai/glm-asr-2512` / `bigmodel/glm-asr-2512` (ASR) |
 | `decision` | `evaluation` | `typesafe/jev-1.14.0`, `typesafe/jev-1.13.0`, `typesafe/jev-latest`, `typesafe/jev-preview`, `typesafe/articulm-d3-mini`, `typesafe/articulm-d3-flash`, `gemini/gemini-decision-1` |
@@ -68,7 +68,6 @@ Two rules learned the hard way:
 | **2026-12-31** | `gpt-6.2-astra-law` promotional pricing (the "Legal model configurations" row), *"at least through December 31, 2026"* ($8 / $0.40 cached / $40; >272K $16 / $0.80 / $60) | Price will probably **rise** → we would **under**-bill | Re-check together with `gpt-6-astra-law`. No post-promo price is published. |
 | **2026-12-31** | Healthcare configurations promotional pricing, *"available at least through December 31, 2026"* (`gpt-6.2-astra-healthcare` $8 / $0.40 / $40, `gpt-6.2-sol-healthcare` $2 / $0.10 / $10, `gpt-6-astra-healthcare` $10 / $1 / $50, `gpt-6.1-sol-healthcare` $2 / $0.10 / $10; >272K tiers too) | Price will probably **rise** → we would **under**-bill | Re-check together with the Astra for Law and Rosalind rows. No post-promo price is published. |
 | **2026-12-31** | `gpt-6-rosalind` promotional pricing, *"at least through December 31, 2026"* ($10 / $1 cached / $50; long context $20 / $2 / $75) | Price will probably **rise** → we would **under**-bill | Re-check together with the two Astra for Law rows. No post-promo price is published. |
-| **2026-11-30** | `gpt-5.6-sol` promotional pricing, *"available until November 30, 2026"* (was *"at least through November 21"*; re-read 2026-11-06) | Price will **rise** → we would **under**-bill | Re-check. No post-promo price is published — nothing can be pre-staged. |
 | **2027-01-01** | `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`: *"$0.75 through December 31, 2026. $1.50 starting January 1, 2027"* (output $3.75 → $7.50, cache $0.075 → $0.15) | Price will **rise** | Re-check **upstream**, which tracks the effective rate. Do **not** pre-load the future price — that is what made `gemini-3.6-flash` over-bill 2× (v1.16.30). |
 | **2027-03-01** | `gpt-6.2-astra`, `gpt-6.2-sol` Ultrafast: 3× Standard *"through February 28, 2027"*, 6× from March 1, 2027 (6.2 Astra $24 → $48 in, $120 → $240 out; 6.2 Sol $6 → $12, $30 → $60) | Price will **rise** → we would **under**-bill | Both come from `PRESTAGED`. If the pin has not brought them in by then, update the `*_ultrafast` fields to 6×; otherwise re-check upstream. |
 
@@ -92,7 +91,6 @@ OpenAI is explicit: its tables say **"Shutdown date"** and the page defines it a
 
 | Date | Models we still carry | Replacement |
 |---|---|---|
-| **2026-11-30** | `claude-sonnet-4-5` + dated snapshot — Anthropic: Deprecated 2026-09-30 | `claude-sonnet-5-5` |
 | **2026-12-11** | `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `o3` | `gpt-6.1-sol` / `gpt-6.1-terra` / `gpt-6-luna` / `gpt-6.1-sol` (per OpenAI) |
 | **End of Dec 2026** (no exact date) | Kimi K2 series: `moonshot/kimi-k2.7-code`, `kimi-k2.7-code-highspeed`, `kimi-k2.6`. Kimi: *"starting October 31, 2026, K2 series models will no longer be available to newly registered users … We plan to retire all K2 series models by the end of December 2026"*. New Kimi accounts we register after 10-31 cannot call them | `kimi-k3.1-pro` (Kimi's migration link) |
 | **2027-01-06** | `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` | `gpt-realtime-2.1-mini` (per OpenAI) |
@@ -111,7 +109,7 @@ read like shutdown dates and are not.
   &lt;date&gt;"*. Nearest floors: `claude-haiku-4-5-20251001` 2026-10-15,
   `claude-opus-4-5-20251101` 2026-11-24 — Active, not deprecated. A floor can turn into
   a real shutdown: `claude-sonnet-4-5`'s floor was 2026-09-29, and on 2026-09-30 it was
-  marked Deprecated with a 2026-11-30 retirement (now in the table above). v1.16.32
+  marked Deprecated with a 2026-11-30 retirement; it is now retired and excluded (v1.16.86). v1.16.32
   wrongly reported floors as shutdowns; see v1.16.40.
 - **Google** states the same: *"the shutdown dates listed in the table indicate the
   **earliest possible** dates on which a model might be retired."* Current entries:
@@ -322,9 +320,9 @@ is not a vendor audit.
 - ✅ Include: Claude 4.5+ variants (Haiku, Sonnet, Opus), plus Claude 5 (Sonnet, Opus), plus special-name flagships (`claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-mythos-5`, `claude-mythos-5-1`, `claude-mythos-5-2`)
 - ⚠️ **The 5.1 and 5.2 pairs have a different cache ratio** (5.2: $0.20 against $8). `claude-fable-5-1` / `claude-mythos-5-1` bill cache reads at **0.025x** base input ($0.25 against $10), not the usual 0.1x that `claude-fable-5` / `claude-mythos-5` pay ($1). The pricing-page footnote states it explicitly: *"0.1x base input price (0.025x on Claude Fable 5.1 and Claude Mythos 5.1)"*. Do not assume one ratio across the family
 - ✅ Mythos SKUs (Project Glasswing, limited availability) were pre-staged via `ANTHROPIC_SYNTH_DATA` until upstream began carrying `claude-mythos-5` and `claude-mythos-5-1`; both now come from upstream, like their Fable twins (v1.16.44)
-- ✅ Include: Dated snapshots ≥ 4.5 (e.g. `claude-sonnet-4-5-20250929`)
+- ✅ Include: Dated snapshots ≥ 4.5 (e.g. `claude-opus-4-5-20251101`)
 - ✅ **Introductory-price overlay** via `ANTHROPIC_SYNTH_DATA` / `apply_anthropic_synth`: when Anthropic runs a time-boxed intro price, LiteLLM upstream tracks the post-window standard tariff — we overlay the currently-effective numbers so the catalogue matches what customers actually get billed today
-  - **No price overlay is active.** `ANTHROPIC_SYNTH_DATA` holds only the `claude-sonnet-4-5` context-window correction (200K; upstream says 1M). Its former pre-staged entries were retired in v1.16.44 once upstream carried them identically
+  - **No price overlay is active.** `ANTHROPIC_SYNTH_DATA` holds only the fast-mode corrections for `claude-opus-4-8` and `claude-opus-4-6` (fast mode is no longer offered on either). The `claude-sonnet-4-5` context-window correction left with the model (retired 2026-11-30). Its former pre-staged entries were retired in v1.16.44 once upstream carried them identically
   - The `claude-sonnet-5` introductory overlay was **retired on 2026-09-01** — and not because the window closed. Anthropic cancelled the increase: *"The $2/$10 per million input/output token pricing for Claude Sonnet 5, announced at launch as introductory pricing through August 31, 2026, is now the standard price. The previously scheduled increase to $3/$15 per million input/output tokens on September 1, 2026 will not occur."* Upstream carries the permanent rate verbatim, so the overlay had become a no-op and was deleted
   - ⚠️ **Delete an overlay once upstream catches up.** A redundant overlay is not harmless — it silently pins values the moment the vendor moves next. That is exactly how the `gpt-5.6` `*_above_272k_flex` overlays came to bill flex long-context output at $22.50/M against a real $15/M (see v1.16.18)
 - ✅ Friendly name follows Anthropic's official variant-first order: `Claude {Variant} {ver}` for the standard Opus/Sonnet/Haiku family (e.g. `Claude Sonnet 5`, `Claude Sonnet 4.5`, `Claude Opus 4.7`); special-name flagships keep a capitalized fallback (`Claude Fable 5`). Dated snapshots carry **no** date suffix — they share the base model's display name (e.g. `claude-sonnet-4-5-20250929` → `Claude Sonnet 4.5`), matching platform.claude.com
@@ -542,30 +540,32 @@ These models require special access or configuration and are not available to al
       "supports_function_calling": true,
       "supports_json_output": false
     },
-    "gpt-image-1.5": {
-      "model_key": "gpt-image-1.5",
+    "gpt-image-2": {
+      "model_key": "gpt-image-2",
       "provider": "openai",
       "type": "image",
       "model_family": "openai",
-      "friendly_name": "GPT Image 1.5",
+      "friendly_name": "GPT Image 2",
       "is_default_available": false,
       "input_cost_per_token": 5e-06,
-      "output_cost_per_token": 1e-05,
+      "output_cost_per_token": null,
+      "cache_read_input_token_cost": 1.25e-06,
       "max_input_tokens": null,
       "max_output_tokens": null,
-      "supports_vision": false,
+      "supports_vision": true,
       "supports_function_calling": false,
       "supports_json_output": false
     },
-    "claude-sonnet-4-5-20250929": {
-      "model_key": "claude-sonnet-4-5-20250929",
+    "claude-opus-4-5-20251101": {
+      "model_key": "claude-opus-4-5-20251101",
       "provider": "anthropic",
       "type": "language",
       "model_family": "anthropic",
-      "friendly_name": "Claude Sonnet 4.5",
+      "friendly_name": "Claude Opus 4.5",
       "is_default_available": true,
-      "input_cost_per_token": 3e-06,
-      "output_cost_per_token": 1.5e-05,
+      "input_cost_per_token": 5e-06,
+      "output_cost_per_token": 2.5e-05,
+      "cache_read_input_token_cost": 5e-07,
       "max_input_tokens": 200000,
       "max_output_tokens": 64000,
       "supports_vision": true,
@@ -728,10 +728,10 @@ ModelSyncRules.format_model_name("claude-sonnet-4-6", "anthropic")
 # Check if a model is default available
 ModelSyncRules.is_default_available("o3", "openai")  # False
 ModelSyncRules.is_default_available("gpt-5", "openai")  # True
-ModelSyncRules.is_default_available("gpt-image-1.5", "openai", "image")  # False
+ModelSyncRules.is_default_available("gpt-image-2", "openai", "image")  # False
 
 # Check if a model key is an allowed claude dated snapshot (version >= 4.5)
-ModelSyncRules.is_claude_dated_snapshot("claude-sonnet-4-5-20250929")  # True
+ModelSyncRules.is_claude_dated_snapshot("claude-opus-4-5-20251101")  # True
 ModelSyncRules.is_claude_dated_snapshot("claude-opus-4-1-20250805")  # False
 
 # Exclusion with reason (for telemetry / stats)
@@ -766,6 +766,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.86 (2026-12-05)
+**README catch-up for the 2026-12-05 retirements and the GPT-5.6 Sol price rise.** Export unchanged (237). The pin stays at `fcef9cd`.
+
+That change shipped just before v1.16.85 without a changelog entry; it took the export from **240 → 236**. Recorded here:
+
+- 💲 **`gpt-5.6-sol` and its `gpt-5.6` alias: price rise applied.** The promotion ended on 2026-11-30. [The pricing page](https://developers.openai.com/api/docs/pricing) now lists $5 in / $0.50 cached / $6.25 30-minute write / $12.50 12-hour write / $30 out per M ($10 / $1 / $12.50 / $25 / $45 above 272K), with Batch and Flex at half and Fast at double. The pinned upstream still carries the old $4 / $20 tariff, so the page values are overlaid until the next pin bump. The row is gone from the time-boxed price table.
+- ➖ **`gpt-image-1.5`, `gpt-image-1-mini` removed.** OpenAI shut both down on 2026-12-01 (replacement `gpt-image-2.6-sunburst` / `-flare`). Excluded by exact key; their overlays are dropped.
+- ➖ **`claude-sonnet-4-5` and `claude-sonnet-4-5-20250929` removed.** Anthropic retired them on 2026-11-30 (replacement `claude-sonnet-5-5`). Excluded; the context-window overlay and capability mirror are dropped. The row is gone from the deprecation calendar.
+- 📝 README examples (model types, export sample, `is_default_available`, dated-snapshot example) now use models still in the export.
 
 ### v1.16.85 (2026-12-05)
 **Added Qwen4-35B-A3B.** Exported total **236 → 237**. The pin stays at `fcef9cd`.
