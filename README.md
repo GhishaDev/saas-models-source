@@ -768,7 +768,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Changelog
 
 ### v1.16.86 (2026-12-05)
-**README catch-up for the 2026-12-05 retirements and the GPT-5.6 Sol price rise.** Export unchanged (237). The pin stays at `fcef9cd`.
+**README catch-up for the GPT-5.6 Sol price rise and the 2026-11-30 / 12-01 retirements.** Export unchanged (237). The pin stays at `fcef9cd`.
 
 That change shipped just before v1.16.85 without a changelog entry; it took the export from **240 → 236**. Recorded here:
 
