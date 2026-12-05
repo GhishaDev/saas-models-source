@@ -9618,6 +9618,39 @@
         "supports_web_search": true
       }
     },
+    "dashscope/qwen4-35b-a3b": {
+      "model_key": "dashscope/qwen4-35b-a3b",
+      "provider": "dashscope",
+      "type": "language",
+      "model_family": "qwen",
+      "friendly_name": "Qwen4-35B-A3B",
+      "is_default_available": true,
+      "input_cost_per_token": 6e-08,
+      "output_cost_per_token": 3.6e-07,
+      "cache_read_input_token_cost": 3e-09,
+      "max_input_tokens": 991808,
+      "max_output_tokens": 131072,
+      "supports_vision": true,
+      "supports_function_calling": true,
+      "supports_json_output": false,
+      "raw_data": {
+        "litellm_provider": "dashscope",
+        "mode": "chat",
+        "max_input_tokens": 991808,
+        "max_output_tokens": 131072,
+        "max_tokens": 131072,
+        "source": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+        "input_cost_per_token": 6e-08,
+        "output_cost_per_token": 3.6e-07,
+        "cache_read_input_token_cost": 3e-09,
+        "supports_function_calling": true,
+        "supports_tool_choice": true,
+        "supports_reasoning": true,
+        "supports_prompt_caching": true,
+        "supports_vision": true,
+        "supports_video_input": true
+      }
+    },
     "dashscope/qwen3.8-2.4t-a95b": {
       "model_key": "dashscope/qwen3.8-2.4t-a95b",
       "provider": "dashscope",
