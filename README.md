@@ -369,14 +369,15 @@ is not a vendor audit.
 > **Why two GLM providers?** `zai/` and `bigmodel/` describe the **same models served by two gateways** — z.ai (international) and bigmodel.cn (中国版). Pricing is currently unified to z.ai's USD tariff on both sides; the two namespaces remain distinct so downstream consumers can pick the gateway they actually call without rewriting the model key.
 
 #### DashScope (阿里云百炼 / Alibaba Cloud Model Studio — Qwen)
-- ✅ Include: only keys listed in `ModelSyncRules.DASHSCOPE_ALLOWED_KEYS` (reverse whitelist, 8 SKUs today). Upstream carries 45 `dashscope/*` keys — Qwen plus third-party models resold through Model Studio — so the whitelist is what keeps the catalogue narrow
+- ✅ Include: only keys listed in `ModelSyncRules.DASHSCOPE_ALLOWED_KEYS` (reverse whitelist, 10 SKUs today). Upstream carries 45 `dashscope/*` keys — Qwen plus third-party models resold through Model Studio — so the whitelist is what keeps the catalogue narrow
 - ✅ **Namespace rationale.** *DashScope* is the API/SDK identifier (`dashscope.aliyuncs.com`, the `dashscope` SDK, `DASHSCOPE_API_KEY`); *百炼 / Model Studio* is the product brand for the same service. Verified 2026-08-29: all 45 upstream keys use `litellm_provider: "dashscope"` **and** the `dashscope/` prefix, with no competing `bailian` / `alibaba` / `aliyun` label. Matching it means an upstream key of the same name merges cleanly rather than colliding with an invented namespace. **Not** ModelScope (魔搭), which is Alibaba's open-weights hub and has no upstream provider label at all
 - ✅ **Currency: International USD, native**, sourced from [qwencloud.com/pricing/api](https://www.qwencloud.com/pricing/api). Alibaba publishes two separate books — domestic 百炼 in CNY and International in USD — and upstream's `dashscope/*` prices are the USD ones (`dashscope/qwen3.8-max` is `$2 / $6` upstream while 百炼 lists `12 / 36` CNY, which is *not* 12÷7). We match that convention. **Do not** route these through `_cny_per_m_to_usd_per_token`
-- ✅ Scope is the Qwen **4** flagship (`qwen4-max`, added 2026-11-17) and the Qwen **3.8** and **3.7** generations — flagship text models plus, by decision on 2026-11-06, the omni model `qwen3.8-omni-flash` ($0.15 / $0.47 / $0.016 implicit cache, one rate for every input modality) and, by decision on 2026-11-14, the open-source 27B vision-language model `qwen3.8-27b`. All prices are the **effective (post-discount)** ones — what a caller is billed today:
+- ✅ Scope is the Qwen **4** flagship (`qwen4-max`, added 2026-11-17), its open-source MoE build `qwen4-35b-a3b` (by decision on 2026-12-05), and the Qwen **3.8** and **3.7** generations — flagship text models plus, by decision on 2026-11-06, the omni model `qwen3.8-omni-flash` ($0.15 / $0.47 / $0.016 implicit cache, one rate for every input modality) and, by decision on 2026-11-14, the open-source 27B vision-language model `qwen3.8-27b`. All prices are the **effective (post-discount)** ones — what a caller is billed today:
 
   | Key | Input tier | Input | Output | Implicit cache | Ctx / out | Vision |
   |---|---|---|---|---|---|---|
   | `qwen4-max` | — | $1.5 | $4.5 | $0.075 | 991,808 / 131,072 | ✅ |
+  | `qwen4-35b-a3b` | — | $0.06 | $0.36 | $0.003 | 991,808 / 131,072 | ✅ |
   | `qwen3.8-flash` | — | $0.15 | $0.47 | $0.016 | 991,808 / 131,072 | ✅ |
   | `qwen3.8-max` | — | $2 | $6 | $0.25 | 991,808 / 131,072 | ✅ |
   | `qwen3.8-2.4t-a95b` | — | $2 | $6 | $0.25 | 991,808 / 131,072 | ✅ |
@@ -765,6 +766,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.85 (2026-12-05)
+**Added Qwen4-35B-A3B.** Exported total **236 → 237**. The pin stays at `fcef9cd`.
+
+- ➕ **`dashscope/qwen4-35b-a3b`**, the open-source sparse MoE build of Qwen 4 (35B total, ~3B active): $0.06 in / $0.36 out / $0.003 implicit cache per M, one flat rate, 991,808 / 131,072 tokens, text, image and video input ([model card](https://www.qwencloud.com/models/qwen4-35b-a3b); the Model Studio International price table shows the same $0.06 / $0.36 single tier). Not on LiteLLM upstream, so injected through `DASHSCOPE_SYNTH_DATA`. Explicit-cache prices are not modelled, as for its siblings.
 
 ### v1.16.84 (2026-12-04)
 **Review follow-ups for the ArticuLM release.** Export unchanged (240). The pin stays at `fcef9cd`.

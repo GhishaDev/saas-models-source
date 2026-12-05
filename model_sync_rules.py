@@ -1185,6 +1185,10 @@ class ModelSyncRules:
         # the International tariff, so it fits the flat schema like
         # qwen3.8-max. See DASHSCOPE_SYNTH_DATA.
         "dashscope/qwen4-max",
+        # Open-source sparse MoE build of Qwen 4 (35B total, ~3B active),
+        # single-tier; admitted by decision on 2026-12-05. See
+        # DASHSCOPE_SYNTH_DATA.
+        "dashscope/qwen4-35b-a3b",
         # Qwen 3.8 generation. All three are single-tier on the official
         # tariff (no 阶梯计价 / input-size bands), which is what lets them fit
         # the flat input/output/cache_read schema this catalogue uses. The
@@ -1271,6 +1275,32 @@ class ModelSyncRules:
             "supports_vision": True,
             "supports_video_input": True,
             "supports_web_search": True,
+        },
+        # Qwen4-35B-A3B — "the open-source version from the latest flagship
+        # series" (qwencloud.com/models/qwen4-35b-a3b, 2026-12-05): sparse MoE,
+        # 35B total / ~3B active; input Text / Image / Video, output Text;
+        # $0.06 in / $0.36 out / $0.003 implicit cache per M, one flat rate;
+        # max input 991K, max output 128K (non-thinking), 1M context. The
+        # Model Studio International price table shows the same $0.06 / $0.36
+        # single tier (0 < tokens <= 1M). Not on LiteLLM upstream, so
+        # injected. Explicit-cache prices ($0.075 5-minute creation / $0.003
+        # read) are not modelled, as for its siblings.
+        "dashscope/qwen4-35b-a3b": {
+            "litellm_provider": "dashscope",
+            "mode": "chat",
+            "max_input_tokens": 991808,
+            "max_output_tokens": 131072,
+            "max_tokens": 131072,
+            "source": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+            "input_cost_per_token": _usd_per_m_to_usd_per_token(0.06),
+            "output_cost_per_token": _usd_per_m_to_usd_per_token(0.36),
+            "cache_read_input_token_cost": _usd_per_m_to_usd_per_token(0.003),
+            "supports_function_calling": True,
+            "supports_tool_choice": True,
+            "supports_reasoning": True,
+            "supports_prompt_caching": True,
+            "supports_vision": True,
+            "supports_video_input": True,
         },
         # Qwen3.8-2.4T-A95B — per its qwencloud.com/models card, "the
         # open-source release of Qwen's latest flagship", 2.4T total
