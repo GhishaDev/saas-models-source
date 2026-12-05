@@ -2037,12 +2037,6 @@ class ModelSyncRules:
     # 5.1 and Fable 5.1 cache-read at 0.025x base input ($0.25), Opus 5.5 at
     # 0.05x ($0.20), everything else 0.1x — per the pricing-page footnote.
     ANTHROPIC_SYNTH_DATA: dict[str, dict[str, Any]] = {
-        # Upstream regressed Sonnet 4.5 to a 1M context (2026-09, likely from
-        # the retired context-1m beta). platform.claude.com/docs/en/
-        # build-with-claude/context-windows (2026-09-30): "Other Claude models,
-        # including Claude Sonnet 4.5, have a 200k-token context window."
-        "claude-sonnet-4-5": {"max_input_tokens": 200000},
-        "claude-sonnet-4-5-20250929": {"max_input_tokens": 200000},
         # Fast mode is no longer offered on Opus 4.8. platform.claude.com/docs/
         # en/build-with-claude/fast-mode (2026-12-01) lists only Fable 5.2,
         # Mythos 5.2, Opus 5.5 and Opus 5, and the fast-mode price table has
@@ -3174,15 +3168,101 @@ class ModelSyncRules:
             "output_cost_per_token": 5e-05,
             "output_cost_per_token_above_272k_tokens": 7.5e-05,
         },
-        # gpt-5.6 carries gpt-5.6-sol's tariff field for field, but upstream
-        # lacks the two Batch 12-hour cache-write fields sol has (2.5x the
-        # Batch input, $5 / $10 above 272K).
+        # gpt-5.6 carries gpt-5.6-sol's tariff field for field. The pricing
+        # page (checked 2026-12-02) lists GPT-5.6 Sol at $5 input / $0.50
+        # cached / $6.25 30-minute write / $12.50 12-hour write / $30 output
+        # per M, and $10 / $1 / $12.50 / $25 / $45 above 272K; Batch and Flex
+        # are half of Standard, Fast (formerly Priority) is double. The pinned
+        # upstream still has the older $4 / $20 tariff; upstream main already
+        # carries these values, so drop the price fields here at the next pin
+        # bump. Upstream also lacks the two Batch 12-hour cache-write fields
+        # for gpt-5.6 that sol has (2.5x the Batch input); keep those.
         "gpt-5.6": {
             "max_input_tokens": 1050000,
-            "cache_creation_input_token_cost_above_12hr_batches": 5e-06,
-            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1e-05,
+            "cache_creation_input_token_cost": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 2.5e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 5e-05,
+            "cache_creation_input_token_cost_above_12hr_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_priority": 2.5e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_priority": 2.5e-05,
+            "cache_creation_input_token_cost_batches": 3.125e-06,
+            "cache_creation_input_token_cost_flex": 3.125e-06,
+            "cache_creation_input_token_cost_priority": 1.25e-05,
+            "cache_read_input_token_cost": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+            "cache_read_input_token_cost_above_272k_tokens_batches": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_flex": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 2e-06,
+            "cache_read_input_token_cost_batches": 2.5e-07,
+            "cache_read_input_token_cost_flex": 2.5e-07,
+            "cache_read_input_token_cost_priority": 1e-06,
+            "input_cost_per_token": 5e-06,
+            "input_cost_per_token_above_272k_tokens": 1e-05,
+            "input_cost_per_token_above_272k_tokens_batches": 5e-06,
+            "input_cost_per_token_above_272k_tokens_flex": 5e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 2e-05,
+            "input_cost_per_token_batches": 2.5e-06,
+            "input_cost_per_token_flex": 2.5e-06,
+            "input_cost_per_token_priority": 1e-05,
+            "output_cost_per_token": 3e-05,
+            "output_cost_per_token_above_272k_tokens": 4.5e-05,
+            "output_cost_per_token_above_272k_tokens_batches": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_flex": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 9e-05,
+            "output_cost_per_token_batches": 1.5e-05,
+            "output_cost_per_token_flex": 1.5e-05,
+            "output_cost_per_token_priority": 6e-05,
         },
-        "gpt-5.6-sol": {"max_input_tokens": 1050000},
+        "gpt-5.6-sol": {
+            "max_input_tokens": 1050000,
+            "cache_creation_input_token_cost": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 2.5e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 1.25e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 5e-05,
+            "cache_creation_input_token_cost_above_12hr_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_12hr_priority": 2.5e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_batches": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_flex": 6.25e-06,
+            "cache_creation_input_token_cost_above_272k_tokens_priority": 2.5e-05,
+            "cache_creation_input_token_cost_batches": 3.125e-06,
+            "cache_creation_input_token_cost_flex": 3.125e-06,
+            "cache_creation_input_token_cost_priority": 1.25e-05,
+            "cache_read_input_token_cost": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+            "cache_read_input_token_cost_above_272k_tokens_batches": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_flex": 5e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 2e-06,
+            "cache_read_input_token_cost_batches": 2.5e-07,
+            "cache_read_input_token_cost_flex": 2.5e-07,
+            "cache_read_input_token_cost_priority": 1e-06,
+            "input_cost_per_token": 5e-06,
+            "input_cost_per_token_above_272k_tokens": 1e-05,
+            "input_cost_per_token_above_272k_tokens_batches": 5e-06,
+            "input_cost_per_token_above_272k_tokens_flex": 5e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 2e-05,
+            "input_cost_per_token_batches": 2.5e-06,
+            "input_cost_per_token_flex": 2.5e-06,
+            "input_cost_per_token_priority": 1e-05,
+            "output_cost_per_token": 3e-05,
+            "output_cost_per_token_above_272k_tokens": 4.5e-05,
+            "output_cost_per_token_above_272k_tokens_batches": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_flex": 2.25e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 9e-05,
+            "output_cost_per_token_batches": 1.5e-05,
+            "output_cost_per_token_flex": 1.5e-05,
+            "output_cost_per_token_priority": 6e-05,
+        },
         "gpt-5.6-terra": {"max_input_tokens": 1050000},
         "gpt-5.6-luna": {"max_input_tokens": 1050000},
         # Standalone TTS — billed per CHARACTER, a field upstream lacks.
@@ -3219,11 +3299,9 @@ class ModelSyncRules:
             "supports_pdf_input": False,  # CAPABILITY_OVERRIDES: "text, image" only
             "output_cost_per_image_token_batches": 1.5e-05,
         },
-        # Upstream marks these two PDF-capable; their model pages say "Input
+        # Upstream marks gpt-image-2 PDF-capable; its model page says "Input
         # modalities: text, image". See _SRC_GPT_IMAGE_NO_PDF.
         "gpt-image-2": {"supports_pdf_input": False, "output_cost_per_image_token_batches": 1.5e-05},
-        "gpt-image-1.5": {"supports_pdf_input": False, "output_cost_per_image_token_batches": 1.6e-05},
-        "gpt-image-1-mini": {"output_cost_per_image_token_batches": 4e-06},
         # GPT Image 2.6 (pre-staged in PRESTAGED): "Input modalities: text,
         # image". Upstream sets supports_pdf_input=true, as it did for 2.5.
         # Absent at the pin, so no allowlist entry yet; add both pairs to
@@ -3516,6 +3594,14 @@ class ModelSyncRules:
         "gpt-image-1",
         "o3-mini",
         "o4-mini",
+        # Third batch, retired from the export 2026-12-02. Same page, "Past
+        # deprecations": shutdown date Dec 1, 2026, notice date Jun 2, 2026.
+        #
+        #   key               shutdown      replacement
+        #   gpt-image-1-mini  2026-12-01    gpt-image-2.6-sunburst / -flare
+        #   gpt-image-1.5     2026-12-01    gpt-image-2.6-sunburst / -flare
+        "gpt-image-1-mini",
+        "gpt-image-1.5",
         # OpenAI responses-mode variants outside the approved whitelist.
         # (gpt-5.3-codex is the sanctioned responses SKU; the wider codex /
         # pro / deep-research families are intentionally kept out — same
@@ -3553,6 +3639,15 @@ class ModelSyncRules:
         # Specialized models table at $5 / $0.50 / $25.)
         "gpt-5.5-cyber",
         # Note: gpt-audio-* and gpt-realtime-* are excluded via EXCLUDE_PATTERNS
+        # Anthropic: RETIRED on Anthropic-operated platforms 2026-11-30,
+        # retired from the export 2026-12-02. platform.claude.com/docs/en/
+        # about-claude/model-deprecations lists claude-sonnet-4-5-20250929 as
+        # "Retired" (deprecated 2026-09-30, retired 2026-11-30; replacement
+        # claude-sonnet-5-5), and the retirement "includes claude-sonnet-4-5,
+        # the same model's ID without a date". "Requests to retired models
+        # fail." Only Bedrock still serves it, which this catalogue excludes.
+        "claude-sonnet-4-5",
+        "claude-sonnet-4-5-20250929",
         # Gemini non-standard models
         "gemini/gemini-gemma-2-27b-it",
         "gemini/gemini-gemma-2-9b-it",
@@ -4604,8 +4699,8 @@ class ModelSyncRules:
 
         Two behaviours, keyed on whether upstream already carries the SKU:
           • Present upstream → overlay (``{**existing, **synth}``), for fields
-            upstream gets wrong (currently the claude-sonnet-4-5 context
-            window) or time-boxed price patches. Remove each once upstream
+            upstream gets wrong (such as the Opus 4.8 fast-mode flags) or
+            time-boxed price patches. Remove each once upstream
             catches up.
           • Absent upstream → inject the synth entry wholesale, for complete
             pre-staged models. A partial overlay entry whose SKU is missing
@@ -5065,7 +5160,7 @@ class ModelSyncRules:
         **dict.fromkeys(
             [
                 (k, "supports_pdf_input")
-                for k in ("gpt-image-2", "gpt-image-1.5", "gpt-image-2.5-sunburst", "gpt-image-2.5-flare")
+                for k in ("gpt-image-2", "gpt-image-2.5-sunburst", "gpt-image-2.5-flare")
             ],
             _SRC_GPT_IMAGE_NO_PDF,
         ),
@@ -5133,7 +5228,6 @@ class ModelSyncRules:
         # id of each pair, so the other side read as unsupported. Source is
         # whichever side upstream flagged.
         "claude-haiku-4-5": "claude-haiku-4-5-20251001",
-        "claude-sonnet-4-5": "claude-sonnet-4-5-20250929",
         "claude-opus-4-5": "claude-opus-4-5-20251101",
         "claude-opus-4-6-20260205": "claude-opus-4-6",
         "claude-opus-4-7-20260416": "claude-opus-4-7",
