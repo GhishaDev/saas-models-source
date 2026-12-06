@@ -2221,19 +2221,26 @@ class ModelSyncRules:
         },
     }
 
-    # Gemini models whose pricing page shows the Standard tab only. Upstream
-    # carries Batch / Flex / Priority price fields for them that Google does
-    # not publish, so apply_google_standard_only drops every price field with
-    # a _batches, _flex or _priority suffix. A consumer then bills those
-    # service tiers at Standard rather than at an unpublished rate. Checked
-    # 2026-12-06: "Gemini 3 Pro Image" and "Gemini 3.1 Flash Image" have no
-    # Batch, Flex or Priority price; other image models on the same page do.
-    # Remove a key once its page shows those tiers (and take their prices).
-    GOOGLE_STANDARD_ONLY_KEYS: frozenset[str] = frozenset({
-        "gemini/gemini-3-pro-image",
-        "gemini/gemini-3.1-flash-image",
-    })
-    SERVICE_TIER_SUFFIXES: tuple[str, ...] = ("_batches", "_flex", "_priority")
+    # Service-tier price fields that upstream carries but the pricing page
+    # does not publish (checked 2026-12-06). apply_google_unpublished_tiers
+    # drops them, so a consumer bills that tier at Standard rather than at an
+    # unpublished rate. Remove a field from here once the page prices it.
+    #   gemini-3-pro-image: Standard tab only, but "Text input and output is
+    #     priced the same as Gemini 3.1 Pro", whose Batch / Flex / Priority
+    #     text rates ($1 / $6, $1 / $6, $3.60 / $21.60) match upstream and
+    #     stay. Only the Batch image-token rate has no published source.
+    #   gemini-3.1-flash-image: Standard tab only, no cross-reference, so
+    #     every Batch field goes.
+    GOOGLE_UNPUBLISHED_TIER_FIELDS: dict[str, tuple[str, ...]] = {
+        "gemini/gemini-3-pro-image": (
+            "output_cost_per_image_token_batches",
+        ),
+        "gemini/gemini-3.1-flash-image": (
+            "input_cost_per_token_batches",
+            "output_cost_per_token_batches",
+            "output_cost_per_image_token_batches",
+        ),
+    }
 
     # Deprecated Gemini endpoints that Google keeps serving by routing them to
     # a newer model (changelog and deprecations page, 2026-10-08): "API
@@ -4814,23 +4821,19 @@ class ModelSyncRules:
         return merged
 
     @classmethod
-    def apply_google_standard_only(cls, models: dict[str, Any]) -> dict[str, Any]:
+    def apply_google_unpublished_tiers(cls, models: dict[str, Any]) -> dict[str, Any]:
         """
-        Drop the service-tier price fields of every GOOGLE_STANDARD_ONLY_KEYS
-        entry: any field whose name contains ``cost`` and ends with one of
-        SERVICE_TIER_SUFFIXES. Other fields are kept. A missing key is skipped.
+        Drop the fields listed in GOOGLE_UNPUBLISHED_TIER_FIELDS from each
+        entry. Other fields are kept. A missing key is skipped.
 
         Does not mutate the input.
         """
         merged: dict[str, Any] = dict(models)
-        for key in cls.GOOGLE_STANDARD_ONLY_KEYS:
+        for key, fields in cls.GOOGLE_UNPUBLISHED_TIER_FIELDS.items():
             entry = merged.get(key)
             if entry is None:
                 continue
-            merged[key] = {
-                f: v for f, v in entry.items()
-                if not ("cost" in f and f.endswith(cls.SERVICE_TIER_SUFFIXES))
-            }
+            merged[key] = {f: v for f, v in entry.items() if f not in fields}
         return merged
 
     @classmethod
@@ -5421,7 +5424,7 @@ ModelSyncRules.SYNTH_PIPELINE = (
     ModelSyncRules.__dict__["apply_moonshot_synth"],
     ModelSyncRules.__dict__["apply_google_synth"],
     ModelSyncRules.__dict__["apply_google_routed_prices"],  # after google synth
-    ModelSyncRules.__dict__["apply_google_standard_only"],  # after google synth
+    ModelSyncRules.__dict__["apply_google_unpublished_tiers"],  # after google synth
     ModelSyncRules.__dict__["apply_zai_synth"],
     ModelSyncRules.__dict__["apply_bigmodel_synth"],
     ModelSyncRules.__dict__["apply_deepseek_alias"],
