@@ -2221,6 +2221,20 @@ class ModelSyncRules:
         },
     }
 
+    # Gemini models whose pricing page shows the Standard tab only. Upstream
+    # carries Batch / Flex / Priority price fields for them that Google does
+    # not publish, so apply_google_standard_only drops every price field with
+    # a _batches, _flex or _priority suffix. A consumer then bills those
+    # service tiers at Standard rather than at an unpublished rate. Checked
+    # 2026-12-06: "Gemini 3 Pro Image" and "Gemini 3.1 Flash Image" have no
+    # Batch, Flex or Priority price; other image models on the same page do.
+    # Remove a key once its page shows those tiers (and take their prices).
+    GOOGLE_STANDARD_ONLY_KEYS: frozenset[str] = frozenset({
+        "gemini/gemini-3-pro-image",
+        "gemini/gemini-3.1-flash-image",
+    })
+    SERVICE_TIER_SUFFIXES: tuple[str, ...] = ("_batches", "_flex", "_priority")
+
     # Deprecated Gemini endpoints that Google keeps serving by routing them to
     # a newer model (changelog and deprecations page, 2026-10-08): "API
     # requests to gemini-3.5-flash are automatically routed to
@@ -4800,6 +4814,26 @@ class ModelSyncRules:
         return merged
 
     @classmethod
+    def apply_google_standard_only(cls, models: dict[str, Any]) -> dict[str, Any]:
+        """
+        Drop the service-tier price fields of every GOOGLE_STANDARD_ONLY_KEYS
+        entry: any field whose name contains ``cost`` and ends with one of
+        SERVICE_TIER_SUFFIXES. Other fields are kept. A missing key is skipped.
+
+        Does not mutate the input.
+        """
+        merged: dict[str, Any] = dict(models)
+        for key in cls.GOOGLE_STANDARD_ONLY_KEYS:
+            entry = merged.get(key)
+            if entry is None:
+                continue
+            merged[key] = {
+                f: v for f, v in entry.items()
+                if not ("cost" in f and f.endswith(cls.SERVICE_TIER_SUFFIXES))
+            }
+        return merged
+
+    @classmethod
     def apply_deepseek_alias(cls, models: dict[str, Any]) -> dict[str, Any]:
         """
         Mirror canonical deepseek/* entries onto project alias keys.
@@ -5387,6 +5421,7 @@ ModelSyncRules.SYNTH_PIPELINE = (
     ModelSyncRules.__dict__["apply_moonshot_synth"],
     ModelSyncRules.__dict__["apply_google_synth"],
     ModelSyncRules.__dict__["apply_google_routed_prices"],  # after google synth
+    ModelSyncRules.__dict__["apply_google_standard_only"],  # after google synth
     ModelSyncRules.__dict__["apply_zai_synth"],
     ModelSyncRules.__dict__["apply_bigmodel_synth"],
     ModelSyncRules.__dict__["apply_deepseek_alias"],

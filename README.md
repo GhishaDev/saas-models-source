@@ -767,6 +767,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.16.87 (2026-12-06)
+**Gemini 3 Pro Image and Gemini 3.1 Flash Image: Standard prices only.** Export unchanged (237). The pin stays at `fcef9cd`.
+
+- 🧹 [The pricing page](https://ai.google.dev/gemini-api/docs/pricing) shows only the Standard tab for `gemini/gemini-3-pro-image` and `gemini/gemini-3.1-flash-image`; other image models on the same page do have Batch tabs. Upstream carried Batch, Flex and Priority prices for them (half of Standard, and 1.8× for Priority on 3 Pro Image) that Google does not publish. They are dropped (10 fields) by the new `apply_google_standard_only` step, driven by `GOOGLE_STANDARD_ONLY_KEYS`, so a consumer bills those tiers at Standard. The Standard prices still match the page: $2 in / $12 out / $120 per M image tokens ($0.134 per 1K/2K image) and $0.50 / $3 / $60 ($0.067 per 1K image).
+- ✅ New test: no model in `GOOGLE_STANDARD_ONLY_KEYS` carries a service-tier price.
+
 ### v1.16.86 (2026-12-05)
 **README catch-up for the GPT-5.6 Sol price rise and the 2026-11-30 / 12-01 retirements.** Export unchanged (237). The pin stays at `fcef9cd`.
 

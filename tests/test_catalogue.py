@@ -64,6 +64,16 @@ def test_no_exported_model_is_a_stale_gpt_image_pdf_true(exported_models):
             assert model["raw_data"].get("supports_pdf_input") is not True, key
 
 
+def test_standard_only_gemini_models_carry_no_service_tier_prices(exported_models):
+    # The pricing page shows only the Standard tab for these models, so a
+    # Batch / Flex / Priority price would be an unpublished number.
+    for key in ModelSyncRules.GOOGLE_STANDARD_ONLY_KEYS:
+        raw = exported_models[key]["raw_data"]
+        tiered = [f for f in raw if "cost" in f and f.endswith(ModelSyncRules.SERVICE_TIER_SUFFIXES)]
+        assert not tiered, f"{key} carries {tiered}"
+        assert raw.get("input_cost_per_token"), f"{key} lost its Standard price"
+
+
 def test_every_apply_step_is_in_the_synth_pipeline():
     # A new apply_* classmethod that is never wired into SYNTH_PIPELINE is a
     # silent no-op: its overlay would simply never run.
