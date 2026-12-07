@@ -64,6 +64,22 @@ def test_no_exported_model_is_a_stale_gpt_image_pdf_true(exported_models):
             assert model["raw_data"].get("supports_pdf_input") is not True, key
 
 
+def test_unpublished_gemini_tier_prices_are_dropped(exported_models):
+    # A service-tier price the pricing page does not publish must not ship.
+    for key, fields in ModelSyncRules.GOOGLE_UNPUBLISHED_TIER_FIELDS.items():
+        raw = exported_models[key]["raw_data"]
+        assert not [f for f in fields if f in raw], key
+        assert raw.get("input_cost_per_token"), f"{key} lost its Standard price"
+
+
+def test_gemini_3_pro_image_keeps_the_3_1_pro_text_tiers(exported_models):
+    # "Text input and output is priced the same as Gemini 3.1 Pro" (<= 200K).
+    raw = exported_models["gemini/gemini-3-pro-image"]["raw_data"]
+    assert raw["input_cost_per_token_batches"] == pytest.approx(1e-06)
+    assert raw["output_cost_per_token_flex"] == pytest.approx(6e-06)
+    assert raw["output_cost_per_token_priority"] == pytest.approx(2.16e-05)
+
+
 def test_every_apply_step_is_in_the_synth_pipeline():
     # A new apply_* classmethod that is never wired into SYNTH_PIPELINE is a
     # silent no-op: its overlay would simply never run.

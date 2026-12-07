@@ -2221,6 +2221,27 @@ class ModelSyncRules:
         },
     }
 
+    # Service-tier price fields that upstream carries but the pricing page
+    # does not publish (checked 2026-12-06). apply_google_unpublished_tiers
+    # drops them, so a consumer bills that tier at Standard rather than at an
+    # unpublished rate. Remove a field from here once the page prices it.
+    #   gemini-3-pro-image: Standard tab only, but "Text input and output is
+    #     priced the same as Gemini 3.1 Pro", whose Batch / Flex / Priority
+    #     text rates ($1 / $6, $1 / $6, $3.60 / $21.60) match upstream and
+    #     stay. Only the Batch image-token rate has no published source.
+    #   gemini-3.1-flash-image: Standard tab only, no cross-reference, so
+    #     every Batch field goes.
+    GOOGLE_UNPUBLISHED_TIER_FIELDS: dict[str, tuple[str, ...]] = {
+        "gemini/gemini-3-pro-image": (
+            "output_cost_per_image_token_batches",
+        ),
+        "gemini/gemini-3.1-flash-image": (
+            "input_cost_per_token_batches",
+            "output_cost_per_token_batches",
+            "output_cost_per_image_token_batches",
+        ),
+    }
+
     # Deprecated Gemini endpoints that Google keeps serving by routing them to
     # a newer model (changelog and deprecations page, 2026-10-08): "API
     # requests to gemini-3.5-flash are automatically routed to
@@ -4800,6 +4821,22 @@ class ModelSyncRules:
         return merged
 
     @classmethod
+    def apply_google_unpublished_tiers(cls, models: dict[str, Any]) -> dict[str, Any]:
+        """
+        Drop the fields listed in GOOGLE_UNPUBLISHED_TIER_FIELDS from each
+        entry. Other fields are kept. A missing key is skipped.
+
+        Does not mutate the input.
+        """
+        merged: dict[str, Any] = dict(models)
+        for key, fields in cls.GOOGLE_UNPUBLISHED_TIER_FIELDS.items():
+            entry = merged.get(key)
+            if entry is None:
+                continue
+            merged[key] = {f: v for f, v in entry.items() if f not in fields}
+        return merged
+
+    @classmethod
     def apply_deepseek_alias(cls, models: dict[str, Any]) -> dict[str, Any]:
         """
         Mirror canonical deepseek/* entries onto project alias keys.
@@ -5387,6 +5424,7 @@ ModelSyncRules.SYNTH_PIPELINE = (
     ModelSyncRules.__dict__["apply_moonshot_synth"],
     ModelSyncRules.__dict__["apply_google_synth"],
     ModelSyncRules.__dict__["apply_google_routed_prices"],  # after google synth
+    ModelSyncRules.__dict__["apply_google_unpublished_tiers"],  # after google synth
     ModelSyncRules.__dict__["apply_zai_synth"],
     ModelSyncRules.__dict__["apply_bigmodel_synth"],
     ModelSyncRules.__dict__["apply_deepseek_alias"],
