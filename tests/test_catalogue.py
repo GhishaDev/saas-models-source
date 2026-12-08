@@ -118,7 +118,7 @@ def test_claude_aliases_share_capabilities_with_their_dated_snapshot(exported_mo
 
 
 def test_decision_models_export_as_decision_type_on_both_routes(exported_models):
-    for key in ModelSyncRules.TYPESAFE_ALLOWED_KEYS:
+    for key in (*ModelSyncRules.TYPESAFE_ALLOWED_KEYS, "gemini/gemini-decision-1", "dashscope/decision-model"):
         entry = exported_models[key]
         assert entry["type"] == "decision", key
         # Billed per input token only; a zero output price must not drop it.
@@ -391,6 +391,7 @@ def test_model_family_is_top_level_only(exported_models):
     ("byteplus/dola-seedream-5-5", "byteplus", "seed"),
     ("new-api/doubao-seedance-2-0", "new-api", "seed"),
     ("dashscope/qwen3.8-max", "dashscope", "qwen"),
+    ("dashscope/decision-model", "dashscope", "qwen"),
     ("zai/glm-5", "zai", "glm"),
     ("bigmodel/glm-5", "bigmodel", "glm"),
     ("gpt-5", "openai", "openai"),

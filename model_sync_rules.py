@@ -1206,6 +1206,10 @@ class ModelSyncRules:
         # carries it at exactly those prices; admitted by decision on
         # 2026-11-06, widening the scope beyond flagship text models.
         "dashscope/qwen3.8-omni-flash",
+        # Alibaba's decision model (type "decision", like gemini-decision-1
+        # and TypeSafe Jev), input-only price; admitted by decision on
+        # 2026-12-08. See DASHSCOPE_SYNTH_DATA.
+        "dashscope/decision-model",
         # Qwen 3.7 generation. qwen3.7-plus and qwen3.7-flash are TIERED by
         # request input size; see the tiered_pricing note in
         # DASHSCOPE_SYNTH_DATA for how that is represented.
@@ -1339,6 +1343,29 @@ class ModelSyncRules:
         # qwencloud API pricing table does not list it yet. Not on LiteLLM
         # upstream under dashscope/, so injected. Explicit-cache prices
         # ($0.625 creation / $0.05 read) are not modelled, as for its siblings.
+        # Decision Model — "a structured decision model for high-frequency
+        # business decisions" (qwencloud.com/models/decision-model,
+        # 2026-12-08): typed questions (choice, yes/no, score) over text and
+        # images, answered with probability distributions and confidence
+        # scores. Input $0.042 per M, no output price (max output "—"), the
+        # same in every region on the Model Studio model page; Cache, Batches,
+        # Function Calling and Structured Output are all "Unsupported".
+        # Context and max input 268,288. Called with a System One-style
+        # "state" body on the compatible-mode /systemone route, so
+        # GATEWAY_ENDPOINTS adds /v1/decisions as for the other decision
+        # models. mode "evaluation" (type "decision"), as for
+        # gemini-decision-1 and TypeSafe Jev. Not on LiteLLM upstream, so
+        # injected.
+        "dashscope/decision-model": {
+            "litellm_provider": "dashscope",
+            "mode": "evaluation",
+            "max_input_tokens": 268288,
+            "source": "https://www.qwencloud.com/models/decision-model",
+            "supported_endpoints": ["/v1/systemone"],
+            "input_cost_per_token": _usd_per_m_to_usd_per_token(0.042),
+            "output_cost_per_token": 0.0,
+            "supports_vision": True,
+        },
         "dashscope/qwen3.8-27b": {
             "litellm_provider": "dashscope",
             "mode": "chat",
@@ -4650,6 +4677,8 @@ class ModelSyncRules:
         (re.compile(r"^typesafe/articulm-d3-"), "articulm"),
         (re.compile(r"^articulm/articulm-minimax-"), "minimax"),
         (re.compile(r"^dashscope/qwen"), "qwen"),
+        # Alibaba's own non-Qwen-branded model; Qwen is the Alibaba family.
+        (re.compile(r"^dashscope/decision-model$"), "qwen"),
         (re.compile(r"^(?:volcengine|byteplus|new-api|ecloud_aicc)/(?:doubao-|dola-|dreamina-)?seed(?:ance|ream)-"), "seed"),
     )
 
@@ -5289,10 +5318,11 @@ class ModelSyncRules:
     # /v1/decisions and /v1/systemone are two request formats for the same
     # kind of call ("input" = OpenAI, "state" = System One), so each decision
     # model is listed on both routes, whatever its vendor natively hosts
-    # (OpenAI and Google: /v1/decisions; TypeSafe: /v1/systemone).
+    # (OpenAI and Google: /v1/decisions; TypeSafe and DashScope: /v1/systemone).
     _DECISION_ENDPOINTS = ("/v1/decisions", "/v1/systemone")
     GATEWAY_ENDPOINTS: dict[str, tuple[str, ...]] = dict.fromkeys(
-        ["gpt-6-luna", "gemini/gemini-decision-1", *sorted(TYPESAFE_ALLOWED_KEYS)], _DECISION_ENDPOINTS
+        ["gpt-6-luna", "gemini/gemini-decision-1", "dashscope/decision-model", *sorted(TYPESAFE_ALLOWED_KEYS)],
+        _DECISION_ENDPOINTS,
     )
 
     CAPABILITY_MIRRORS: dict[str, str] = {
