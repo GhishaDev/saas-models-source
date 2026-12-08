@@ -2265,9 +2265,14 @@ class ModelSyncRules:
     #     a context caching row, and the model page says "Caching: Not
     #     supported" (supports_prompt_caching is already False, see
     #     GOOGLE_SYNTH_DATA). Upstream's $0.03 per M cache read goes.
+    #   Audio input, checked 2026-12-08:
+    #   gemini-2.5-flash-image: every tab prices input as "(text / image)"
+    #     and the model page lists "Inputs: Image and Text", so upstream's
+    #     $1 per M audio-token rate has no source and goes.
     GOOGLE_UNPUBLISHED_PRICE_FIELDS: dict[str, tuple[str, ...]] = {
         "gemini/gemini-2.5-flash-image": (
             "cache_read_input_token_cost",
+            "input_cost_per_audio_token",
         ),
         "gemini/gemini-3-pro-image": (
             "output_cost_per_image_token_batches",
