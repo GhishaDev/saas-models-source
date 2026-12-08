@@ -767,6 +767,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.16.88 (2026-12-08)
+**Gemini 2.5 Flash Image: dropped the unpublished cache-read price; `gpt-6-cyber` long-context cache writes.** Export unchanged (237). The pin stays at `fcef9cd`.
+
+- 🧹 **`gemini/gemini-2.5-flash-image`: `cache_read_input_token_cost` removed** (was $0.03 per M, from upstream). [The pricing page](https://ai.google.dev/gemini-api/docs/pricing) has no context caching row on any tab, and the model page says *"Caching: Not supported"* (`supports_prompt_caching` was already `false`). The field is now listed in the Google table of unpublished prices, renamed from `GOOGLE_UNPUBLISHED_TIER_FIELDS` / `apply_google_unpublished_tiers` (v1.16.87) to `GOOGLE_UNPUBLISHED_PRICE_FIELDS` / `apply_google_unpublished_prices` because it now holds more than service tiers.
+- 💲 **`gpt-6-cyber`: long-context cache writes added** (shipped in #95 without a changelog entry). The pricing page's Cyber table and the model page now list $50 (30-minute) / $100 (12-hour) per M above 272K, where they used to show "-". Fields: `cache_creation_input_token_cost_above_272k_tokens`, `cache_creation_input_token_cost_above_12hr_above_272k_tokens`.
+
 ### v1.16.87 (2026-12-06)
 **Gemini 3 Pro Image and Gemini 3.1 Flash Image: dropped the service-tier prices the pricing page does not publish.** Export unchanged (237). The pin stays at `fcef9cd`.
 

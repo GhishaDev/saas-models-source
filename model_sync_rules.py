@@ -2221,17 +2221,27 @@ class ModelSyncRules:
         },
     }
 
-    # Service-tier price fields that upstream carries but the pricing page
-    # does not publish (checked 2026-12-06). apply_google_unpublished_tiers
-    # drops them, so a consumer bills that tier at Standard rather than at an
-    # unpublished rate. Remove a field from here once the page prices it.
+    # Price fields that upstream carries but the pricing page does not
+    # publish. apply_google_unpublished_prices drops them, so a consumer
+    # bills that tier at Standard (or, for a cache-read rate, bills the
+    # tokens as plain input) rather than at an unpublished rate. Remove a
+    # field from here once the page prices it.
+    #   Service tiers, checked 2026-12-06:
     #   gemini-3-pro-image: Standard tab only, but "Text input and output is
     #     priced the same as Gemini 3.1 Pro", whose Batch / Flex / Priority
     #     text rates ($1 / $6, $1 / $6, $3.60 / $21.60) match upstream and
     #     stay. Only the Batch image-token rate has no published source.
     #   gemini-3.1-flash-image: Standard tab only, no cross-reference, so
     #     every Batch field goes.
-    GOOGLE_UNPUBLISHED_TIER_FIELDS: dict[str, tuple[str, ...]] = {
+    #   Cache reads, checked 2026-12-08:
+    #   gemini-2.5-flash-image: no tab (Standard, Batch, Flex, Priority) has
+    #     a context caching row, and the model page says "Caching: Not
+    #     supported" (supports_prompt_caching is already False, see
+    #     GOOGLE_SYNTH_DATA). Upstream's $0.03 per M cache read goes.
+    GOOGLE_UNPUBLISHED_PRICE_FIELDS: dict[str, tuple[str, ...]] = {
+        "gemini/gemini-2.5-flash-image": (
+            "cache_read_input_token_cost",
+        ),
         "gemini/gemini-3-pro-image": (
             "output_cost_per_image_token_batches",
         ),
@@ -4825,15 +4835,15 @@ class ModelSyncRules:
         return merged
 
     @classmethod
-    def apply_google_unpublished_tiers(cls, models: dict[str, Any]) -> dict[str, Any]:
+    def apply_google_unpublished_prices(cls, models: dict[str, Any]) -> dict[str, Any]:
         """
-        Drop the fields listed in GOOGLE_UNPUBLISHED_TIER_FIELDS from each
+        Drop the fields listed in GOOGLE_UNPUBLISHED_PRICE_FIELDS from each
         entry. Other fields are kept. A missing key is skipped.
 
         Does not mutate the input.
         """
         merged: dict[str, Any] = dict(models)
-        for key, fields in cls.GOOGLE_UNPUBLISHED_TIER_FIELDS.items():
+        for key, fields in cls.GOOGLE_UNPUBLISHED_PRICE_FIELDS.items():
             entry = merged.get(key)
             if entry is None:
                 continue
@@ -5428,7 +5438,7 @@ ModelSyncRules.SYNTH_PIPELINE = (
     ModelSyncRules.__dict__["apply_moonshot_synth"],
     ModelSyncRules.__dict__["apply_google_synth"],
     ModelSyncRules.__dict__["apply_google_routed_prices"],  # after google synth
-    ModelSyncRules.__dict__["apply_google_unpublished_tiers"],  # after google synth
+    ModelSyncRules.__dict__["apply_google_unpublished_prices"],  # after google synth
     ModelSyncRules.__dict__["apply_zai_synth"],
     ModelSyncRules.__dict__["apply_bigmodel_synth"],
     ModelSyncRules.__dict__["apply_deepseek_alias"],
