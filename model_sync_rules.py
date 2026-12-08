@@ -2812,7 +2812,9 @@ class ModelSyncRules:
         # columns are "-" and there is no Batch / Flex / Fast row, so none is
         # stored. Long context added 2026-11-12, when the pricing page began
         # listing it (Cyber table, Long view): $40 in / $150 out / $4 cached
-        # above 272K; the long-context write columns are still "-".
+        # above 272K. The long-context write columns were "-" then; since
+        # 2026-12-08 the Cyber table lists $50 (30-minute) / $100 (12-hour)
+        # above 272K, matching the model page.
         # Needs "Daybreak Red access and approval", like
         # gpt-5.6-cyber. OPENAI_SYNTH_DATA overlays the 1,050,000 context
         # window; the model page gives "Maximum input is 922,000".
@@ -2829,6 +2831,8 @@ class ModelSyncRules:
             "input_cost_per_token_above_272k_tokens": 4e-05,
             "output_cost_per_token_above_272k_tokens": 0.00015,
             "cache_read_input_token_cost_above_272k_tokens": 4e-06,
+            "cache_creation_input_token_cost_above_272k_tokens": 5e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.0001,
             "source": "https://developers.openai.com/api/docs/models/gpt-6-cyber",
             "supported_endpoints": ["/v1/chat/completions", "/v1/responses"],
             "supported_modalities": ["text", "image"],
