@@ -64,9 +64,9 @@ def test_no_exported_model_is_a_stale_gpt_image_pdf_true(exported_models):
             assert model["raw_data"].get("supports_pdf_input") is not True, key
 
 
-def test_unpublished_gemini_tier_prices_are_dropped(exported_models):
-    # A service-tier price the pricing page does not publish must not ship.
-    for key, fields in ModelSyncRules.GOOGLE_UNPUBLISHED_TIER_FIELDS.items():
+def test_unpublished_gemini_prices_are_dropped(exported_models):
+    # A price the pricing page does not publish must not ship.
+    for key, fields in ModelSyncRules.GOOGLE_UNPUBLISHED_PRICE_FIELDS.items():
         raw = exported_models[key]["raw_data"]
         assert not [f for f in fields if f in raw], key
         assert raw.get("input_cost_per_token"), f"{key} lost its Standard price"
