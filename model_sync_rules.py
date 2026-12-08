@@ -4497,6 +4497,7 @@ class ModelSyncRules:
 
         # DashScope (Alibaba Model Studio):
         #   dashscope/qwen3.8-flash → Qwen3.8-Flash
+        #   dashscope/decision-model → Decision Model (non-Qwen: spaces)
         # Alibaba writes model IDs lowercase in the API but renders the brand
         # as "Qwen3.8-Flash" in prose and in the vision docs' capability
         # tables; hyphenated title-case matches how this catalogue already
@@ -4512,6 +4513,10 @@ class ModelSyncRules:
                     return part.upper()
                 return part.capitalize()
 
+            if not suffix.startswith("qwen"):
+                # Alibaba's non-Qwen models are named in plain words:
+                # decision-model → "Decision Model" (qwencloud model card).
+                return " ".join(_seg(p) for p in suffix.split("-"))
             return "-".join(_seg(p) for p in suffix.split("-"))
 
         # DeepSeek:

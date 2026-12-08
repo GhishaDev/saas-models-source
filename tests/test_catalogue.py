@@ -170,6 +170,13 @@ def test_byteplus_names_follow_each_id_brand():
     assert fmt("byteplus/seedream-4-5", "byteplus") == "Seedream 4.5"
 
 
+def test_dashscope_names_hyphenate_qwen_only():
+    fmt = ModelSyncRules.format_model_name
+    assert fmt("dashscope/qwen3.8-flash", "dashscope") == "Qwen3.8-Flash"
+    assert fmt("dashscope/qwen3.8-2.4t-a95b", "dashscope") == "Qwen3.8-2.4T-A95B"
+    assert fmt("dashscope/decision-model", "dashscope") == "Decision Model"
+
+
 def test_byteplus_aliases_share_their_dated_price(exported_models):
     # Every BytePlus alias is a hand-written copy of its dated record, so a
     # price edit that misses one of the pair must fail here.

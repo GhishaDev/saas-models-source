@@ -9685,7 +9685,7 @@
       "provider": "dashscope",
       "type": "decision",
       "model_family": "qwen",
-      "friendly_name": "Decision-Model",
+      "friendly_name": "Decision Model",
       "is_default_available": true,
       "input_cost_per_token": 4.2e-08,
       "output_cost_per_token": 0.0,
