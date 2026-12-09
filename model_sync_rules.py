@@ -3121,6 +3121,47 @@ class ModelSyncRules:
             "tpm": 800000.0,
             "web_search_billing_unit": 'per_query',
         },
+        # gemini-nano-banana-3 — successor of gemini-3.1-flash-image, copied
+        # from upstream main and checked against the Gemini API pricing page
+        # on 2026-12-09: input $1.50 (text/image/video); output $7.50 (text
+        # and thinking) / $30.00 (images); Batch $0.75 / $3.75 / $15.00. An
+        # image costs 1,120 / 1,680 / 3,780 / 11,340 tokens at 1K / 2K / 4K /
+        # 8K, so output_cost_per_image holds the 1K price ($0.0336), as for
+        # gemini-nano-banana-2.1. No context caching, Flex or Priority row;
+        # no Free tier. Search grounding 5,000 free per month (shared with
+        # Gemini 3+), then $14 / 1K. Same record shape as nano-banana-2.1.
+        "gemini/gemini-nano-banana-3": {
+            "input_cost_per_token": 1.5e-06,
+            "input_cost_per_token_batches": 7.5e-07,
+            "litellm_provider": 'gemini',
+            "max_input_tokens": 131072,
+            "max_output_tokens": 65536,
+            "mode": 'image_generation',
+            "output_cost_per_image": 0.0336,
+            "output_cost_per_image_token": 3e-05,
+            "output_cost_per_image_token_batches": 1.5e-05,
+            "output_cost_per_token": 7.5e-06,
+            "output_cost_per_token_batches": 3.75e-06,
+            "reasoning_effort_levels": ["none", "minimal", "medium", "high"],
+            "rpm": 100.0,
+            "search_context_cost_per_query": {"search_context_size_low": 0.014, "search_context_size_medium": 0.014, "search_context_size_high": 0.014},
+            "source": 'https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3',
+            "supported_endpoints": ["/v1/chat/completions", "/v1/images/generations", "/v1/images/edits"],
+            "supported_modalities": ["text", "image", "video"],
+            "supported_output_modalities": ["text", "image"],
+            "supports_function_calling": False,
+            "supports_logprobs": False,
+            "supports_minimal_reasoning_effort": True,
+            "supports_pdf_input": True,
+            "supports_prompt_caching": False,
+            "supports_reasoning": True,
+            "supports_response_schema": False,
+            "supports_system_messages": True,
+            "supports_vision": True,
+            "supports_web_search": True,
+            "tpm": 500000.0,
+            "web_search_billing_unit": 'per_query',
+        },
         # gpt-live-1.1 — copied from upstream main (1d0b0c0, 2026-11-20) and
         # checked against developers.openai.com/api/docs/pricing on
         # 2026-11-20: the GPT-Live table lists it next to gpt-live-1 at the
