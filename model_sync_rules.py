@@ -3830,6 +3830,14 @@ class ModelSyncRules:
         # carry no "-preview" suffix, so nothing else keeps them out.
         "gemini/gemini-4-live",
         "gemini/gemini-4-live-translate",
+        # Same scope rule, 2026-12 arrivals on live upstream: Gemini Transcribe
+        # 1 and Transcribe Live 1 (GA 2026-12-10), mode "audio_transcription",
+        # the drop-in successors of the gemini-3.5-transcribe pair excluded
+        # above. Speech-to-text is outside the Google scope, and the keys carry
+        # no "-preview" suffix, so nothing else keeps them out of the next pin
+        # bump.
+        "gemini/gemini-transcribe-1",
+        "gemini/gemini-transcribe-live-1",
         # DEFERRED, not rejected: ai.google.dev calls gemini-omni-1.1-flash
         # "our next-generation video generation and editing model", but
         # upstream classifies it as mode "chat" and carries only the $1.50 in
