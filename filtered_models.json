@@ -9748,6 +9748,35 @@
         "supports_vision": true
       }
     },
+    "dashscope/decision-model": {
+      "model_key": "dashscope/decision-model",
+      "provider": "dashscope",
+      "type": "decision",
+      "model_family": "qwen",
+      "friendly_name": "Decision Model",
+      "is_default_available": true,
+      "input_cost_per_token": 4.2e-08,
+      "output_cost_per_token": 0.0,
+      "cache_read_input_token_cost": null,
+      "max_input_tokens": 268288,
+      "max_output_tokens": null,
+      "supports_vision": true,
+      "supports_function_calling": false,
+      "supports_json_output": false,
+      "raw_data": {
+        "litellm_provider": "dashscope",
+        "mode": "evaluation",
+        "max_input_tokens": 268288,
+        "source": "https://www.qwencloud.com/models/decision-model",
+        "supported_endpoints": [
+          "/v1/systemone",
+          "/v1/decisions"
+        ],
+        "input_cost_per_token": 4.2e-08,
+        "output_cost_per_token": 0.0,
+        "supports_vision": true
+      }
+    },
     "dashscope/qwen3.8-27b": {
       "model_key": "dashscope/qwen3.8-27b",
       "provider": "dashscope",

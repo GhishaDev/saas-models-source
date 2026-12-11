@@ -40,7 +40,7 @@ A comprehensive tool for filtering and syncing AI model data from LiteLLM, desig
 | `image` | `image_generation` | `gpt-image-2`, `gemini/gemini-2.5-flash-image` |
 | `video` | `video_generation` | `volcengine/doubao-seedance-2-0`, `byteplus/dreamina-seedance-2-5`, `new-api/doubao-seedance-2-0-fast`, `ecloud_aicc/doubao-seedance-2-0-mini` |
 | `audio` | `audio_speech`, `audio_transcription` | `gpt-4o-mini-tts` / `tts-1` / `tts-1-hd` (TTS), `gpt-4o-mini-transcribe` / `whisper-1` / `zai/glm-asr-2512` / `bigmodel/glm-asr-2512` (ASR) |
-| `decision` | `evaluation` | `typesafe/jev-1.14.0`, `typesafe/jev-1.13.0`, `typesafe/jev-latest`, `typesafe/jev-preview`, `typesafe/articulm-d3-mini`, `typesafe/articulm-d3-flash`, `gemini/gemini-decision-1` |
+| `decision` | `evaluation` | `typesafe/jev-1.14.0`, `typesafe/jev-1.13.0`, `typesafe/jev-latest`, `typesafe/jev-preview`, `typesafe/articulm-d3-mini`, `typesafe/articulm-d3-flash`, `gemini/gemini-decision-1`, `dashscope/decision-model` |
 
 **Decisions routes.** `gpt-6-luna` stays type `language` because it is also a chat model; its Decisions capability shows up as `/v1/decisions` and `/v1/systemone` in `supported_endpoints`. The two routes are two request formats for the same kind of call (`input` = OpenAI, `state` = System One), so every decision model is listed on both, whichever one its vendor hosts. `GATEWAY_ENDPOINTS` adds them to upstream's list instead of replacing it.
 
@@ -367,10 +367,10 @@ is not a vendor audit.
 > **Why two GLM providers?** `zai/` and `bigmodel/` describe the **same models served by two gateways** — z.ai (international) and bigmodel.cn (中国版). Pricing is currently unified to z.ai's USD tariff on both sides; the two namespaces remain distinct so downstream consumers can pick the gateway they actually call without rewriting the model key.
 
 #### DashScope (阿里云百炼 / Alibaba Cloud Model Studio — Qwen)
-- ✅ Include: only keys listed in `ModelSyncRules.DASHSCOPE_ALLOWED_KEYS` (reverse whitelist, 10 SKUs today). Upstream carries 45 `dashscope/*` keys — Qwen plus third-party models resold through Model Studio — so the whitelist is what keeps the catalogue narrow
+- ✅ Include: only keys listed in `ModelSyncRules.DASHSCOPE_ALLOWED_KEYS` (reverse whitelist, 11 SKUs today). Upstream carries 45 `dashscope/*` keys — Qwen plus third-party models resold through Model Studio — so the whitelist is what keeps the catalogue narrow
 - ✅ **Namespace rationale.** *DashScope* is the API/SDK identifier (`dashscope.aliyuncs.com`, the `dashscope` SDK, `DASHSCOPE_API_KEY`); *百炼 / Model Studio* is the product brand for the same service. Verified 2026-08-29: all 45 upstream keys use `litellm_provider: "dashscope"` **and** the `dashscope/` prefix, with no competing `bailian` / `alibaba` / `aliyun` label. Matching it means an upstream key of the same name merges cleanly rather than colliding with an invented namespace. **Not** ModelScope (魔搭), which is Alibaba's open-weights hub and has no upstream provider label at all
 - ✅ **Currency: International USD, native**, sourced from [qwencloud.com/pricing/api](https://www.qwencloud.com/pricing/api). Alibaba publishes two separate books — domestic 百炼 in CNY and International in USD — and upstream's `dashscope/*` prices are the USD ones (`dashscope/qwen3.8-max` is `$2 / $6` upstream while 百炼 lists `12 / 36` CNY, which is *not* 12÷7). We match that convention. **Do not** route these through `_cny_per_m_to_usd_per_token`
-- ✅ Scope is the Qwen **4** flagship (`qwen4-max`, added 2026-11-17), its open-source MoE build `qwen4-35b-a3b` (by decision on 2026-12-05), and the Qwen **3.8** and **3.7** generations — flagship text models plus, by decision on 2026-11-06, the omni model `qwen3.8-omni-flash` ($0.15 / $0.47 / $0.016 implicit cache, one rate for every input modality) and, by decision on 2026-11-14, the open-source 27B vision-language model `qwen3.8-27b`. All prices are the **effective (post-discount)** ones — what a caller is billed today:
+- ✅ Scope is the Qwen **4** flagship (`qwen4-max`, added 2026-11-17), its open-source MoE build `qwen4-35b-a3b` (by decision on 2026-12-05), and the Qwen **3.8** and **3.7** generations — flagship text models plus, by decision on 2026-11-06, the omni model `qwen3.8-omni-flash` ($0.15 / $0.47 / $0.016 implicit cache, one rate for every input modality) and, by decision on 2026-11-14, the open-source 27B vision-language model `qwen3.8-27b`. Also, by decision on 2026-12-08, Alibaba's decision model `dashscope/decision-model` (type `decision`, $0.042 per M input, no output price, 268,288-token input; not in the table below). All prices are the **effective (post-discount)** ones — what a caller is billed today:
 
   | Key | Input tier | Input | Output | Implicit cache | Ctx / out | Vision |
   |---|---|---|---|---|---|---|
@@ -766,6 +766,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Inspired by the need for clean, production-ready model catalogs
 
 ## Changelog
+
+### v1.16.89 (2026-12-08)
+**Added Alibaba's Decision Model.** Exported total **237 → 238**. The pin stays at `fcef9cd`.
+
+- ➕ **`dashscope/decision-model`**, a structured decision model for routing, moderation and validation: typed questions (choice, yes/no, score) over text and images, answered with probability distributions and confidence scores. $0.042 per M input tokens, no output price, the same in every region; input limit 268,288 ([model card](https://www.qwencloud.com/models/decision-model); the Model Studio model page shows the same price and limit, with Cache, Batches, Function Calling and Structured Output unsupported). Mode `evaluation` (type `decision`) like `gemini-decision-1` and TypeSafe Jev, on both decision routes (it is natively called with a System One-style `state` body). `model_family` is `qwen`, the Alibaba family. Not on LiteLLM upstream, so injected through `DASHSCOPE_SYNTH_DATA`.
 
 ### v1.16.88 (2026-12-08)
 **Gemini 2.5 Flash Image: dropped the unpublished cache-read price; `gpt-6-cyber` long-context cache writes.** Export unchanged (237). The pin stays at `fcef9cd`.

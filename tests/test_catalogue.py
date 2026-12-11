@@ -118,7 +118,7 @@ def test_claude_aliases_share_capabilities_with_their_dated_snapshot(exported_mo
 
 
 def test_decision_models_export_as_decision_type_on_both_routes(exported_models):
-    for key in ModelSyncRules.TYPESAFE_ALLOWED_KEYS:
+    for key in (*ModelSyncRules.TYPESAFE_ALLOWED_KEYS, "gemini/gemini-decision-1", "dashscope/decision-model"):
         entry = exported_models[key]
         assert entry["type"] == "decision", key
         # Billed per input token only; a zero output price must not drop it.
@@ -168,6 +168,13 @@ def test_byteplus_names_follow_each_id_brand():
     assert fmt("byteplus/dreamina-seedance-2-0-fast-260128", "byteplus") == "Dreamina Seedance 2.0 Fast"
     assert fmt("byteplus/dola-seedream-5-0-pro-260628", "byteplus") == "Dola Seedream 5.0 Pro"
     assert fmt("byteplus/seedream-4-5", "byteplus") == "Seedream 4.5"
+
+
+def test_dashscope_names_hyphenate_qwen_only():
+    fmt = ModelSyncRules.format_model_name
+    assert fmt("dashscope/qwen3.8-flash", "dashscope") == "Qwen3.8-Flash"
+    assert fmt("dashscope/qwen3.8-2.4t-a95b", "dashscope") == "Qwen3.8-2.4T-A95B"
+    assert fmt("dashscope/decision-model", "dashscope") == "Decision Model"
 
 
 def test_byteplus_aliases_share_their_dated_price(exported_models):
@@ -391,6 +398,7 @@ def test_model_family_is_top_level_only(exported_models):
     ("byteplus/dola-seedream-5-5", "byteplus", "seed"),
     ("new-api/doubao-seedance-2-0", "new-api", "seed"),
     ("dashscope/qwen3.8-max", "dashscope", "qwen"),
+    ("dashscope/decision-model", "dashscope", "qwen"),
     ("zai/glm-5", "zai", "glm"),
     ("bigmodel/glm-5", "bigmodel", "glm"),
     ("gpt-5", "openai", "openai"),
