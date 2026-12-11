@@ -1231,7 +1231,6 @@
       "supports_json_output": false,
       "raw_data": {
         "deprecation_date": "2027-03-15",
-        "input_cost_per_audio_token": 1e-06,
         "input_cost_per_token": 3e-07,
         "input_cost_per_token_batches": 1.5e-07,
         "input_cost_per_token_flex": 1.5e-07,

@@ -767,8 +767,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.16.90 (2026-12-08)
+**Gemini 2.5 Flash Image: dropped the unpublished audio-input price; Gemini Nano Banana 3 recorded.** Export unchanged (239). The pin stays at `fcef9cd`.
+
+- 🧹 **`gemini/gemini-2.5-flash-image`: `input_cost_per_audio_token` removed** (was $1 per M, from upstream). [The pricing page](https://ai.google.dev/gemini-api/docs/pricing) prices input as *"(text / image)"* on every tab and the model page lists *"Inputs: Image and Text"*. Added to `GOOGLE_UNPUBLISHED_PRICE_FIELDS`.
+- ℹ️ Not changed: the page's Flex image-output price ($0.0195 per image) still has no field to land in. The upstream schema has image-token tier fields for Batch only, so Flex image output keeps billing at Standard, as the rules have noted since 2026-11-12.
+- ➕ **`gemini/gemini-nano-banana-3`** (shipped in #99 without a changelog entry; it took the export from 237 to 238, before v1.16.89). The successor of `gemini-3.1-flash-image`, pre-staged in `PRESTAGED` because the pinned snapshot lacks it. [The pricing page](https://ai.google.dev/gemini-api/docs/pricing): $1.50 input, $7.50 text / $30.00 image output per M (Batch $0.75 / $3.75 / $15.00), $0.0336 per 1K image. No caching, Flex or Priority tier is published.
+
 ### v1.16.89 (2026-12-08)
-**Added Alibaba's Decision Model.** Exported total **237 → 238**. The pin stays at `fcef9cd`.
+**Added Alibaba's Decision Model.** Exported total **238 → 239**. The pin stays at `fcef9cd`.
 
 - ➕ **`dashscope/decision-model`**, a structured decision model for routing, moderation and validation: typed questions (choice, yes/no, score) over text and images, answered with probability distributions and confidence scores. $0.042 per M input tokens, no output price, the same in every region; input limit 268,288 ([model card](https://www.qwencloud.com/models/decision-model); the Model Studio model page shows the same price and limit, with Cache, Batches, Function Calling and Structured Output unsupported). Mode `evaluation` (type `decision`) like `gemini-decision-1` and TypeSafe Jev, on both decision routes (it is natively called with a System One-style `state` body). `model_family` is `qwen`, the Alibaba family. Not on LiteLLM upstream, so injected through `DASHSCOPE_SYNTH_DATA`.
 
