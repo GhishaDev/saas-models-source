@@ -271,6 +271,10 @@ def test_gpt_6_2_astra_and_sol_carry_the_context_window(exported_models):
         ("gpt-6.2-sol-healthcare", (2e-06, 1e-07, 1e-05), (4e-06, 2e-07, 1.5e-05), 2.5e-06),
         ("gpt-6-astra-healthcare", (1e-05, 1e-06, 5e-05), (2e-05, 2e-06, 7.5e-05), None),
         ("gpt-6.1-sol-healthcare", (2e-06, 1e-07, 1e-05), (4e-06, 2e-07, 1.5e-05), None),
+        # Added from the same rows on 2026-12-12.
+        ("gpt-6.3-astra-healthcare", (8e-06, 4e-07, 4e-05), (1.6e-05, 8e-07, 6e-05), 1e-05),
+        ("gpt-6.1-terra-healthcare", (1e-06, 5e-08, 5e-06), (2e-06, 1e-07, 7.5e-06), 1.25e-06),
+        ("gpt-6-luna-healthcare", (1e-07, 1e-08, 5e-07), (2e-07, 2e-08, 7.5e-07), 1.25e-07),
     ],
 )
 def test_gpt_healthcare_prestaged_tariff(exported_models, key, standard, long_context, cache_write):
@@ -291,6 +295,25 @@ def test_gpt_healthcare_prestaged_tariff(exported_models, key, standard, long_co
     assert not any(field.endswith(("_batches", "_flex", "_ultrafast")) for field in raw), key
     assert "fedramp_uplift_multiplier" not in raw, key
     assert raw["max_input_tokens"] == 922000, key
+
+
+def test_gpt_6_3_astra_prestaged_tariff(exported_models):
+    # OpenAI pricing page and model page, 2026-12-12: the 6.2 Astra tariff,
+    # Batch 50%, Fast 2x, no Ultrafast or Flex rows.
+    raw = exported_models["gpt-6.3-astra"]["raw_data"]
+    assert (raw["input_cost_per_token"], raw["cache_read_input_token_cost"], raw["output_cost_per_token"]) == pytest.approx((8e-06, 4e-07, 4e-05))
+    assert (
+        raw["input_cost_per_token_above_272k_tokens"],
+        raw["cache_read_input_token_cost_above_272k_tokens"],
+        raw["output_cost_per_token_above_272k_tokens"],
+    ) == pytest.approx((1.6e-05, 8e-07, 6e-05))
+    assert raw["cache_creation_input_token_cost"] == pytest.approx(1e-05)
+    assert raw["cache_creation_input_token_cost_above_12hr_above_272k_tokens"] == pytest.approx(4e-05)
+    assert raw["input_cost_per_token_batches"] == pytest.approx(4e-06)
+    assert raw["output_cost_per_token_above_272k_tokens_priority"] == pytest.approx(1.2e-04)
+    assert not any(field.endswith(("_flex", "_ultrafast")) for field in raw)
+    assert "fedramp_uplift_multiplier" not in raw
+    assert raw["max_input_tokens"] == 1050000
 
 
 def test_glm_asr_2512_bills_per_token_with_a_per_second_fallback(exported_models):
