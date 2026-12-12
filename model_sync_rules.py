@@ -2387,6 +2387,34 @@ class ModelSyncRules:
     # like the Law rows they keep upstream's 922,000 max_input_tokens.
     # fedramp_uplift_multiplier is left out as for the rest of the family.
     # Delete all four when a pin bump brings them in.
+    #
+    # gpt-6.3-astra — copied from upstream main (2026-12-12) without bumping
+    # the pin, and checked on 2026-12-12 against the pricing page and the
+    # 6.3 Astra model page. Per M, short context (<=272K) / long (>272K):
+    # $8 in / $0.40 cached / $40 out, cache writes $10 (30-minute) / $20
+    # (12-hour); long $16 / $0.80 / $60, writes $20 / $40 — the 6.2 Astra
+    # tariff. Batch 50% off, Fast (upstream's *_priority) 2x. Unlike 6.2
+    # Astra it has no Ultrafast row ("doesn't support Ultrafast mode") and
+    # no Flex row, so it carries neither. Audio input is billed at the text
+    # input rate ($8 / $0.40 cached), so no separate audio fields.
+    #
+    # gpt-6.3-astra-healthcare / gpt-6.1-terra-healthcare /
+    # gpt-6-luna-healthcare — new healthcare rows on the pricing page,
+    # checked on 2026-12-12 (promotional, "available at least through
+    # December 31, 2026"). Upstream does not carry them yet, so each record
+    # is its base model's record with the healthcare shape used by the four
+    # configurations above (Responses-only, 922,000 max_input_tokens, no
+    # Batch / Flex / Ultrafast fields) and the page's prices. Per M, short /
+    # long context, cache writes 30-minute / 12-hour:
+    #   • 6.3 Astra Healthcare: $8 / $0.40 / $40, writes $10 / $20; long
+    #     $16 / $0.80 / $60, writes $20 / $40.
+    #   • 6.1 Terra Healthcare: $1 / $0.05 / $5, writes $1.25 / $2.50; long
+    #     $2 / $0.10 / $7.50, writes $2.50 / $5.
+    #   • 6 Luna Healthcare: $0.10 / $0.01 / $0.50, writes $0.125 / $0.25;
+    #     long $0.20 / $0.02 / $0.75, writes $0.25 / $0.50.
+    #   • Fast is 2x every row's input / output / cached, as the page's Fast
+    #     table lists (no cache-write columns there, so no such fields).
+    # Delete each when a pin bump brings it in.
     PRESTAGED: dict[str, dict[str, Any]] = {
         "gpt-6.2-astra": {
             "cache_creation_input_token_cost": 1e-05,
@@ -2752,6 +2780,218 @@ class ModelSyncRules:
             "supports_minimal_reasoning_effort": False,
             "supports_native_streaming": True,
             "supports_none_reasoning_effort": False,
+            "supports_parallel_function_calling": True,
+            "supports_pdf_input": True,
+            "supports_prompt_cache_breakpoint": True,
+            "supports_prompt_caching": True,
+            "supports_reasoning": True,
+            "supports_response_schema": True,
+            "supports_system_messages": True,
+            "supports_tool_choice": True,
+            "supports_tool_search": True,
+            "supports_vision": True,
+            "supports_web_search": True,
+            "supports_xhigh_reasoning_effort": True,
+        },
+        "gpt-6.3-astra": {
+            "cache_creation_input_token_cost": 1e-05,
+            "cache_creation_input_token_cost_above_12hr": 2e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 4e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 8e-05,
+            "cache_creation_input_token_cost_above_12hr_batches": 1e-05,
+            "cache_creation_input_token_cost_above_12hr_priority": 4e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_batches": 1e-05,
+            "cache_creation_input_token_cost_above_272k_tokens_priority": 4e-05,
+            "cache_creation_input_token_cost_batches": 5e-06,
+            "cache_creation_input_token_cost_priority": 2e-05,
+            "cache_read_input_token_cost": 4e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+            "cache_read_input_token_cost_above_272k_tokens_batches": 4e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 1.6e-06,
+            "cache_read_input_token_cost_batches": 2e-07,
+            "cache_read_input_token_cost_priority": 8e-07,
+            "input_cost_per_token": 8e-06,
+            "input_cost_per_token_above_272k_tokens": 1.6e-05,
+            "input_cost_per_token_above_272k_tokens_batches": 8e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 3.2e-05,
+            "input_cost_per_token_batches": 4e-06,
+            "input_cost_per_token_priority": 1.6e-05,
+            "litellm_provider": "openai",
+            "max_input_tokens": 922000,
+            "max_output_tokens": 128000,
+            "mode": "chat",
+            "output_cost_per_token": 4e-05,
+            "output_cost_per_token_above_272k_tokens": 6e-05,
+            "output_cost_per_token_above_272k_tokens_batches": 3e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+            "output_cost_per_token_batches": 2e-05,
+            "output_cost_per_token_priority": 8e-05,
+            "reasoning_contexts": ["auto", "current_turn", "all_turns"],
+            "reasoning_modes": ["standard"],
+            "regional_processing_uplift_multiplier_eu": 1.1,
+            "regional_processing_uplift_multiplier_us": 1.1,
+            "search_context_cost_per_query": {"search_context_size_high": 0.01, "search_context_size_low": 0.01, "search_context_size_medium": 0.01},
+            "source": "https://developers.openai.com/api/docs/pricing",
+            "supported_endpoints": ["/v1/chat/completions", "/v1/batch", "/v1/responses"],
+            "supported_modalities": ["text", "image", "audio"],
+            "supported_output_modalities": ["text"],
+            "supports_audio_input": True,
+            "supports_computer_use": True,
+            "supports_function_calling": True,
+            "supports_max_reasoning_effort": True,
+            "supports_minimal_reasoning_effort": False,
+            "supports_native_streaming": True,
+            "supports_none_reasoning_effort": False,
+            "supports_parallel_function_calling": True,
+            "supports_pdf_input": True,
+            "supports_prompt_cache_breakpoint": True,
+            "supports_prompt_caching": True,
+            "supports_reasoning": True,
+            "supports_response_schema": True,
+            "supports_system_messages": True,
+            "supports_tool_choice": True,
+            "supports_tool_search": True,
+            "supports_vision": True,
+            "supports_web_search": True,
+            "supports_xhigh_reasoning_effort": True,
+        },
+        "gpt-6.3-astra-healthcare": {
+            "cache_creation_input_token_cost": 1e-05,
+            "cache_creation_input_token_cost_above_12hr": 2e-05,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 4e-05,
+            "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+            "cache_read_input_token_cost": 4e-07,
+            "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 1.6e-06,
+            "cache_read_input_token_cost_priority": 8e-07,
+            "input_cost_per_token": 8e-06,
+            "input_cost_per_token_above_272k_tokens": 1.6e-05,
+            "input_cost_per_token_above_272k_tokens_priority": 3.2e-05,
+            "input_cost_per_token_priority": 1.6e-05,
+            "litellm_provider": "openai",
+            "max_input_tokens": 922000,
+            "max_output_tokens": 128000,
+            "mode": "responses",
+            "output_cost_per_token": 4e-05,
+            "output_cost_per_token_above_272k_tokens": 6e-05,
+            "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+            "output_cost_per_token_priority": 8e-05,
+            "reasoning_contexts": ["auto", "current_turn", "all_turns"],
+            "reasoning_modes": ["standard"],
+            "regional_processing_uplift_multiplier_eu": 1.1,
+            "regional_processing_uplift_multiplier_us": 1.1,
+            "search_context_cost_per_query": {"search_context_size_high": 0.01, "search_context_size_low": 0.01, "search_context_size_medium": 0.01},
+            "source": "https://developers.openai.com/api/docs/pricing",
+            "supported_endpoints": ["/v1/responses"],
+            "supported_modalities": ["text", "image", "audio"],
+            "supported_output_modalities": ["text"],
+            "supports_audio_input": True,
+            "supports_computer_use": True,
+            "supports_function_calling": True,
+            "supports_max_reasoning_effort": True,
+            "supports_minimal_reasoning_effort": False,
+            "supports_native_streaming": True,
+            "supports_none_reasoning_effort": False,
+            "supports_parallel_function_calling": True,
+            "supports_pdf_input": True,
+            "supports_prompt_cache_breakpoint": True,
+            "supports_prompt_caching": True,
+            "supports_reasoning": True,
+            "supports_response_schema": True,
+            "supports_system_messages": True,
+            "supports_tool_choice": True,
+            "supports_tool_search": True,
+            "supports_vision": True,
+            "supports_web_search": True,
+            "supports_xhigh_reasoning_effort": True,
+        },
+        "gpt-6.1-terra-healthcare": {
+            "cache_creation_input_token_cost": 1.25e-06,
+            "cache_creation_input_token_cost_above_12hr": 2.5e-06,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-06,
+            "cache_creation_input_token_cost_above_272k_tokens": 2.5e-06,
+            "cache_read_input_token_cost": 5e-08,
+            "cache_read_input_token_cost_above_272k_tokens": 1e-07,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 2e-07,
+            "cache_read_input_token_cost_priority": 1e-07,
+            "input_cost_per_token": 1e-06,
+            "input_cost_per_token_above_272k_tokens": 2e-06,
+            "input_cost_per_token_above_272k_tokens_priority": 4e-06,
+            "input_cost_per_token_priority": 2e-06,
+            "litellm_provider": "openai",
+            "max_input_tokens": 922000,
+            "max_output_tokens": 128000,
+            "mode": "responses",
+            "output_cost_per_token": 5e-06,
+            "output_cost_per_token_above_272k_tokens": 7.5e-06,
+            "output_cost_per_token_above_272k_tokens_priority": 1.5e-05,
+            "output_cost_per_token_priority": 1e-05,
+            "reasoning_contexts": ["auto", "current_turn", "all_turns"],
+            "reasoning_modes": ["standard", "pro"],
+            "regional_processing_uplift_multiplier_eu": 1.1,
+            "regional_processing_uplift_multiplier_us": 1.1,
+            "search_context_cost_per_query": {"search_context_size_high": 0.01, "search_context_size_low": 0.01, "search_context_size_medium": 0.01},
+            "source": "https://developers.openai.com/api/docs/pricing",
+            "supported_endpoints": ["/v1/responses"],
+            "supported_modalities": ["text", "image"],
+            "supported_output_modalities": ["text"],
+            "supports_computer_use": True,
+            "supports_function_calling": True,
+            "supports_max_reasoning_effort": True,
+            "supports_minimal_reasoning_effort": False,
+            "supports_native_streaming": True,
+            "supports_none_reasoning_effort": True,
+            "supports_parallel_function_calling": True,
+            "supports_pdf_input": True,
+            "supports_prompt_cache_breakpoint": True,
+            "supports_prompt_caching": True,
+            "supports_reasoning": True,
+            "supports_response_schema": True,
+            "supports_system_messages": True,
+            "supports_tool_choice": True,
+            "supports_tool_search": True,
+            "supports_vision": True,
+            "supports_web_search": True,
+            "supports_xhigh_reasoning_effort": True,
+        },
+        "gpt-6-luna-healthcare": {
+            "cache_creation_input_token_cost": 1.25e-07,
+            "cache_creation_input_token_cost_above_12hr": 2.5e-07,
+            "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-07,
+            "cache_creation_input_token_cost_above_272k_tokens": 2.5e-07,
+            "cache_read_input_token_cost": 1e-08,
+            "cache_read_input_token_cost_above_272k_tokens": 2e-08,
+            "cache_read_input_token_cost_above_272k_tokens_priority": 4e-08,
+            "cache_read_input_token_cost_priority": 2e-08,
+            "input_cost_per_token": 1e-07,
+            "input_cost_per_token_above_272k_tokens": 2e-07,
+            "input_cost_per_token_above_272k_tokens_priority": 4e-07,
+            "input_cost_per_token_priority": 2e-07,
+            "litellm_provider": "openai",
+            "max_input_tokens": 922000,
+            "max_output_tokens": 128000,
+            "mode": "responses",
+            "output_cost_per_token": 5e-07,
+            "output_cost_per_token_above_272k_tokens": 7.5e-07,
+            "output_cost_per_token_above_272k_tokens_priority": 1.5e-06,
+            "output_cost_per_token_priority": 1e-06,
+            "reasoning_contexts": ["auto", "current_turn", "all_turns"],
+            "reasoning_modes": ["standard", "pro"],
+            "regional_processing_uplift_multiplier_eu": 1.1,
+            "regional_processing_uplift_multiplier_us": 1.1,
+            "search_context_cost_per_query": {"search_context_size_high": 0.01, "search_context_size_low": 0.01, "search_context_size_medium": 0.01},
+            "source": "https://developers.openai.com/api/docs/pricing",
+            "supported_endpoints": ["/v1/responses"],
+            "supported_modalities": ["text", "image"],
+            "supported_output_modalities": ["text"],
+            "supports_computer_use": True,
+            "supports_function_calling": True,
+            "supports_max_reasoning_effort": True,
+            "supports_minimal_reasoning_effort": False,
+            "supports_native_streaming": True,
+            "supports_none_reasoning_effort": True,
             "supports_parallel_function_calling": True,
             "supports_pdf_input": True,
             "supports_prompt_cache_breakpoint": True,
@@ -3258,10 +3498,10 @@ class ModelSyncRules:
         # Upstream stores 922,000. This catalogue stores the CONTEXT WINDOW in
         # max_input_tokens, which is how the field is used for every other
         # provider here (Claude 1M, Gemini 1,048,576, DeepSeek 1,000,000). The
-        # twelve entries below keep the family internally consistent. Worth
-        # revisiting deliberately some day — as one decision across all twelve.
+        # thirteen entries below keep the family internally consistent. Worth
+        # revisiting deliberately some day — as one decision across all thirteen.
         #
-        # Prices for all twelve come from upstream unchanged; each was checked
+        # Prices for all thirteen come from upstream unchanged; each was checked
         # against the pricing page when added (short context and >272k, incl.
         # flex / priority / batch). The *_above_272k_tokens_flex overlays that
         # once lived on the gpt-5.6 family were removed on 2026-08-26: kept,
@@ -3272,6 +3512,7 @@ class ModelSyncRules:
         "gpt-6.1-terra": {"max_input_tokens": 1050000},  # pre-staged in PRESTAGED
         "gpt-6.2-astra": {"max_input_tokens": 1050000},  # pre-staged in PRESTAGED
         "gpt-6.2-sol": {"max_input_tokens": 1050000},  # pre-staged in PRESTAGED
+        "gpt-6.3-astra": {"max_input_tokens": 1050000},  # pre-staged in PRESTAGED
         "gpt-6-cyber": {"max_input_tokens": 1050000},  # pre-staged in PRESTAGED
         "gpt-6-sol": {"max_input_tokens": 1050000},
         "gpt-6-luna": {"max_input_tokens": 1050000},
