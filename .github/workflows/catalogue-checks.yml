@@ -36,16 +36,11 @@ jobs:
       - name: Capability overlay policy
         run: python capability_check.py --upstream upstream_pinned.json
 
-      - name: Regenerate at the pinned snapshot
-        run: python filter_models.py --quiet --url upstream_pinned.json -o /tmp/regenerated.json
-
-      - name: No stale supports_* true introduced
-        run: python drift_report.py --regenerated /tmp/regenerated.json --fail-on stale-true
-
-      # Catches a hand edit to filtered_models.json that the rules would not
-      # produce — including an append-only edit that leaves older entries stale.
-      - name: Regeneration reproduces the committed export
-        run: python drift_report.py --regenerated /tmp/regenerated.json --fail-on any
+      # filtered_models.json is now a mirror written by a bot, not the output
+      # of the rules in this repo, so the checks that regenerated it from the
+      # rules and compared the result ("No stale supports_* true introduced",
+      # "Regeneration reproduces the committed export") were removed. The
+      # steps above check the historical rules only and never read the export.
 
   # Daily report of what a sync to live upstream would change. Report-only:
   # it never fails and never writes to the repo.

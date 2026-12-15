@@ -1,5 +1,7 @@
 # SaaS Models Source
 
+> **Note:** `filtered_models.json` is now a mirror of the private catalogue of record, written by a bot (branches `mirror/rev-*`); do not edit it by hand; the rules in this repo are history.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 A comprehensive tool for filtering and syncing AI model data from LiteLLM, designed for SaaS applications that need up-to-date model information.
