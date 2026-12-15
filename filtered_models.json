@@ -9545,6 +9545,144 @@
         "supports_vision": true
       }
     },
+    "deepseek/deepseek-v4.1-flash-1214": {
+      "type": "language",
+      "provider": "deepseek",
+      "raw_data": {
+        "mode": "chat",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "supports_vision": true,
+        "litellm_provider": "deepseek",
+        "max_input_tokens": 1000000,
+        "off_peak_pricing": {
+          "windows": [
+            {
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours_utc": [
+                "00:00-01:00",
+                "04:00-06:00",
+                "10:00-00:00"
+              ]
+            },
+            {
+              "weekdays": [
+                6,
+                7
+              ],
+              "hours_utc": "00:00-00:00"
+            }
+          ],
+          "input_cost_per_token": 1.5e-07,
+          "output_cost_per_token": 6e-07,
+          "cache_read_input_token_cost": 3e-09
+        },
+        "max_output_tokens": 393216,
+        "supports_reasoning": true,
+        "supported_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "input_cost_per_token": 3e-07,
+        "supports_tool_choice": true,
+        "output_cost_per_token": 1.2e-06,
+        "supports_prompt_caching": true,
+        "supports_response_schema": true,
+        "supports_system_messages": true,
+        "supports_function_calling": true,
+        "supports_native_streaming": true,
+        "supports_assistant_prefill": true,
+        "cache_read_input_token_cost": 6e-09,
+        "input_cost_per_token_cache_hit": 6e-09,
+        "cache_creation_input_token_cost": 0.0,
+        "supports_parallel_function_calling": true
+      },
+      "model_key": "deepseek/deepseek-v4.1-flash-1214",
+      "model_family": "deepseek",
+      "friendly_name": "DeepSeek-V4.1-Flash-1214",
+      "supports_vision": true,
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 393216,
+      "input_cost_per_token": 3e-07,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 1.2e-06,
+      "supports_function_calling": true,
+      "cache_read_input_token_cost": 6e-09
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "type": "language",
+      "provider": "deepseek",
+      "raw_data": {
+        "mode": "chat",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "supports_vision": true,
+        "litellm_provider": "deepseek",
+        "max_input_tokens": 1000000,
+        "off_peak_pricing": {
+          "windows": [
+            {
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours_utc": [
+                "00:00-01:00",
+                "04:00-06:00",
+                "10:00-00:00"
+              ]
+            },
+            {
+              "weekdays": [
+                6,
+                7
+              ],
+              "hours_utc": "00:00-00:00"
+            }
+          ],
+          "input_cost_per_token": 1.5e-07,
+          "output_cost_per_token": 6e-07,
+          "cache_read_input_token_cost": 3e-09
+        },
+        "max_output_tokens": 393216,
+        "supports_reasoning": true,
+        "supported_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "input_cost_per_token": 3e-07,
+        "supports_tool_choice": true,
+        "output_cost_per_token": 1.2e-06,
+        "supports_prompt_caching": true,
+        "supports_response_schema": true,
+        "supports_system_messages": true,
+        "supports_function_calling": true,
+        "supports_native_streaming": true,
+        "supports_assistant_prefill": true,
+        "cache_read_input_token_cost": 6e-09,
+        "input_cost_per_token_cache_hit": 6e-09,
+        "cache_creation_input_token_cost": 0.0,
+        "supports_parallel_function_calling": true
+      },
+      "model_key": "deepseek/deepseek-v4.1-flash-1017",
+      "model_family": "deepseek",
+      "friendly_name": "DeepSeek-V4.1-Flash-1017",
+      "supports_vision": true,
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 393216,
+      "input_cost_per_token": 3e-07,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 1.2e-06,
+      "supports_function_calling": true,
+      "cache_read_input_token_cost": 6e-09
+    },
     "volcengine/doubao-seedance-2-0": {
       "model_key": "volcengine/doubao-seedance-2-0",
       "provider": "volcengine",
