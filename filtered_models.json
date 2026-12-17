@@ -10586,6 +10586,62 @@
         "supports_vision": true
       }
     },
+    "byteplus/dreamina-seedance-2-6-261215": {
+      "type": "video",
+      "provider": "byteplus",
+      "raw_data": {
+        "mode": "video_generation",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/1544106",
+        "litellm_provider": "byteplus",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "output_cost_per_token": 1.13e-05,
+        "output_cost_per_token_4k": 5e-06,
+        "output_cost_per_token_1080p": 1.24e-05,
+        "output_cost_per_token_with_input_video": 6.8e-06,
+        "output_cost_per_token_4k_with_input_video": 3.1e-06,
+        "output_cost_per_token_1080p_with_input_video": 7.4e-06
+      },
+      "model_key": "byteplus/dreamina-seedance-2-6-261215",
+      "model_family": "seed",
+      "friendly_name": "Dreamina Seedance 2.6",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 1.13e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
+    },
+    "byteplus/dreamina-seedance-2-6-flash-261215": {
+      "type": "video",
+      "provider": "byteplus",
+      "raw_data": {
+        "mode": "video_generation",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/1544106",
+        "litellm_provider": "byteplus",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "output_cost_per_token": 7.4e-06,
+        "output_cost_per_token_1080p": 8.2e-06,
+        "output_cost_per_token_with_input_video": 4.5e-06,
+        "output_cost_per_token_1080p_with_input_video": 5e-06
+      },
+      "model_key": "byteplus/dreamina-seedance-2-6-flash-261215",
+      "model_family": "seed",
+      "friendly_name": "Dreamina Seedance 2.6 Flash",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 7.4e-06,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
+    },
     "typesafe/articulm-d3-mini": {
       "model_key": "typesafe/articulm-d3-mini",
       "provider": "typesafe",
@@ -10649,6 +10705,36 @@
           "/v1/systemone"
         ]
       }
+    },
+    "typesafe/jev-1.16.0": {
+      "type": "decision",
+      "provider": "typesafe",
+      "raw_data": {
+        "mode": "evaluation",
+        "source": "https://docs.typesafe.ai/models",
+        "supports_vision": true,
+        "litellm_provider": "typesafe",
+        "max_input_tokens": 65536,
+        "supported_endpoints": [
+          "/v1/decisions",
+          "/v1/systemone"
+        ],
+        "input_cost_per_token": 2.1e-08,
+        "output_cost_per_token": 0.0,
+        "supports_box_questions": true
+      },
+      "model_key": "typesafe/jev-1.16.0",
+      "model_family": "typesafe",
+      "friendly_name": "Jev 1.16",
+      "supports_vision": true,
+      "max_input_tokens": 65536,
+      "max_output_tokens": null,
+      "input_cost_per_token": 2.1e-08,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 0.0,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "articulm/articulm-minimax-h3": {
       "model_key": "articulm/articulm-minimax-h3",
