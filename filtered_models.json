@@ -2431,35 +2431,35 @@
       }
     },
     "gpt-4o-mini-transcribe": {
-      "model_key": "gpt-4o-mini-transcribe",
-      "provider": "openai",
       "type": "audio",
-      "model_family": "openai",
-      "friendly_name": "GPT-4o mini Transcribe",
-      "is_default_available": true,
-      "input_cost_per_token": 1.25e-06,
-      "output_cost_per_token": 5e-06,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": 16000,
-      "max_output_tokens": 2000,
-      "supports_vision": false,
-      "supports_function_calling": false,
-      "supports_json_output": false,
+      "provider": "openai",
       "raw_data": {
-        "input_cost_per_audio_token": 1.25e-06,
-        "input_cost_per_token": 1.25e-06,
+        "mode": "audio_transcription",
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "deprecation_date": "2027-02-26",
         "litellm_provider": "openai",
         "max_input_tokens": 16000,
         "max_output_tokens": 2000,
-        "mode": "audio_transcription",
-        "output_cost_per_token": 5e-06,
         "supported_endpoints": [
           "/v1/audio/transcriptions"
         ],
-        "deprecation_date": "2027-02-26",
+        "input_cost_per_token": 1.25e-06,
         "input_cost_per_second": 5e-05,
-        "source": "https://developers.openai.com/api/docs/pricing"
-      }
+        "output_cost_per_token": 5e-06,
+        "input_cost_per_audio_token": 3e-06
+      },
+      "model_key": "gpt-4o-mini-transcribe",
+      "model_family": "openai",
+      "friendly_name": "GPT-4o mini Transcribe",
+      "supports_vision": false,
+      "max_input_tokens": 16000,
+      "max_output_tokens": 2000,
+      "input_cost_per_token": 1.25e-06,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 5e-06,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "gpt-4o-mini-tts": {
       "model_key": "gpt-4o-mini-tts",
@@ -2498,35 +2498,35 @@
       }
     },
     "gpt-4o-transcribe": {
-      "model_key": "gpt-4o-transcribe",
-      "provider": "openai",
       "type": "audio",
-      "model_family": "openai",
-      "friendly_name": "GPT-4o Transcribe",
-      "is_default_available": true,
-      "input_cost_per_token": 2.5e-06,
-      "output_cost_per_token": 1e-05,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": 16000,
-      "max_output_tokens": 2000,
-      "supports_vision": false,
-      "supports_function_calling": false,
-      "supports_json_output": false,
+      "provider": "openai",
       "raw_data": {
-        "input_cost_per_audio_token": 2.5e-06,
-        "input_cost_per_token": 2.5e-06,
+        "mode": "audio_transcription",
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "deprecation_date": "2027-02-26",
         "litellm_provider": "openai",
         "max_input_tokens": 16000,
         "max_output_tokens": 2000,
-        "mode": "audio_transcription",
-        "output_cost_per_token": 1e-05,
         "supported_endpoints": [
           "/v1/audio/transcriptions"
         ],
-        "deprecation_date": "2027-02-26",
+        "input_cost_per_token": 2.5e-06,
         "input_cost_per_second": 0.0001,
-        "source": "https://developers.openai.com/api/docs/pricing"
-      }
+        "output_cost_per_token": 1e-05,
+        "input_cost_per_audio_token": 6e-06
+      },
+      "model_key": "gpt-4o-transcribe",
+      "model_family": "openai",
+      "friendly_name": "GPT-4o Transcribe",
+      "supports_vision": false,
+      "max_input_tokens": 16000,
+      "max_output_tokens": 2000,
+      "input_cost_per_token": 2.5e-06,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 1e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "gpt-image-2": {
       "model_key": "gpt-image-2",
@@ -4985,72 +4985,73 @@
       }
     },
     "volcengine/doubao-seedance-2-5-260628": {
-      "model_key": "volcengine/doubao-seedance-2-5-260628",
-      "provider": "volcengine",
       "type": "video",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedance 2.5",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": 1e-05,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": 1024,
-      "max_output_tokens": 1024,
-      "supports_vision": false,
-      "supports_function_calling": false,
-      "supports_json_output": false,
+      "provider": "volcengine",
       "raw_data": {
-        "litellm_provider": "volcengine",
         "mode": "video_generation",
         "source": "https://docs.volcengine.com/docs/82379/2191775",
-        "output_cost_per_second": 0.216,
-        "output_cost_per_second_480p": 0.096075,
-        "output_cost_per_second_720p": 0.216,
-        "output_cost_per_second_1080p": 0.5346,
+        "metadata": {
+          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
+        },
+        "litellm_provider": "volcengine",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "supported_endpoints": [
+          "/v1/videos"
+        ],
         "supported_modalities": [
           "text",
           "image",
           "video",
           "audio"
         ],
-        "supported_output_modalities": [
-          "video"
-        ],
-        "supported_endpoints": [
-          "/v1/videos"
-        ],
+        "output_cost_per_token": 1e-05,
+        "output_cost_per_second": 0.216,
         "provider_specific_entry": {
           "volcengine_video_frames": {
             "480p": {
-              "16:9": "854x480",
-              "4:3": "752x560",
               "1:1": "640x640",
               "3:4": "560x752",
-              "9:16": "480x854",
-              "21:9": "992x432"
+              "4:3": "752x560",
+              "16:9": "854x480",
+              "21:9": "992x432",
+              "9:16": "480x854"
             },
             "720p": {
-              "16:9": "1280x720",
-              "4:3": "1112x834",
               "1:1": "960x960",
               "3:4": "834x1112",
-              "9:16": "720x1280",
-              "21:9": "1470x630"
+              "4:3": "1112x834",
+              "16:9": "1280x720",
+              "21:9": "1470x630",
+              "9:16": "720x1280"
             }
           }
         },
-        "metadata": {
-          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
-        },
-        "max_input_tokens": 1024,
-        "max_output_tokens": 1024,
-        "output_cost_per_token": 1e-05,
-        "output_cost_per_token_with_input_video": 6e-06,
-        "output_cost_per_token_1080p": 1.1e-05,
-        "output_cost_per_token_1080p_with_input_video": 6.571e-06,
         "output_cost_per_token_4k": 4.429e-06,
-        "output_cost_per_token_4k_with_input_video": 2.714e-06
-      }
+        "output_cost_per_second_4k": 0.860914286,
+        "output_cost_per_second_480p": 0.096075,
+        "output_cost_per_second_720p": 0.216,
+        "output_cost_per_token_1080p": 1.1e-05,
+        "supported_output_modalities": [
+          "video"
+        ],
+        "output_cost_per_second_1080p": 0.5346,
+        "output_cost_per_token_with_input_video": 6e-06,
+        "output_cost_per_token_4k_with_input_video": 2.714e-06,
+        "output_cost_per_token_1080p_with_input_video": 6.571e-06
+      },
+      "model_key": "volcengine/doubao-seedance-2-5-260628",
+      "model_family": "seed",
+      "friendly_name": "Doubao-Seedance 2.5",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 1e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "volcengine/doubao-seedance-2-0-260128": {
       "model_key": "volcengine/doubao-seedance-2-0-260128",
@@ -10624,10 +10625,10 @@
         "litellm_provider": "byteplus",
         "max_input_tokens": 1024,
         "max_output_tokens": 1024,
-        "output_cost_per_token": 7.4e-06,
-        "output_cost_per_token_1080p": 8.2e-06,
-        "output_cost_per_token_with_input_video": 4.5e-06,
-        "output_cost_per_token_1080p_with_input_video": 5e-06
+        "output_cost_per_token": 4.5e-06,
+        "output_cost_per_token_1080p": 4e-06,
+        "output_cost_per_token_with_input_video": 2.7e-06,
+        "output_cost_per_token_1080p_with_input_video": 2.4e-06
       },
       "model_key": "byteplus/dreamina-seedance-2-6-flash-261215",
       "model_family": "seed",
@@ -10638,7 +10639,7 @@
       "input_cost_per_token": null,
       "is_default_available": false,
       "supports_json_output": false,
-      "output_cost_per_token": 7.4e-06,
+      "output_cost_per_token": 4.5e-06,
       "supports_function_calling": false,
       "cache_read_input_token_cost": null
     },
@@ -11062,72 +11063,73 @@
       }
     },
     "new-api/doubao-seedance-2-5-260628": {
-      "model_key": "new-api/doubao-seedance-2-5-260628",
-      "provider": "new-api",
       "type": "video",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedance 2.5",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": 1e-05,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": 1024,
-      "max_output_tokens": 1024,
-      "supports_vision": false,
-      "supports_function_calling": false,
-      "supports_json_output": false,
+      "provider": "new-api",
       "raw_data": {
-        "litellm_provider": "new-api",
         "mode": "video_generation",
         "source": "https://docs.volcengine.com/docs/82379/2191775",
-        "output_cost_per_second": 0.216,
-        "output_cost_per_second_480p": 0.096075,
-        "output_cost_per_second_720p": 0.216,
-        "output_cost_per_second_1080p": 0.5346,
+        "metadata": {
+          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
+        },
+        "litellm_provider": "new-api",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "supported_endpoints": [
+          "/v1/videos"
+        ],
         "supported_modalities": [
           "text",
           "image",
           "video",
           "audio"
         ],
-        "supported_output_modalities": [
-          "video"
-        ],
-        "supported_endpoints": [
-          "/v1/videos"
-        ],
+        "output_cost_per_token": 1e-05,
+        "output_cost_per_second": 0.216,
         "provider_specific_entry": {
           "volcengine_video_frames": {
             "480p": {
-              "16:9": "854x480",
-              "4:3": "752x560",
               "1:1": "640x640",
               "3:4": "560x752",
-              "9:16": "480x854",
-              "21:9": "992x432"
+              "4:3": "752x560",
+              "16:9": "854x480",
+              "21:9": "992x432",
+              "9:16": "480x854"
             },
             "720p": {
-              "16:9": "1280x720",
-              "4:3": "1112x834",
               "1:1": "960x960",
               "3:4": "834x1112",
-              "9:16": "720x1280",
-              "21:9": "1470x630"
+              "4:3": "1112x834",
+              "16:9": "1280x720",
+              "21:9": "1470x630",
+              "9:16": "720x1280"
             }
           }
         },
-        "metadata": {
-          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
-        },
-        "max_input_tokens": 1024,
-        "max_output_tokens": 1024,
-        "output_cost_per_token": 1e-05,
-        "output_cost_per_token_with_input_video": 6e-06,
-        "output_cost_per_token_1080p": 1.1e-05,
-        "output_cost_per_token_1080p_with_input_video": 6.571e-06,
         "output_cost_per_token_4k": 4.429e-06,
-        "output_cost_per_token_4k_with_input_video": 2.714e-06
-      }
+        "output_cost_per_second_4k": 0.860914286,
+        "output_cost_per_second_480p": 0.096075,
+        "output_cost_per_second_720p": 0.216,
+        "output_cost_per_token_1080p": 1.1e-05,
+        "supported_output_modalities": [
+          "video"
+        ],
+        "output_cost_per_second_1080p": 0.5346,
+        "output_cost_per_token_with_input_video": 6e-06,
+        "output_cost_per_token_4k_with_input_video": 2.714e-06,
+        "output_cost_per_token_1080p_with_input_video": 6.571e-06
+      },
+      "model_key": "new-api/doubao-seedance-2-5-260628",
+      "model_family": "seed",
+      "friendly_name": "Doubao-Seedance 2.5",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 1e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "new-api/doubao-seedance-2-5-flash": {
       "model_key": "new-api/doubao-seedance-2-5-flash",
@@ -11481,72 +11483,73 @@
       }
     },
     "ecloud_aicc/doubao-seedance-2-5-260628": {
-      "model_key": "ecloud_aicc/doubao-seedance-2-5-260628",
-      "provider": "ecloud_aicc",
       "type": "video",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedance 2.5",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": 1e-05,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": 1024,
-      "max_output_tokens": 1024,
-      "supports_vision": false,
-      "supports_function_calling": false,
-      "supports_json_output": false,
+      "provider": "ecloud_aicc",
       "raw_data": {
-        "litellm_provider": "ecloud_aicc",
         "mode": "video_generation",
         "source": "https://docs.volcengine.com/docs/82379/2191775",
-        "output_cost_per_second": 0.216,
-        "output_cost_per_second_480p": 0.096075,
-        "output_cost_per_second_720p": 0.216,
-        "output_cost_per_second_1080p": 0.5346,
+        "metadata": {
+          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
+        },
+        "litellm_provider": "ecloud_aicc",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "supported_endpoints": [
+          "/v1/videos"
+        ],
         "supported_modalities": [
           "text",
           "image",
           "video",
           "audio"
         ],
-        "supported_output_modalities": [
-          "video"
-        ],
-        "supported_endpoints": [
-          "/v1/videos"
-        ],
+        "output_cost_per_token": 1e-05,
+        "output_cost_per_second": 0.216,
         "provider_specific_entry": {
           "volcengine_video_frames": {
             "480p": {
-              "16:9": "854x480",
-              "4:3": "752x560",
               "1:1": "640x640",
               "3:4": "560x752",
-              "9:16": "480x854",
-              "21:9": "992x432"
+              "4:3": "752x560",
+              "16:9": "854x480",
+              "21:9": "992x432",
+              "9:16": "480x854"
             },
             "720p": {
-              "16:9": "1280x720",
-              "4:3": "1112x834",
               "1:1": "960x960",
               "3:4": "834x1112",
-              "9:16": "720x1280",
-              "21:9": "1470x630"
+              "4:3": "1112x834",
+              "16:9": "1280x720",
+              "21:9": "1470x630",
+              "9:16": "720x1280"
             }
           }
         },
-        "metadata": {
-          "comment": "Ark bills per output token, not per second: tokens = width * height * 24 * seconds / 1024, so a per-second rate per resolution tier is exact for the 16:9 geometry Ark publishes (1280x720 is 21600 tokens/s). List 70 CNY per million tokens at 480p and 720p and 77 at 1080p without a video input, matching Ark's per-resolution table and its 1080p 16:9 example of 3.74 CNY/s, converted at 7.0 CNY/USD like the other volcengine entries. Accepts up to 50 reference assets (30 images, 10 videos, 10 audios) and clips of 4-30s; per-asset billing beyond the free allowance is not encoded. Requests with a video input bill at a lower rate per token and are rejected, since their cost is not known at create time. provider_specific_entry.volcengine_video_frames is the frame Ark renders per resolution tier and ratio, verified with ffprobe at 480p for every ratio and at 720p for 16:9 and 4:3; the other 720p ratios are from the Seedance 2.0 model card."
-        },
-        "max_input_tokens": 1024,
-        "max_output_tokens": 1024,
-        "output_cost_per_token": 1e-05,
-        "output_cost_per_token_with_input_video": 6e-06,
-        "output_cost_per_token_1080p": 1.1e-05,
-        "output_cost_per_token_1080p_with_input_video": 6.571e-06,
         "output_cost_per_token_4k": 4.429e-06,
-        "output_cost_per_token_4k_with_input_video": 2.714e-06
-      }
+        "output_cost_per_second_4k": 0.860914286,
+        "output_cost_per_second_480p": 0.096075,
+        "output_cost_per_second_720p": 0.216,
+        "output_cost_per_token_1080p": 1.1e-05,
+        "supported_output_modalities": [
+          "video"
+        ],
+        "output_cost_per_second_1080p": 0.5346,
+        "output_cost_per_token_with_input_video": 6e-06,
+        "output_cost_per_token_4k_with_input_video": 2.714e-06,
+        "output_cost_per_token_1080p_with_input_video": 6.571e-06
+      },
+      "model_key": "ecloud_aicc/doubao-seedance-2-5-260628",
+      "model_family": "seed",
+      "friendly_name": "Doubao-Seedance 2.5",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 1e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
     },
     "ecloud_aicc/doubao-seedance-2-5-flash": {
       "model_key": "ecloud_aicc/doubao-seedance-2-5-flash",
