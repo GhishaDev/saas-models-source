@@ -8104,6 +8104,39 @@
         "supports_function_calling": true
       }
     },
+    "gpt-live-1.2": {
+      "type": "language",
+      "provider": "openai",
+      "raw_data": {
+        "mode": "realtime",
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "litellm_provider": "openai",
+        "supported_modalities": [
+          "text",
+          "audio"
+        ],
+        "supports_audio_input": true,
+        "input_cost_per_second": 0.000833333333333,
+        "supports_audio_output": true,
+        "supports_function_calling": true,
+        "supported_output_modalities": [
+          "text",
+          "audio"
+        ]
+      },
+      "model_key": "gpt-live-1.2",
+      "model_family": "openai",
+      "friendly_name": "GPT Live 1.2",
+      "supports_vision": false,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "input_cost_per_token": null,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": null,
+      "supports_function_calling": true,
+      "cache_read_input_token_cost": null
+    },
     "moonshot/kimi-k3.1-pro-highspeed": {
       "model_key": "moonshot/kimi-k3.1-pro-highspeed",
       "provider": "moonshot",
