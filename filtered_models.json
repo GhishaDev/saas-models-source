@@ -8285,6 +8285,88 @@
       "supports_function_calling": false,
       "cache_read_input_token_cost": null
     },
+    "gemini/gemini-helium": {
+      "type": "language",
+      "provider": "google",
+      "raw_data": {
+        "rpm": 2000.0,
+        "tpm": 800000.0,
+        "mode": "chat",
+        "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+        "supports_vision": true,
+        "litellm_provider": "gemini",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576,
+        "supports_pdf_input": true,
+        "supports_reasoning": true,
+        "supported_endpoints": [
+          "/v1/chat/completions",
+          "/v1/completions"
+        ],
+        "supports_web_search": true,
+        "input_cost_per_token": 1.5e-06,
+        "search_free_requests": {
+          "count": 5000,
+          "period": "month",
+          "shared_group": "gemini-3"
+        },
+        "supported_modalities": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "supports_audio_input": true,
+        "supports_tool_choice": true,
+        "supports_url_context": true,
+        "supports_video_input": true,
+        "output_cost_per_token": 7.5e-06,
+        "supports_audio_output": false,
+        "supports_computer_use": true,
+        "supports_continuation": true,
+        "prompt_cache_min_tokens": 4096.0,
+        "supports_prompt_caching": true,
+        "web_search_billing_unit": "per_query",
+        "supports_response_schema": true,
+        "supports_system_messages": true,
+        "input_cost_per_token_flex": 7.5e-07,
+        "supports_function_calling": true,
+        "supports_native_streaming": true,
+        "output_cost_per_token_flex": 3.75e-06,
+        "cache_read_input_token_cost": 7.5e-08,
+        "supported_output_modalities": [
+          "text"
+        ],
+        "input_cost_per_token_batches": 7.5e-07,
+        "input_cost_per_token_priority": 2.7e-06,
+        "output_cost_per_token_batches": 3.75e-06,
+        "search_context_cost_per_query": {
+          "search_context_size_low": 0.014,
+          "search_context_size_high": 0.014,
+          "search_context_size_medium": 0.014
+        },
+        "output_cost_per_token_priority": 1.35e-05,
+        "output_cost_per_reasoning_token": 7.5e-06,
+        "cache_read_input_token_cost_flex": 3.75e-08,
+        "supports_minimal_reasoning_effort": true,
+        "supports_parallel_function_calling": true,
+        "cache_read_input_token_cost_batches": 3.75e-08,
+        "cache_read_input_token_cost_priority": 1.35e-07,
+        "google_maps_grounding_cost_per_query": 0.014
+      },
+      "model_key": "gemini/gemini-helium",
+      "model_family": "google",
+      "friendly_name": "Gemini Helium",
+      "supports_vision": true,
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 1048576,
+      "input_cost_per_token": 1.5e-06,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 7.5e-06,
+      "supports_function_calling": true,
+      "cache_read_input_token_cost": 7.5e-08
+    },
     "zai/glm-5.4": {
       "model_key": "zai/glm-5.4",
       "provider": "zai",
@@ -9757,6 +9839,35 @@
         "supports_vision": true
       }
     },
+    "volcengine/doubao-seedance-2-6-261215": {
+      "type": "video",
+      "provider": "volcengine",
+      "raw_data": {
+        "mode": "video_generation",
+        "source": "https://www.volcengine.com/docs/82379/1544106",
+        "litellm_provider": "volcengine",
+        "max_input_tokens": 1024,
+        "max_output_tokens": 1024,
+        "output_cost_per_token": 1e-05,
+        "output_cost_per_token_4k": 4.429e-06,
+        "output_cost_per_token_1080p": 1.1e-05,
+        "output_cost_per_token_with_input_video": 6e-06,
+        "output_cost_per_token_4k_with_input_video": 2.714e-06,
+        "output_cost_per_token_1080p_with_input_video": 6.571e-06
+      },
+      "model_key": "volcengine/doubao-seedance-2-6-261215",
+      "model_family": "seed",
+      "friendly_name": "Doubao-Seedance 2.6",
+      "supports_vision": false,
+      "max_input_tokens": 1024,
+      "max_output_tokens": 1024,
+      "input_cost_per_token": null,
+      "is_default_available": false,
+      "supports_json_output": false,
+      "output_cost_per_token": 1e-05,
+      "supports_function_calling": false,
+      "cache_read_input_token_cost": null
+    },
     "dashscope/qwen4-max": {
       "model_key": "dashscope/qwen4-max",
       "provider": "dashscope",
@@ -10629,12 +10740,12 @@
         "litellm_provider": "byteplus",
         "max_input_tokens": 1024,
         "max_output_tokens": 1024,
-        "output_cost_per_token": 1.13e-05,
-        "output_cost_per_token_4k": 5e-06,
-        "output_cost_per_token_1080p": 1.24e-05,
-        "output_cost_per_token_with_input_video": 6.8e-06,
-        "output_cost_per_token_4k_with_input_video": 3.1e-06,
-        "output_cost_per_token_1080p_with_input_video": 7.4e-06
+        "output_cost_per_token": 1.17e-05,
+        "output_cost_per_token_4k": 5.2e-06,
+        "output_cost_per_token_1080p": 1.28e-05,
+        "output_cost_per_token_with_input_video": 7e-06,
+        "output_cost_per_token_4k_with_input_video": 3.2e-06,
+        "output_cost_per_token_1080p_with_input_video": 7.7e-06
       },
       "model_key": "byteplus/dreamina-seedance-2-6-261215",
       "model_family": "seed",
@@ -10645,7 +10756,7 @@
       "input_cost_per_token": null,
       "is_default_available": false,
       "supports_json_output": false,
-      "output_cost_per_token": 1.13e-05,
+      "output_cost_per_token": 1.17e-05,
       "supports_function_calling": false,
       "cache_read_input_token_cost": null
     },
@@ -10658,10 +10769,10 @@
         "litellm_provider": "byteplus",
         "max_input_tokens": 1024,
         "max_output_tokens": 1024,
-        "output_cost_per_token": 4.5e-06,
-        "output_cost_per_token_1080p": 4e-06,
-        "output_cost_per_token_with_input_video": 2.7e-06,
-        "output_cost_per_token_1080p_with_input_video": 2.4e-06
+        "output_cost_per_token": 4.7e-06,
+        "output_cost_per_token_1080p": 4.2e-06,
+        "output_cost_per_token_with_input_video": 2.8e-06,
+        "output_cost_per_token_1080p_with_input_video": 2.5e-06
       },
       "model_key": "byteplus/dreamina-seedance-2-6-flash-261215",
       "model_family": "seed",
@@ -10672,7 +10783,7 @@
       "input_cost_per_token": null,
       "is_default_available": false,
       "supports_json_output": false,
-      "output_cost_per_token": 4.5e-06,
+      "output_cost_per_token": 4.7e-06,
       "supports_function_calling": false,
       "cache_read_input_token_cost": null
     },
