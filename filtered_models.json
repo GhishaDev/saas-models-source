@@ -1137,83 +1137,6 @@
         "tpm": 10000000
       }
     },
-    "gemini/gemini-2.5-flash": {
-      "model_key": "gemini/gemini-2.5-flash",
-      "provider": "google",
-      "type": "language",
-      "model_family": "google",
-      "friendly_name": "Gemini 2.5 Flash",
-      "is_default_available": true,
-      "input_cost_per_token": 3e-07,
-      "output_cost_per_token": 2.5e-06,
-      "cache_read_input_token_cost": 3e-08,
-      "max_input_tokens": 1048576,
-      "max_output_tokens": 65536,
-      "supports_vision": true,
-      "supports_function_calling": true,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "gemini",
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 65536,
-        "mode": "chat",
-        "rpm": 100000,
-        "source": "https://ai.google.dev/gemini-api/docs/pricing",
-        "supported_endpoints": [
-          "/v1/chat/completions",
-          "/v1/completions",
-          "/v1/batch"
-        ],
-        "supported_modalities": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "supported_output_modalities": [
-          "text"
-        ],
-        "supports_audio_output": false,
-        "supports_function_calling": true,
-        "supports_parallel_function_calling": true,
-        "supports_pdf_input": true,
-        "supports_prompt_caching": true,
-        "supports_reasoning": true,
-        "supports_response_schema": true,
-        "supports_system_messages": true,
-        "supports_tool_choice": true,
-        "supports_url_context": true,
-        "supports_vision": true,
-        "supports_web_search": true,
-        "tpm": 8000000,
-        "search_free_requests": {
-          "count": 1500,
-          "period": "day",
-          "shared_group": "gemini-2-flash"
-        },
-        "supports_audio_input": true,
-        "supports_image_size": false,
-        "cache_read_input_token_cost": 3e-08,
-        "cache_read_input_token_cost_batches": 1.5e-08,
-        "cache_read_input_token_cost_flex": 2e-08,
-        "cache_read_input_token_cost_priority": 5e-08,
-        "input_cost_per_token": 3e-07,
-        "input_cost_per_token_batches": 1.5e-07,
-        "input_cost_per_token_flex": 1.5e-07,
-        "input_cost_per_token_priority": 5.4e-07,
-        "output_cost_per_reasoning_token": 2.5e-06,
-        "output_cost_per_token": 2.5e-06,
-        "output_cost_per_token_batches": 1.25e-06,
-        "output_cost_per_token_flex": 1.25e-06,
-        "output_cost_per_token_priority": 4.5e-06,
-        "search_context_cost_per_query": {
-          "search_context_size_low": 0.014,
-          "search_context_size_medium": 0.014,
-          "search_context_size_high": 0.014
-        },
-        "google_maps_grounding_cost_per_query": 0.014
-      }
-    },
     "gemini/gemini-2.5-flash-image": {
       "model_key": "gemini/gemini-2.5-flash-image",
       "provider": "google",
@@ -6086,83 +6009,6 @@
         "source": "https://developers.openai.com/api/docs/pricing"
       }
     },
-    "gemini/gemini-4-argon": {
-      "model_key": "gemini/gemini-4-argon",
-      "provider": "google",
-      "type": "language",
-      "model_family": "google",
-      "friendly_name": "Gemini 4 Argon",
-      "is_default_available": true,
-      "input_cost_per_token": 4e-06,
-      "output_cost_per_token": 2e-05,
-      "cache_read_input_token_cost": 2e-07,
-      "max_input_tokens": 1048576,
-      "max_output_tokens": 1048576,
-      "supports_vision": true,
-      "supports_function_calling": true,
-      "supports_json_output": false,
-      "raw_data": {
-        "cache_read_input_token_cost": 2e-07,
-        "cache_read_input_token_cost_batches": 1e-07,
-        "cache_read_input_token_cost_flex": 1e-07,
-        "cache_read_input_token_cost_priority": 3.6e-07,
-        "google_maps_grounding_cost_per_query": 0.014,
-        "input_cost_per_token": 4e-06,
-        "input_cost_per_token_batches": 2e-06,
-        "input_cost_per_token_flex": 2e-06,
-        "input_cost_per_token_priority": 7.2e-06,
-        "litellm_provider": "gemini",
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 1048576,
-        "mode": "chat",
-        "output_cost_per_reasoning_token": 2e-05,
-        "output_cost_per_token": 2e-05,
-        "output_cost_per_token_batches": 1e-05,
-        "output_cost_per_token_flex": 1e-05,
-        "output_cost_per_token_priority": 3.6e-05,
-        "prompt_cache_min_tokens": 4096.0,
-        "rpm": 2000.0,
-        "search_context_cost_per_query": {
-          "search_context_size_low": 0.014,
-          "search_context_size_medium": 0.014,
-          "search_context_size_high": 0.014
-        },
-        "source": "https://ai.google.dev/gemini-api/docs/pricing",
-        "supported_endpoints": [
-          "/v1/chat/completions",
-          "/v1/completions"
-        ],
-        "supported_modalities": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "supported_output_modalities": [
-          "text"
-        ],
-        "supports_audio_input": true,
-        "supports_audio_output": false,
-        "supports_computer_use": true,
-        "supports_continuation": true,
-        "supports_function_calling": true,
-        "supports_minimal_reasoning_effort": false,
-        "supports_native_streaming": true,
-        "supports_parallel_function_calling": true,
-        "supports_pdf_input": true,
-        "supports_prompt_caching": true,
-        "supports_reasoning": true,
-        "supports_response_schema": true,
-        "supports_system_messages": true,
-        "supports_tool_choice": true,
-        "supports_url_context": true,
-        "supports_video_input": true,
-        "supports_vision": true,
-        "supports_web_search": true,
-        "tpm": 800000.0,
-        "web_search_billing_unit": "per_query"
-      }
-    },
     "gpt-6.1-terra": {
       "model_key": "gpt-6.1-terra",
       "provider": "openai",
@@ -6277,9 +6123,9 @@
       "provider": "bigmodel",
       "raw_data": {
         "mode": "chat",
-        "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "source": "https://docs.z.ai/guides/overview/pricing",
         "metadata": {
-          "comment": "Official API list price checked 2026-12-16: input 8, output 28, cached input 2 CNY per million tokens; converted at 7.0 CNY/USD. Cache storage is temporarily free and is not encoded."
+          "comment": "USD list price of the international site (z.ai), as for every bigmodel entry (owner decision 2026-12-21)."
         },
         "litellm_provider": "bigmodel",
         "max_input_tokens": 1000000,
@@ -6291,13 +6137,13 @@
           "/v1/responses",
           "/v1/messages"
         ],
-        "input_cost_per_token": 1.14285714286e-06,
+        "input_cost_per_token": 1.4e-06,
         "supports_tool_choice": true,
-        "output_cost_per_token": 4e-06,
+        "output_cost_per_token": 4.4e-06,
         "supports_prompt_caching": true,
         "supports_response_schema": true,
         "supports_function_calling": true,
-        "cache_read_input_token_cost": 2.85714285714e-07,
+        "cache_read_input_token_cost": 2.6e-07,
         "supports_low_reasoning_effort": true,
         "supports_max_reasoning_effort": true
       },
@@ -6307,21 +6153,21 @@
       "supports_vision": false,
       "max_input_tokens": 1000000,
       "max_output_tokens": 128000,
-      "input_cost_per_token": 1.14285714286e-06,
+      "input_cost_per_token": 1.4e-06,
       "is_default_available": true,
       "supports_json_output": false,
-      "output_cost_per_token": 4e-06,
+      "output_cost_per_token": 4.4e-06,
       "supports_function_calling": true,
-      "cache_read_input_token_cost": 2.85714285714e-07
+      "cache_read_input_token_cost": 2.6e-07
     },
     "bigmodel/glm-5.3-flash": {
       "type": "language",
       "provider": "bigmodel",
       "raw_data": {
         "mode": "chat",
-        "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "source": "https://docs.z.ai/guides/overview/pricing",
         "metadata": {
-          "comment": "Official API list price checked 2026-12-16: input 0.8, output 2.8, cached input 0.23 CNY per million tokens; converted at 7.0 CNY/USD. Cache storage is temporarily free and is not encoded."
+          "comment": "USD list price of the international site (z.ai), as for every bigmodel entry (owner decision 2026-12-21)."
         },
         "supports_vision": true,
         "litellm_provider": "bigmodel",
@@ -6334,13 +6180,13 @@
           "/v1/responses",
           "/v1/messages"
         ],
-        "input_cost_per_token": 1.14285714286e-07,
+        "input_cost_per_token": 1.5e-07,
         "supports_tool_choice": true,
-        "output_cost_per_token": 4e-07,
+        "output_cost_per_token": 5e-07,
         "supports_prompt_caching": true,
         "supports_response_schema": true,
         "supports_function_calling": true,
-        "cache_read_input_token_cost": 3.28571428571e-08,
+        "cache_read_input_token_cost": 3e-08,
         "supports_low_reasoning_effort": true,
         "supports_max_reasoning_effort": true
       },
@@ -6350,21 +6196,21 @@
       "supports_vision": true,
       "max_input_tokens": 1000000,
       "max_output_tokens": 128000,
-      "input_cost_per_token": 1.14285714286e-07,
+      "input_cost_per_token": 1.5e-07,
       "is_default_available": true,
       "supports_json_output": false,
-      "output_cost_per_token": 4e-07,
+      "output_cost_per_token": 5e-07,
       "supports_function_calling": true,
-      "cache_read_input_token_cost": 3.28571428571e-08
+      "cache_read_input_token_cost": 3e-08
     },
     "bigmodel/glm-5.3-flashx": {
       "type": "language",
       "provider": "bigmodel",
       "raw_data": {
         "mode": "chat",
-        "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "source": "https://docs.z.ai/guides/overview/pricing",
         "metadata": {
-          "comment": "Official API list price checked 2026-12-16: input 2, output 7, cached input 0.57 CNY per million tokens; converted at 7.0 CNY/USD. Cache storage is temporarily free and is not encoded."
+          "comment": "USD list price of the international site (z.ai), as for every bigmodel entry (owner decision 2026-12-21)."
         },
         "supports_vision": true,
         "litellm_provider": "bigmodel",
@@ -6377,12 +6223,12 @@
           "/v1/responses",
           "/v1/messages"
         ],
-        "input_cost_per_token": 2.85714285714e-07,
+        "input_cost_per_token": 3.7e-07,
         "supports_tool_choice": true,
-        "output_cost_per_token": 1e-06,
+        "output_cost_per_token": 1.25e-06,
         "supports_prompt_caching": true,
         "supports_function_calling": true,
-        "cache_read_input_token_cost": 8.14285714286e-08,
+        "cache_read_input_token_cost": 7.5e-08,
         "supports_max_reasoning_effort": true
       },
       "model_key": "bigmodel/glm-5.3-flashx",
@@ -6391,12 +6237,12 @@
       "supports_vision": true,
       "max_input_tokens": 1000000,
       "max_output_tokens": 128000,
-      "input_cost_per_token": 2.85714285714e-07,
+      "input_cost_per_token": 3.7e-07,
       "is_default_available": true,
       "supports_json_output": false,
-      "output_cost_per_token": 1e-06,
+      "output_cost_per_token": 1.25e-06,
       "supports_function_calling": true,
-      "cache_read_input_token_cost": 8.14285714286e-08
+      "cache_read_input_token_cost": 7.5e-08
     },
     "gpt-6-rosalind": {
       "model_key": "gpt-6-rosalind",
