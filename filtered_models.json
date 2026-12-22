@@ -8153,6 +8153,86 @@
       "supports_function_calling": false,
       "cache_read_input_token_cost": 2e-06
     },
+    "gpt-6.3-astra-law": {
+      "type": "language",
+      "provider": "openai",
+      "raw_data": {
+        "mode": "chat",
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "reasoning_modes": [
+          "standard"
+        ],
+        "supports_vision": true,
+        "litellm_provider": "openai",
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "supports_pdf_input": true,
+        "supports_reasoning": true,
+        "supported_endpoints": [
+          "/v1/chat/completions",
+          "/v1/batch",
+          "/v1/responses"
+        ],
+        "supports_web_search": true,
+        "input_cost_per_token": 8e-06,
+        "supported_modalities": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "supports_audio_input": true,
+        "supports_tool_choice": true,
+        "supports_tool_search": true,
+        "output_cost_per_token": 4e-05,
+        "supports_computer_use": true,
+        "supports_prompt_caching": true,
+        "supports_response_schema": true,
+        "supports_system_messages": true,
+        "supports_function_calling": true,
+        "supports_native_streaming": true,
+        "cache_read_input_token_cost": 4e-07,
+        "supported_output_modalities": [
+          "text"
+        ],
+        "search_context_cost_per_query": {
+          "search_context_size_low": 0.01,
+          "search_context_size_high": 0.01,
+          "search_context_size_medium": 0.01
+        },
+        "supports_max_reasoning_effort": true,
+        "supports_none_reasoning_effort": false,
+        "cache_creation_input_token_cost": 1e-05,
+        "supports_xhigh_reasoning_effort": true,
+        "supports_prompt_cache_breakpoint": true,
+        "supports_minimal_reasoning_effort": false,
+        "supports_parallel_function_calling": true,
+        "input_cost_per_token_above_272k_tokens": 1.6e-05,
+        "output_cost_per_token_above_272k_tokens": 6e-05,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1,
+        "cache_creation_input_token_cost_above_12hr": 2e-05,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+        "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 4e-05
+      },
+      "model_key": "gpt-6.3-astra-law",
+      "model_family": "openai",
+      "friendly_name": "GPT-6.3 Astra Law",
+      "supports_vision": true,
+      "max_input_tokens": 922000,
+      "max_output_tokens": 128000,
+      "input_cost_per_token": 8e-06,
+      "is_default_available": true,
+      "supports_json_output": false,
+      "output_cost_per_token": 4e-05,
+      "supports_function_calling": true,
+      "cache_read_input_token_cost": 4e-07
+    },
     "moonshot/kimi-k3.1-pro-highspeed": {
       "model_key": "moonshot/kimi-k3.1-pro-highspeed",
       "provider": "moonshot",
