@@ -9916,114 +9916,6 @@
         "supports_vision": true
       }
     },
-    "volcengine/doubao-seedream-4-0-250828": {
-      "model_key": "volcengine/doubao-seedream-4-0-250828",
-      "provider": "volcengine",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "volcengine",
-        "mode": "image_generation",
-        "source": "https://www.volcengine.com/docs/82379/1544106?lang=zh",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.028571428571428574,
-        "supports_vision": true
-      }
-    },
-    "volcengine/doubao-seedream-4-0-260415": {
-      "model_key": "volcengine/doubao-seedream-4-0-260415",
-      "provider": "volcengine",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "volcengine",
-        "mode": "image_generation",
-        "source": "https://www.volcengine.com/docs/82379/1544106?lang=zh",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.028571428571428574,
-        "supports_vision": true
-      }
-    },
-    "volcengine/doubao-seedream-4-0-20260415": {
-      "model_key": "volcengine/doubao-seedream-4-0-20260415",
-      "provider": "volcengine",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "volcengine",
-        "mode": "image_generation",
-        "source": "https://www.volcengine.com/docs/82379/1544106?lang=zh",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.028571428571428574,
-        "supports_vision": true
-      }
-    },
-    "volcengine/doubao-seedream-4-0": {
-      "model_key": "volcengine/doubao-seedream-4-0",
-      "provider": "volcengine",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Doubao-Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "volcengine",
-        "mode": "image_generation",
-        "source": "https://www.volcengine.com/docs/82379/1544106?lang=zh",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.028571428571428574,
-        "supports_vision": true
-      }
-    },
     "volcengine/doubao-seedance-2-6-261215": {
       "type": "video",
       "provider": "volcengine",
@@ -10862,60 +10754,6 @@
         "supports_vision": true
       }
     },
-    "byteplus/seedream-4-0-250828": {
-      "model_key": "byteplus/seedream-4-0-250828",
-      "provider": "byteplus",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "byteplus",
-        "mode": "image_generation",
-        "source": "https://docs.byteplus.com/en/docs/ModelArk/1544106",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.03,
-        "supports_vision": true
-      }
-    },
-    "byteplus/seedream-4-0": {
-      "model_key": "byteplus/seedream-4-0",
-      "provider": "byteplus",
-      "type": "image",
-      "model_family": "seed",
-      "friendly_name": "Seedream 4.0",
-      "is_default_available": false,
-      "input_cost_per_token": null,
-      "output_cost_per_token": null,
-      "cache_read_input_token_cost": null,
-      "max_input_tokens": null,
-      "max_output_tokens": null,
-      "supports_vision": true,
-      "supports_function_calling": false,
-      "supports_json_output": false,
-      "raw_data": {
-        "litellm_provider": "byteplus",
-        "mode": "image_generation",
-        "source": "https://docs.byteplus.com/en/docs/ModelArk/1544106",
-        "supported_endpoints": [
-          "/v1/images/generations",
-          "/v1/images/edits"
-        ],
-        "output_cost_per_image": 0.03,
-        "supports_vision": true
-      }
-    },
     "byteplus/dreamina-seedance-2-6-261215": {
       "type": "video",
       "provider": "byteplus",
@@ -10955,8 +10793,10 @@
         "max_input_tokens": 1024,
         "max_output_tokens": 1024,
         "output_cost_per_token": 4.7e-06,
+        "output_cost_per_token_480p": 5.2e-06,
         "output_cost_per_token_1080p": 4.2e-06,
         "output_cost_per_token_with_input_video": 2.8e-06,
+        "output_cost_per_token_480p_with_input_video": 3.2e-06,
         "output_cost_per_token_1080p_with_input_video": 2.5e-06
       },
       "model_key": "byteplus/dreamina-seedance-2-6-flash-261215",
