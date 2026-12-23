@@ -1,6 +1,6 @@
 # SaaS Models Source
 
-> **Note:** `filtered_models.json` is now a mirror of the private catalogue of record, written by a bot (branches `mirror/rev-*`); do not edit it by hand; the rules in this repo are history.
+> **No longer updated (since 2026-12-23).** `filtered_models.json` is frozen: new models, price changes and retirements after that date are not in it, so do not use it for current prices. The catalogue is now maintained in a private service; if you have access to that service, read from there instead. The file and the rules in this repo are kept as history.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
